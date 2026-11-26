@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>営業日カレンダー Pro｜「午前のみ」「年末年始休業」まで伝わる WordPress の営業日カレンダー</title>
-<meta name="description" content="無料の WordPress プラグイン「営業日カレンダー」の追加機能。午前のみ営業・予約のみなどの色分け、年末年始の休業のお知らせバー、毎年くり返す長期休暇、店舗ごとのカレンダー。14日間無料でお試しできます（カード登録不要）。">
+<meta name="description" content="無料の WordPress プラグイン「営業日カレンダー」の追加機能。午前のみ営業・予約のみなどの色分け、営業時間と「ただいま営業中」の表示、Google 向けの営業時間データ、年末年始の休業のお知らせバー、毎年くり返す長期休暇、店舗ごとのカレンダー。14日間無料でお試しできます（カード登録不要）。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="営業日カレンダー Pro">
 <meta property="og:description" content="「午前のみ」「年末年始休業」まで伝わる営業日カレンダー。14日間無料でお試しできます。">
@@ -91,7 +91,6 @@ dl.words dd{margin:0}
 details{border:1px solid var(--line);border-radius:10px;padding:14px 18px;background:#fff;margin-bottom:10px}
 summary{font-weight:700;cursor:pointer}
 details p{margin:12px 0 0}
-.soon{border:2px dashed #c3c4c7;border-radius:12px;padding:20px;background:#fff}
 footer.bottom{padding:36px 0 48px;font-size:14px;color:var(--sub)}
 .sticky{position:sticky;bottom:0;z-index:5;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:10px 0;display:none}
 @media(max-width:760px){header.top .btn,.brand small{display:none}.sticky{display:block}.sticky .wrap{display:flex;gap:10px;align-items:center;justify-content:space-between}.sticky .btn{flex:1}}
@@ -112,7 +111,7 @@ footer.bottom{padding:36px 0 48px;font-size:14px;color:var(--sub)}
 	<div class="wrap hero-grid">
 		<div>
 			<h1>「午前のみ」も「年末年始休業」も、<br>お客様にきちんと伝わるカレンダーに。</h1>
-			<p class="lead">無料のプラグイン「営業日カレンダー」に足す、お店のための追加機能です。土曜は午前だけ、火曜は予約のみ、年末年始はお休み――カレンダーを見ればすぐ分かり、休業が近づくとサイトの一番上でお知らせします。</p>
+			<p class="lead">無料のプラグイン「営業日カレンダー」に足す、お店のための追加機能です。土曜は午前だけ、火曜は予約のみ、年末年始はお休み――カレンダーを見ればすぐ分かり、休業が近づくとサイトの一番上でお知らせします。営業時間と「ただいま営業中」の表示、Google 向けの営業時間データにも対応しました。</p>
 			<div class="cta-row">
 				<a class="btn btn-main" href="#trial">14日間 無料で試す</a>
 				<a class="btn btn-sub" href="#price">価格を見る</a>
@@ -190,6 +189,33 @@ footer.bottom{padding:36px 0 48px;font-size:14px;color:var(--sub)}
 			</div>
 			<figure><div class="shot"><img src="img/bakery-pro.webp" width="1200" height="1581" alt="サンプルベーカリーのページ。本店（月曜定休）と駅前店（水曜定休）のカレンダーが並び、日曜は短縮営業" loading="lazy"></div><figcaption class="cap">見本：サンプルベーカリー（本店は月曜、駅前店は水曜が定休日）</figcaption></figure>
 		</div>
+
+		<div class="feature">
+			<div>
+				<h3>5. 営業時間と「ただいま営業中」</h3>
+				<p>曜日ごとの営業時間を表で出します。昼休み（9:00〜12:00、15:00〜20:00 など）、最終受付・ラストオーダーも入れられます。</p>
+				<ul>
+					<li>「午前のみ」の日は 9:00〜13:00、のように営業区分ごとの時間も決められます</li>
+					<li>12月28日だけ早く閉める、など日付ごとの時間も入ります</li>
+					<li>「ただいま営業中です（20:00まで）」「ただいま休憩中です」「本日の営業は終了しました。次の営業日は…」を自動で表示</li>
+					<li>見ている人の端末の時計で判定するので、ページがキャッシュされていても時刻がずれません</li>
+				</ul>
+			</div>
+			<figure>
+				<div class="shot"><img src="img/clinic-hours.webp" width="900" height="758" alt="サンプル整骨院の営業時間。「ただいま営業中です（20:00まで・最終受付 19:30）」の表示と、曜日ごとの営業時間の表" loading="lazy"></div>
+				<figcaption class="cap">見本：サンプル整骨院（金曜16時に見たところ）</figcaption>
+			</figure>
+		</div>
+
+		<div class="feature">
+			<div>
+				<h3>6. Google 向けの営業時間データ</h3>
+				<p>営業時間・定休日・住所を、検索エンジンが読み取れる形（構造化データ）でページに書き込みます。祝日・臨時休業・年末年始など、この先60日の休みも「特別な営業時間」として入ります。</p>
+				<p>チェックを入れて、業種と住所を入れるだけです。書き込まれる内容は設定画面で確かめられます。</p>
+				<p class="note">検索結果に表示するかどうかは Google が決めます。Google ビジネスプロフィールの営業時間も、あわせて更新してください。</p>
+			</div>
+			<figure style="max-width:560px"><div class="shot"><img src="img/clinic-google-settings.webp" width="900" height="1244" alt="Google 向けの営業時間データの設定画面。業種・店名・住所・電話番号を入れ、書き込まれるデータを確認できる" loading="lazy"></div><figcaption class="cap">設定画面（住所・電話番号は架空のものです）</figcaption></figure>
+		</div>
 	</div>
 </section>
 
@@ -221,7 +247,9 @@ footer.bottom{padding:36px 0 48px;font-size:14px;color:var(--sub)}
 				<tr><td>休業のお知らせバー（再開日つき）</td><td class="c no">－</td><td class="c yes">○</td></tr>
 				<tr><td>長期休暇の期間登録・毎年くり返し</td><td class="c no">－</td><td class="c yes">○</td></tr>
 				<tr><td>店舗・部門ごとのカレンダー</td><td class="c no">－</td><td class="c yes">○</td></tr>
-				<tr><td>営業時間の表示・Google 向けの営業時間データ</td><td class="c no">－</td><td class="c">次の版で追加予定</td></tr>
+				<tr><td>営業時間・昼休み・最終受付の表示</td><td class="c no">－</td><td class="c yes">○</td></tr>
+				<tr><td>「ただいま営業中」の表示</td><td class="c no">－</td><td class="c yes">○</td></tr>
+				<tr><td>Google 向けの営業時間データ</td><td class="c no">－</td><td class="c yes">○</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -317,21 +345,12 @@ footer.bottom{padding:36px 0 48px;font-size:14px;color:var(--sub)}
 	</div>
 </section>
 
-<section>
-	<div class="wrap narrow">
-		<h2>次の版で追加予定の機能</h2>
-		<div class="soon">
-			<p><strong>営業時間の表示</strong>：曜日・営業区分ごとの時間、昼休み（9:00〜12:00／14:00〜18:00 など）、最終受付・ラストオーダー、「ただいま営業中（19:00まで）」の表示。</p>
-			<p style="margin:0"><strong>Google 向けの営業時間データ</strong>：営業日と営業時間を、検索エンジンが読み取れる形でページに出します。</p>
-		</div>
-		<p class="note" style="margin-top:12px">年額・買い切りのどちらを購入した方も、追加料金なしで新しい版を受け取れます（年額は期間中）。公開の時期はまだ決まっていません。</p>
-	</div>
-</section>
-
 <section class="soft">
 	<div class="wrap narrow">
 		<h2>よくある質問</h2>
-		<details><summary>無料版だけでも使えますか？</summary><p>はい。定休日・祝日・臨時休業の表示は無料版でできます。営業区分やお知らせバーが要らなければ、無料版のままで十分です。</p></details>
+		<details><summary>無料版だけでも使えますか？</summary><p>はい。定休日・祝日・臨時休業の表示は無料版でできます。営業区分・お知らせバー・営業時間の表示が要らなければ、無料版のままで十分です。</p></details>
+		<details><summary>Google の検索結果に営業時間が出ますか？</summary><p>Pro は、Google が読み取れる形で営業時間と休業日をページに書き込みます。ただ、検索結果や地図に表示するかどうかは Google が決めるため、表示されるとはお約束できません。Google ビジネスプロフィールの営業時間も、あわせて更新してください。</p></details>
+		<details><summary>夜0時をまたぐ営業（18:00〜翌2:00 など）も入りますか？</summary><p>入ります。終了の時刻を開始より早く入れると、夜0時をまたぐ営業として扱い、深夜も「ただいま営業中」と表示します。</p></details>
 		<details><summary>パソコンに詳しくなくても設定できますか？</summary><p>設定画面はすべて日本語です。曜日を選ぶ、日付を1行に1つ書く、といった入力だけで、コードを書く必要はありません。</p></details>
 		<details><summary>お使いのテーマで表示できますか？</summary><p>WordPress 6.6 以降で、ブロック・ショートコード・ウィジェットのどれかが使えるテーマなら表示できます。お試し期間中に、ご自分のサイトで確かめてください。</p></details>
 		<details><summary>年額を更新しないとどうなりますか？</summary><p>Pro の機能はそのまま使えます。新しい版の受け取りとサポートが止まります。</p></details>
