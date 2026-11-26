@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>営業日カレンダー Pro｜「午前のみ」「年末年始休業」まで伝わる WordPress の営業日カレンダー</title>
+<meta name="description" content="無料の WordPress プラグイン「営業日カレンダー」の追加機能。午前のみ営業・予約のみなどの色分け、年末年始の休業のお知らせバー、毎年くり返す長期休暇、店舗ごとのカレンダー。14日間無料でお試しできます（カード登録不要）。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="営業日カレンダー Pro">
+<meta property="og:description" content="「午前のみ」「年末年始休業」まで伝わる営業日カレンダー。14日間無料でお試しできます。">
+<meta property="og:image" content="https://tystudio-jp.github.io/eigyo-calendar/img/salon-pro.webp">
+<meta property="og:url" content="https://tystudio-jp.github.io/eigyo-calendar/">
+<link rel="icon" href="img/icon.png">
+<style>
+:root{
+	--ink:#1d2327; --sub:#50575e; --line:#dcdcde; --bg:#ffffff; --soft:#f6f7f7;
+	--accent:#1a7f37; --accent-ink:#ffffff; --accent-soft:#edf7ef;
+	--warm:#fff4e5; --warm-ink:#8a4b00; --link:#1a56db;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif;font-size:17px;line-height:1.85;letter-spacing:.01em}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--link)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.narrow{max-width:760px}
+header.top{border-bottom:1px solid var(--line);background:#fff}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.brand{font-weight:700;font-size:18px;text-decoration:none;color:var(--ink)}
+.brand small{font-weight:400;color:var(--sub);font-size:13px;margin-left:6px}
+.btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:14px 22px;line-height:1.4;text-align:center}
+.btn-main{background:var(--accent);color:var(--accent-ink)}
+.btn-main:hover{filter:brightness(.92)}
+.btn-sub{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.btn-small{padding:8px 14px;font-size:14px}
+.note{font-size:14px;color:var(--sub)}
+section{padding:64px 0;border-bottom:1px solid var(--line)}
+section.soft{background:var(--soft)}
+h1{font-size:clamp(26px,4.6vw,40px);line-height:1.45;margin:0 0 18px;letter-spacing:.02em}
+h2{font-size:clamp(22px,3.4vw,30px);line-height:1.5;margin:0 0 20px}
+h3{font-size:20px;line-height:1.5;margin:0 0 10px}
+p{margin:0 0 16px}
+.hero{padding:48px 0 56px}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:28px;align-items:center}
+@media(min-width:900px){.hero-grid{grid-template-columns:5fr 6fr}}
+.hero .lead{font-size:18px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:22px 0 8px}
+.shot{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.cap{font-size:14px;color:var(--sub);margin-top:8px}
+.compare{display:grid;grid-template-columns:1fr;gap:24px}
+@media(min-width:800px){.compare{grid-template-columns:1fr 1fr}}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;margin-bottom:8px}
+.tag-free{background:#ececec;color:#3c434a}
+.tag-pro{background:var(--accent-soft);color:var(--accent)}
+.feature{display:grid;grid-template-columns:1fr;gap:20px;align-items:start;padding:28px 0;border-top:1px dashed var(--line)}
+.feature:first-of-type{border-top:0}
+@media(min-width:860px){.feature{grid-template-columns:5fr 6fr;gap:36px}}
+.feature ul{margin:0 0 12px;padding-left:1.2em}
+.feature li{margin-bottom:4px}
+.phones{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:640px){.phones{grid-template-columns:1fr 1fr}.phones figure:nth-child(3){display:none}}
+figure{margin:0}
+.phone{border:6px solid #1d2327;border-radius:22px;overflow:hidden;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:16px;background:#fff}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+thead th{background:var(--soft)}
+td.c{text-align:center;white-space:nowrap}
+.yes{color:var(--accent);font-weight:700}
+.no{color:#8c8f94}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.plans{display:grid;grid-template-columns:1fr;gap:16px;margin-top:8px}
+@media(min-width:760px){.plans{grid-template-columns:repeat(3,1fr)}}
+.plan{border:1px solid var(--line);border-radius:12px;padding:20px;background:#fff;display:flex;flex-direction:column}
+.plan.pop{border:2px solid var(--accent)}
+.plan h3{margin-bottom:4px}
+.plan .who{font-size:14px;color:var(--sub);margin-bottom:14px}
+.price{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:10px 0;border-top:1px solid var(--line)}
+.price b{font-size:24px}
+.price span.y{font-size:13px;color:var(--sub);display:block}
+.plan .btns{margin-top:auto;display:grid;gap:8px;padding-top:14px}
+.trialbox{background:var(--accent-soft);border:1px solid #b7dfc0;border-radius:12px;padding:24px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0 0 12px}
+.steps li{counter-increment:s;position:relative;padding:0 0 12px 42px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center}
+.howto{display:grid;grid-template-columns:1fr;gap:24px;align-items:start}
+@media(min-width:860px){.howto{grid-template-columns:5fr 6fr}}
+dl.words{margin:0;display:grid;grid-template-columns:minmax(0,12em) 1fr;gap:6px 16px;font-size:16px}
+dl.words dt{font-family:ui-monospace,Consolas,monospace;font-weight:700;overflow-wrap:anywhere}
+dl.words dd{margin:0}
+@media(max-width:520px){dl.words{grid-template-columns:1fr;gap:2px}dl.words dt{white-space:normal;margin-top:8px}}
+details{border:1px solid var(--line);border-radius:10px;padding:14px 18px;background:#fff;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer}
+details p{margin:12px 0 0}
+.soon{border:2px dashed #c3c4c7;border-radius:12px;padding:20px;background:#fff}
+footer.bottom{padding:36px 0 48px;font-size:14px;color:var(--sub)}
+.sticky{position:sticky;bottom:0;z-index:5;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:10px 0;display:none}
+@media(max-width:760px){header.top .btn,.brand small{display:none}.sticky{display:block}.sticky .wrap{display:flex;gap:10px;align-items:center;justify-content:space-between}.sticky .btn{flex:1}}
+</style>
+</head>
+<body>
+
+<header class="top">
+	<div class="wrap">
+		<a class="brand" href="./">営業日カレンダー Pro<small>by TYStudio</small></a>
+		<a class="btn btn-main btn-small" href="#trial">14日間 無料で試す</a>
+	</div>
+</header>
+
+<main>
+
+<section class="hero">
+	<div class="wrap hero-grid">
+		<div>
+			<h1>「午前のみ」も「年末年始休業」も、<br>お客様にきちんと伝わるカレンダーに。</h1>
+			<p class="lead">無料のプラグイン「営業日カレンダー」に足す、お店のための追加機能です。土曜は午前だけ、火曜は予約のみ、年末年始はお休み――カレンダーを見ればすぐ分かり、休業が近づくとサイトの一番上でお知らせします。</p>
+			<div class="cta-row">
+				<a class="btn btn-main" href="#trial">14日間 無料で試す</a>
+				<a class="btn btn-sub" href="#price">価格を見る</a>
+			</div>
+			<p class="note">お試しはカードの登録なし。年額 29ドル（約4,400円）から、買い切りもあります。</p>
+		</div>
+		<figure>
+			<div class="shot"><picture><source media="(max-width:640px)" srcset="img/salon-pro-calendar.webp" width="900" height="666"><img src="img/salon-pro.webp" width="1200" height="977" alt="サンプル美容室のサイト。上部に年末年始休業のお知らせ、カレンダーに休業日・予約のみ・短縮営業が色分けされている"></picture></div>
+			<figcaption class="cap">見本：サンプル美容室（架空のお店です）</figcaption>
+		</figure>
+	</div>
+</section>
+
+<section class="soft">
+	<div class="wrap">
+		<h2>同じお店のカレンダーで比べてみてください</h2>
+		<p>架空の「サンプル整骨院」です。日曜・祝日が休み、木曜と土曜は午前のみの受付、年末年始は 12月30日から休業します。</p>
+		<div class="compare">
+			<figure>
+				<span class="tag tag-free">無料版</span>
+				<div class="shot"><img src="img/clinic-free-calendar.webp" width="900" height="667" alt="無料版のカレンダー。休業日だけが表示され、木曜と土曜の午前のみは分からない" loading="lazy"></div>
+				<figcaption class="cap">休みの日は分かりますが、「午前のみ」や年末の休業は、ページの文章で別に書く必要があります。</figcaption>
+			</figure>
+			<figure>
+				<span class="tag tag-pro">Pro</span>
+				<div class="shot"><img src="img/clinic-pro-calendar.webp" width="900" height="667" alt="Pro のカレンダー。木曜と土曜に「午前」の印、12月30日と31日が休業" loading="lazy"></div>
+				<figcaption class="cap">木曜・土曜に「午前」の印。12月30日・31日の休業も入り、「本日は午前のみ営業です」と表示されます。</figcaption>
+			</figure>
+		</div>
+	</div>
+</section>
+
+<section>
+	<div class="wrap">
+		<h2>Pro でできること</h2>
+
+		<div class="feature">
+			<div>
+				<h3>1. 営業区分を色分けして表示</h3>
+				<p>「午前のみ」「午後のみ」「短縮営業」「予約のみ」を、それぞれの色と印でカレンダーに出します。名前・印・色は自由に変えられ、最大6種類まで使えます。</p>
+				<ul>
+					<li>曜日で決める：毎週土曜は午前のみ、など</li>
+					<li>日付で決める：12月24日だけ短縮営業、など</li>
+					<li>「今日の営業状況」も「本日は午前のみ営業です」に変わります</li>
+				</ul>
+			</div>
+			<figure><div class="shot"><img src="img/salon-pro-calendar.webp" width="900" height="666" alt="火曜日に「予約」、12月24日と29日に「短縮」の印が付いたカレンダー" loading="lazy"></div></figure>
+		</div>
+
+		<div class="feature">
+			<div>
+				<h3>2. 休業のお知らせバー</h3>
+				<p>臨時休業や長期休暇が近づくと、サイトのすべてのページの一番上に、休業の期間と<strong>営業を再開する日</strong>を自動で表示します。休み明けの日は、定休日もふまえて計算します。</p>
+				<p>何日前から出すか、ひとこと添える文（「ご予約はお早めにどうぞ。」など）を選べます。休業が終われば自動で消えます。</p>
+			</div>
+			<figure>
+				<div class="shot"><img src="img/salon-pro-banner.webp" width="1400" height="55" alt="お知らせバー：12月30日（水）〜1月4日（月）は年末年始休業です。1月5日（火）から営業します。" loading="lazy"></div>
+				<div class="shot" style="margin-top:10px"><img src="img/clinic-pro-banner.webp" width="1400" height="55" alt="お知らせバー：12月30日（水）〜1月3日（日）は年末年始休業です。1月4日（月）から営業します。" loading="lazy"></div>
+				<figcaption class="cap">上：美容室（1月4日の月曜が定休日なので、再開は5日）。下：整骨院。</figcaption>
+			</figure>
+		</div>
+
+		<div class="feature">
+			<div>
+				<h3>3. 長期休暇を期間で登録、毎年くり返し</h3>
+				<p>年末年始・お盆・夏休みを「12月30日〜1月3日」のように期間で登録できます。「毎年くり返す」にしておけば、来年からの入れ直しは要りません。年をまたぐ休みもそのまま入ります。</p>
+			</div>
+			<figure style="max-width:560px"><div class="shot"><img src="img/clinic-pro-settings.webp" width="1100" height="1796" alt="営業日カレンダー Pro の設定画面。営業区分の名前・印・色・日付と、曜日ごとの区分を設定する" loading="lazy"></div><figcaption class="cap">設定画面（日本語）。表の欄を埋めて保存するだけです。</figcaption></figure>
+		</div>
+
+		<div class="feature">
+			<div>
+				<h3>4. 店舗・部門ごとに別のカレンダー</h3>
+				<p>本店と駅前店、診療科ごと、など定休日の違うカレンダーを最大20個まで作れます。ブロックの設定かショートコードで、どのカレンダーを出すか選ぶだけです。</p>
+			</div>
+			<figure><div class="shot"><img src="img/bakery-pro.webp" width="1200" height="1581" alt="サンプルベーカリーのページ。本店（月曜定休）と駅前店（水曜定休）のカレンダーが並び、日曜は短縮営業" loading="lazy"></div><figcaption class="cap">見本：サンプルベーカリー（本店は月曜、駅前店は水曜が定休日）</figcaption></figure>
+		</div>
+	</div>
+</section>
+
+<section class="soft">
+	<div class="wrap">
+		<h2>スマートフォンでも見やすく</h2>
+		<p>お客様の多くはスマートフォンで見ます。表は画面の幅に合わせて縮み、文字で「休」「午前」と書くので、色が見分けにくい方にも伝わります。</p>
+		<div class="phones">
+			<figure><div class="phone"><img src="img/salon-pro-phone.webp" width="600" height="1440" alt="スマートフォンで見たサンプル美容室" loading="lazy"></div><figcaption class="cap">美容室</figcaption></figure>
+			<figure><div class="phone"><img src="img/clinic-pro-phone.webp" width="600" height="1440" alt="スマートフォンで見たサンプル整骨院" loading="lazy"></div><figcaption class="cap">整骨院</figcaption></figure>
+			<figure><div class="phone"><img src="img/bakery-pro-phone.webp" width="600" height="1440" alt="スマートフォンで見たサンプルベーカリー" loading="lazy"></div><figcaption class="cap">パン屋</figcaption></figure>
+		</div>
+	</div>
+</section>
+
+<section>
+	<div class="wrap narrow">
+		<h2>無料版と Pro のちがい</h2>
+		<div class="tablewrap">
+		<table>
+			<thead><tr><th></th><th class="c">無料版</th><th class="c">Pro</th></tr></thead>
+			<tbody>
+				<tr><td>定休日（毎週◯曜・第◯◯曜）</td><td class="c yes">○</td><td class="c yes">○</td></tr>
+				<tr><td>日本の祝日を自動で反映</td><td class="c yes">○</td><td class="c yes">○</td></tr>
+				<tr><td>臨時休業日・臨時営業日</td><td class="c yes">○</td><td class="c yes">○</td></tr>
+				<tr><td>「本日は営業日です」の表示</td><td class="c yes">○</td><td class="c yes">○</td></tr>
+				<tr><td>ブロック・ショートコード・ウィジェット</td><td class="c yes">○</td><td class="c yes">○</td></tr>
+				<tr><td>午前のみ・予約のみなどの営業区分</td><td class="c no">－</td><td class="c yes">○</td></tr>
+				<tr><td>休業のお知らせバー（再開日つき）</td><td class="c no">－</td><td class="c yes">○</td></tr>
+				<tr><td>長期休暇の期間登録・毎年くり返し</td><td class="c no">－</td><td class="c yes">○</td></tr>
+				<tr><td>店舗・部門ごとのカレンダー</td><td class="c no">－</td><td class="c yes">○</td></tr>
+				<tr><td>営業時間の表示・Google 向けの営業時間データ</td><td class="c no">－</td><td class="c">次の版で追加予定</td></tr>
+			</tbody>
+		</table>
+		</div>
+		<p class="note" style="margin-top:12px">Pro は無料版に足して使う追加プラグインです。無料版（WordPress 公式ディレクトリで配布）も入れておいてください。</p>
+	</div>
+</section>
+
+<section class="soft" id="trial">
+	<div class="wrap narrow">
+		<div class="trialbox">
+			<h2>まずは 14日間、無料で試してください</h2>
+			<p>カードの登録は要りません。メールアドレスだけで始められます。</p>
+			<ol class="steps">
+				<li>下のボタンから申し込み、メールアドレスと名前を入れます（画面は英語です。下の「購入画面の進み方」も見てください）。</li>
+				<li>届いたメールから Pro のファイル（ZIP）をダウンロードし、「プラグイン → 新規追加 → プラグインのアップロード」で入れて有効化します。</li>
+				<li>「設定 → 営業日カレンダー Pro」で、メールにあるライセンスキーを入れれば使えます。</li>
+			</ol>
+			<p><a class="btn btn-main" href="https://checkout.freemius.com/plugin/44582/plan/78517/?trial=free">14日間 無料で試す</a></p>
+			<p class="note">お試しが終わって購入しなかった場合、Pro の機能は止まり、無料版の表示に戻ります。入れた設定は消えないので、あとから購入すればそのまま使えます。自動で課金されることはありません。</p>
+		</div>
+	</div>
+</section>
+
+<section id="price">
+	<div class="wrap">
+		<h2>価格</h2>
+		<p>年額と買い切りから選べます。円はおおよその金額（1ドル＝150円で計算）で、実際の請求額はカード会社のレートで決まります。</p>
+		<div class="plans">
+			<div class="plan pop">
+				<h3>1サイト</h3>
+				<div class="who">お店のサイトが1つの方</div>
+				<div class="price"><div>年額<span class="y">毎年更新</span></div><div><b>$29</b><span class="y">約4,400円</span></div></div>
+				<div class="price"><div>買い切り<span class="y">一度の支払い</span></div><div><b>$59</b><span class="y">約8,900円</span></div></div>
+				<div class="btns">
+					<a class="btn btn-main" href="https://checkout.freemius.com/plugin/44582/plan/78517/?licenses=1&amp;billing_cycle=annual">年額で購入</a>
+					<a class="btn btn-sub" href="https://checkout.freemius.com/plugin/44582/plan/78517/?licenses=1&amp;billing_cycle=lifetime">買い切りで購入</a>
+				</div>
+			</div>
+			<div class="plan">
+				<h3>5サイト</h3>
+				<div class="who">複数のお店・サイトをお持ちの方</div>
+				<div class="price"><div>年額</div><div><b>$59</b><span class="y">約8,900円</span></div></div>
+				<div class="price"><div>買い切り</div><div><b>$119</b><span class="y">約17,900円</span></div></div>
+				<div class="btns">
+					<a class="btn btn-main" href="https://checkout.freemius.com/plugin/44582/plan/78517/?licenses=5&amp;billing_cycle=annual">年額で購入</a>
+					<a class="btn btn-sub" href="https://checkout.freemius.com/plugin/44582/plan/78517/?licenses=5&amp;billing_cycle=lifetime">買い切りで購入</a>
+				</div>
+			</div>
+			<div class="plan">
+				<h3>サイト数無制限</h3>
+				<div class="who">お客様のサイトを制作する方</div>
+				<div class="price"><div>年額</div><div><b>$99</b><span class="y">約14,900円</span></div></div>
+				<div class="price"><div>買い切り</div><div><b>$199</b><span class="y">約29,900円</span></div></div>
+				<div class="btns">
+					<a class="btn btn-main" href="https://checkout.freemius.com/plugin/44582/plan/78517/?licenses=unlimited&amp;billing_cycle=annual">年額で購入</a>
+					<a class="btn btn-sub" href="https://checkout.freemius.com/plugin/44582/plan/78517/?licenses=unlimited&amp;billing_cycle=lifetime">買い切りで購入</a>
+				</div>
+			</div>
+		</div>
+		<ul class="note" style="margin-top:18px">
+			<li>購入から14日以内なら、理由を問わず全額返金します。</li>
+			<li>年額を更新しなかった場合も、Pro の機能はそのまま使い続けられます。止まるのは更新（新しい版）とサポートだけです。</li>
+			<li>買い切りは、追加の支払いなしで新しい版も受け取れます。</li>
+		</ul>
+	</div>
+</section>
+
+<section class="soft">
+	<div class="wrap">
+		<h2>購入画面の進み方（画面は英語です）</h2>
+		<p>お支払いは、ソフトウェア販売の代行会社 Freemius（米国）の画面で行います。日本語にはまだ対応していないので、入れる欄を日本語で説明します。</p>
+		<div class="howto">
+			<div>
+				<dl class="words">
+					<dt>Single Site</dt><dd>サイト数（5-Sites・Unlimited Sites に変えられます）</dd>
+					<dt>Today's total</dt><dd>今日のお支払い額（ドル）</dd>
+					<dt>Email address</dt><dd>メールアドレス（ライセンスキーと領収書が届きます）</dd>
+					<dt>First name</dt><dd>名（例：Taro）</dd>
+					<dt>Last name</dt><dd>姓（例：Yamada）</dd>
+					<dt>Card / PayPal</dt><dd>カードか PayPal を選びます</dd>
+					<dt>Credit or debit card number</dt><dd>カード番号</dd>
+					<dt>Expiry</dt><dd>有効期限（月/年）</dd>
+					<dt>Security code</dt><dd>カード裏面の3桁の番号</dd>
+					<dt>Country</dt><dd>国（Japan のままで大丈夫です）</dd>
+					<dt>Postal code</dt><dd>郵便番号（例：1000001）</dd>
+					<dt>Unlimited</dt><dd>追加料金でサイト数無制限に変えるスイッチ。要らなければオフのまま</dd>
+					<dt>Review Order</dt><dd>注文内容の確認へ進みます。次の画面で支払いを確定します</dd>
+				</dl>
+				<p class="note" style="margin-top:14px">「Have a promotional code?」はクーポン入力欄、「Enter license key」は更新するときの入力欄、「No thanks」は注文を途中でやめたときのお知らせメールを断るリンクです。どれも使わなくてかまいません。</p>
+			</div>
+			<figure><div class="shot"><img src="img/checkout-annual.webp" width="760" height="950" alt="Freemius の購入画面（英語）" loading="lazy"></div><figcaption class="cap">実際の購入画面（1サイト・年額の場合）</figcaption></figure>
+		</div>
+	</div>
+</section>
+
+<section>
+	<div class="wrap narrow">
+		<h2>次の版で追加予定の機能</h2>
+		<div class="soon">
+			<p><strong>営業時間の表示</strong>：曜日・営業区分ごとの時間、昼休み（9:00〜12:00／14:00〜18:00 など）、最終受付・ラストオーダー、「ただいま営業中（19:00まで）」の表示。</p>
+			<p style="margin:0"><strong>Google 向けの営業時間データ</strong>：営業日と営業時間を、検索エンジンが読み取れる形でページに出します。</p>
+		</div>
+		<p class="note" style="margin-top:12px">年額・買い切りのどちらを購入した方も、追加料金なしで新しい版を受け取れます（年額は期間中）。公開の時期はまだ決まっていません。</p>
+	</div>
+</section>
+
+<section class="soft">
+	<div class="wrap narrow">
+		<h2>よくある質問</h2>
+		<details><summary>無料版だけでも使えますか？</summary><p>はい。定休日・祝日・臨時休業の表示は無料版でできます。営業区分やお知らせバーが要らなければ、無料版のままで十分です。</p></details>
+		<details><summary>パソコンに詳しくなくても設定できますか？</summary><p>設定画面はすべて日本語です。曜日を選ぶ、日付を1行に1つ書く、といった入力だけで、コードを書く必要はありません。</p></details>
+		<details><summary>お使いのテーマで表示できますか？</summary><p>WordPress 6.6 以降で、ブロック・ショートコード・ウィジェットのどれかが使えるテーマなら表示できます。お試し期間中に、ご自分のサイトで確かめてください。</p></details>
+		<details><summary>年額を更新しないとどうなりますか？</summary><p>Pro の機能はそのまま使えます。新しい版の受け取りとサポートが止まります。</p></details>
+		<details><summary>返金はできますか？</summary><p>購入から14日以内なら、理由を問わず全額返金します。</p></details>
+		<details><summary>領収書は出ますか？</summary><p>購入後、英語の領収書（PDF）がメールで届きます。販売元は Freemius です。</p></details>
+		<details><summary>外部にデータを送りますか？</summary><p>カレンダーの表示や祝日の計算で、外部に通信はしません。Pro はライセンスの確認と更新のためだけに Freemius と通信します。</p></details>
+		<details><summary>問い合わせはどこからできますか？</summary><p>Pro を入れると、設定画面（設定 → 営業日カレンダー Pro）の一番下に問い合わせのリンクが出ます。フォームは英語ですが、日本語で書いてかまいません（50文字以上）。購入前のご質問も、14日間のお試しで Pro を入れてから、そこから送ってください。</p></details>
+	</div>
+</section>
+
+<section>
+	<div class="wrap narrow" style="text-align:center">
+		<h2>「午前のみ」「年末年始休業」を、もう文章で書かなくていい。</h2>
+		<p>まずはご自分のサイトで 14日間、無料で試してみてください。</p>
+		<p><a class="btn btn-main" href="https://checkout.freemius.com/plugin/44582/plan/78517/?trial=free">14日間 無料で試す</a></p>
+		<p class="note">無料版をまだ入れていない方は <a href="https://ja.wordpress.org/plugins/eigyo-calendar/">こちら（WordPress 公式ディレクトリ）</a></p>
+	</div>
+</section>
+
+</main>
+
+<div class="sticky"><div class="wrap"><a class="btn btn-main btn-small" href="#trial">14日間 無料で試す</a><a class="btn btn-sub btn-small" href="#price">価格</a></div></div>
+
+<footer class="bottom">
+	<div class="wrap">
+		<p>営業日カレンダー Pro ／ 制作：TYStudio</p>
+		<p>販売・決済は、ソフトウェア販売代行の Freemius, Inc.（米国）が販売元として行います。画面写真のお店はすべて架空のものです。WordPress は WordPress Foundation の商標です。</p>
+	</div>
+</footer>
+
+</body>
+</html>
