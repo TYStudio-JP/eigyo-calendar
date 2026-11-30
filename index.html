@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>営業日カレンダー Pro｜「午前のみ」「年末年始休業」まで伝わる WordPress の営業日カレンダー</title>
-<meta name="description" content="無料の WordPress プラグイン「営業日カレンダー」の追加機能。午前のみ営業・予約のみなどの色分け、営業時間と「ただいま営業中」の表示、Google 向けの営業時間データ、年末年始の休業のお知らせバー、毎年くり返す長期休暇、店舗ごとのカレンダー、Instagram・LINE・店頭用の営業日のお知らせ画像、Contact Form 7 の日付欄で休業日を選べなくする機能。14日間無料でお試しできます（カード登録不要）。">
+<meta name="description" content="無料の WordPress プラグイン「営業日カレンダー」の追加機能。午前のみ営業・予約のみなどの色分け、営業時間と「ただいま営業中」の表示、Google 向けの営業時間データ、年末年始の休業のお知らせバー、毎年くり返す長期休暇、店舗ごとのカレンダー、Instagram・LINE・店頭用の営業日のお知らせ画像（1か月・1週間）、営業日数つきの A4 年間カレンダー、Contact Form 7 の日付欄で休業日を選べなくする機能。14日間無料でお試しできます（カード登録不要）。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="営業日カレンダー Pro">
 <meta property="og:description" content="「午前のみ」「年末年始休業」まで伝わる営業日カレンダー。14日間無料でお試しできます。">
@@ -96,6 +96,7 @@ footer.bottom{padding:36px 0 48px;font-size:14px;color:var(--sub)}
 @media(min-width:760px){.designs{grid-template-columns:repeat(4,1fr)}}
 .designs li{margin:0}
 .designs .cap{margin-top:4px;text-align:center}
+@media(min-width:760px){.designs.six{grid-template-columns:repeat(3,1fr)}}
 .pair{display:grid;grid-template-columns:1fr;gap:20px;align-items:start}
 @media(min-width:700px){.pair{grid-template-columns:minmax(0,600px) minmax(0,300px);justify-content:start;gap:32px}}
 .feature.stack{grid-template-columns:1fr}
@@ -128,7 +129,7 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(-
 	<div class="wrap hero-grid">
 		<div>
 			<h1>「午前のみ」も「年末年始休業」も、<br>お客様にきちんと伝わるカレンダーに。</h1>
-			<p class="lead">無料のプラグイン「営業日カレンダー」に足す、お店のための追加機能です。土曜は午前だけ、火曜は予約のみ、年末年始はお休み――カレンダーを見ればすぐ分かり、休業が近づくとサイトの一番上でお知らせします。営業時間と「ただいま営業中」の表示、Google 向けの営業時間データ、毎月の営業日のお知らせ画像づくり、予約フォームで休みの日を選べなくする機能もそろっています。</p>
+			<p class="lead">無料のプラグイン「営業日カレンダー」に足す、お店のための追加機能です。土曜は午前だけ、火曜は予約のみ、年末年始はお休み――カレンダーを見ればすぐ分かり、休業が近づくとサイトの一番上でお知らせします。営業時間と「ただいま営業中」の表示、Google 向けの営業時間データ、毎月・毎週の営業日のお知らせ画像や A4 1枚の年間カレンダーづくり、予約フォームで休みの日を選べなくする機能もそろっています。</p>
 			<div class="cta-row">
 				<a class="btn btn-main" href="#trial">14日間 無料で試す</a>
 				<a class="btn btn-sub" href="#price">価格を見る</a>
@@ -233,6 +234,8 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(-
 			</div>
 			<figure style="max-width:560px"><div class="shot"><img src="img/clinic-google-settings.webp" width="900" height="1244" alt="Google 向けの営業時間データの設定画面。業種・店名・住所・電話番号を入れ、書き込まれるデータを確認できる" loading="lazy"></div><figcaption class="cap">設定画面（住所・電話番号は架空のものです）</figcaption></figure>
 		</div>
+
+		<p style="margin-top:12px">このほか、<a href="#image">営業日のお知らせ画像（1か月・1週間）</a>、<a href="#year">営業日数つきの A4 年間カレンダーと PDF 保存</a>、<a href="#form">予約・お問い合わせフォームとの連携</a>があります。下で順にご紹介します。</p>
 	</div>
 </section>
 
@@ -247,7 +250,7 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(-
 			<li><div class="shot"><img src="img/calimg-modern.webp" width="480" height="480" alt="モダンのデザイン。上部に色の帯と大きな見出し" loading="lazy"></div><p class="cap">モダン</p></li>
 			<li><div class="shot"><img src="img/calimg-natural.webp" width="480" height="480" alt="ナチュラルのデザイン。生成り色の地に落ち着いた緑" loading="lazy"></div><p class="cap">ナチュラル</p></li>
 		</ul>
-		<p class="cap">どれも実際にプラグインで作った画像です（見本：サンプルベーカリー、2026年12月。月曜定休、日曜は短縮営業、12月31日から年末年始休業）。アクセントの色は自由に変えられます。</p>
+		<p class="cap">どれも実際にプラグインで作った画像です（見本：サンプルベーカリー、2026年12月。月曜定休、日曜は短縮営業、12月31日から年末年始休業）。アクセントの色は自由に変えられます。デザインは Pro 0.4.0 で10種類になりました（<a href="#designs">ほかの6種類</a>）。</p>
 
 		<div class="feature">
 			<div>
@@ -266,7 +269,7 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(-
 		<div class="feature stack">
 			<div>
 				<h3>選ぶと、その場で見本が変わります</h3>
-				<p>設定画面の「カレンダー画像」タブで月・大きさ・デザインを選ぶと、見本がすぐに描き直されます。できあがったら「PNG で保存」か「印刷 (A4)」を押すだけです。選んだ内容はカレンダーごとに覚えているので、来月は月を変えるだけで済みます。</p>
+				<p>設定画面の「カレンダー画像」タブで月・大きさ・デザインを選ぶと、見本がすぐに描き直されます。できあがったら「PNG で保存」を押すだけです。A4 は「PDF で保存 (A4)」と「印刷 (A4)」も使えます。選んだ内容はカレンダーごとに覚えているので、来月は月を変えるだけで済みます。</p>
 				<p>投稿にそのまま使える文章も一緒にでき、「文章をコピー」で写せます。</p>
 				<p class="textbox-label">投稿用の文章（上の見本と一緒に作られたもの）</p>
 				<p class="textbox">サンプルベーカリー
@@ -298,6 +301,84 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(-
 				</div>
 			</div>
 			<figure class="phone-sm"><div class="phone"><img src="img/calimg-story.webp" width="540" height="960" alt="ストーリーズの大きさの画像。やわらかのデザインで12月の営業日" loading="lazy"></div><figcaption class="cap">ストーリーズ（やわらか）</figcaption></figure>
+		</div>
+	</div>
+</section>
+
+<section id="year">
+	<div class="wrap">
+		<span class="tag tag-pro">Pro 0.4.0 の新機能</span>
+		<h2>1年分の営業日カレンダーと、今週の営業日の画像</h2>
+		<p>「カレンダー画像」タブで、1か月分のほかに、1年分と1週間分の画像も作れるようになりました。日付はサイトのカレンダーと同じで、定休日・祝日・長期休暇・臨時休業も、そのまま入ります。</p>
+
+		<div class="feature">
+			<div>
+				<h3>A4 1枚の年間カレンダー（営業日数つき）</h3>
+				<p>1月〜12月の1年分か、4月から始まる年度の12か月を、A4 1枚にまとめます。月ごとと1年の<strong>営業日数・休業日数</strong>が入ります。</p>
+				<ul>
+					<li>取引先や仕入れ先にお渡しする、年間の営業日カレンダーに</li>
+					<li>求人票の年間休日を数えるときの参考に（下の注意をご覧ください）</li>
+					<li>休業日は数字を丸で囲むので、白黒で印刷しても分かります</li>
+					<li>「午前のみ営業 50日」のように、営業区分ごとの日数も入ります</li>
+				</ul>
+				<p>日数は、祝日・長期休暇・日付ごとに変えた日（臨時休業・臨時営業）も含めて、サイトのカレンダーの表示どおりに数えます。同じ日数は、設定画面にも月ごとの表で出ます。</p>
+				<p class="note">求人票の「年間休日」は、スタッフが休む日数です。お店の休業日にスタッフも休むなら、そのまま使えます。交代で休むお店では、ここの休業日数とは違うので、スタッフの休日を別に数えてください。</p>
+			</div>
+			<figure><div class="shot"><img src="img/year-simple.webp" width="1000" height="1415" alt="サンプル珈琲店の2027年 営業日カレンダー。12か月が A4 1枚に並び、休業日の数字は赤い丸で囲まれている。各月に「営業 22日・休業 9日」のような日数、下に営業日 289日・休業日 76日の合計" loading="lazy"></div><figcaption class="cap">見本：サンプル珈琲店（架空のお店です）の2027年。日曜・祝日が休み、土曜は午前のみ、年末年始と夏に休業。デザインはシンプル。</figcaption></figure>
+		</div>
+
+		<div class="feature stack">
+			<div>
+				<h3>今週の営業日を、1枚の画像に</h3>
+				<p>1週間の毎日を縦に並べ、その日の営業時間や休みを書いた画像です。見出しは「今週の営業日」「来週の営業日」、その先の週は日付入りの見出しが自動で入ります（自分で書き換えることもできます）。ストーリーズで「今週のお休み」を知らせるのに向いています。</p>
+				<ul>
+					<li>大きさは、ストーリーズ 1080×1920・正方形 1080×1080・縦長 1080×1350</li>
+					<li>4週間前から12週間先まで、どの週でも選べます</li>
+					<li>定休日に臨時で開ける日には「臨時営業」と入ります</li>
+					<li>「午前のみ」の日は 9:00〜13:00、のように、その日の営業時間も入れられます</li>
+				</ul>
+			</div>
+			<figure>
+				<div class="pair">
+					<div class="shot desk"><img src="img/week-simple-square.webp" width="600" height="600" alt="正方形の週の画像（シンプル）。12月27日から1月2日まで1日1行で、27日は臨時営業、28日は 9:00〜13:00 の午前のみ営業、29日から年末年始休業" loading="lazy"></div>
+					<div class="phone"><img src="img/week-chalk-story.webp" width="540" height="960" alt="ストーリーズの大きさの週の画像。黒板風のデザインで、12月27日から1月2日の営業日" loading="lazy"></div>
+				</div>
+				<figcaption class="cap">見本：サンプル珈琲店の12月27日〜1月2日（正方形はシンプル、ストーリーズは黒板風）。27日（日）は臨時営業、28日は午前のみ、29日から年末年始休業です。</figcaption>
+			</figure>
+		</div>
+
+		<div class="feature stack" id="designs">
+			<div>
+				<h3>デザインは10種類に</h3>
+				<p>これまでの4種類（シンプル・やわらか・モダン・ナチュラル）に、和風・黒板風と、季節の4種類（春・夏・秋・冬）が加わりました。1か月・1週間・1年の、どの画像でも選べます。印刷用の A4 と1年分は、インクを節約するため白地になります。</p>
+			</div>
+			<div>
+				<ul class="designs six">
+					<li><div class="shot"><img src="img/calimg-wa.webp" width="480" height="480" alt="和風のデザイン。生成り色の地に明朝体の見出しで、サンプル珈琲店の12月の営業日" loading="lazy"></div><p class="cap">和風</p></li>
+					<li><div class="shot"><img src="img/calimg-chalk.webp" width="480" height="480" alt="黒板風のデザイン。深い緑の黒板に木の枠と白い文字" loading="lazy"></div><p class="cap">黒板風</p></li>
+					<li><div class="shot"><img src="img/calimg-spring.webp" width="480" height="480" alt="春のデザイン。淡い桃色の地の隅に桜の花" loading="lazy"></div><p class="cap">春（桜）</p></li>
+					<li><div class="shot"><img src="img/calimg-summer.webp" width="480" height="480" alt="夏のデザイン。水色の地に太陽、下に波の模様" loading="lazy"></div><p class="cap">夏（波）</p></li>
+					<li><div class="shot"><img src="img/calimg-autumn.webp" width="480" height="480" alt="秋のデザイン。生成り色の地に紅葉の葉" loading="lazy"></div><p class="cap">秋（紅葉）</p></li>
+					<li><div class="shot"><img src="img/calimg-winter.webp" width="480" height="480" alt="冬のデザイン。淡い青の地に雪の結晶" loading="lazy"></div><p class="cap">冬（雪）</p></li>
+				</ul>
+				<p class="cap">見本：サンプル珈琲店、2026年12月（正方形）。桜や波などの絵柄はプラグインが描くので、外部から画像やフォントを読み込みません。</p>
+				<p class="note">黒板風の手書きらしい文字は、Windows に入っているフォントで描いています。Mac やスマートフォンでは端末にある別のフォントを使うため、見本とは字の形が変わります。</p>
+			</div>
+		</div>
+
+		<div class="feature stack">
+			<div>
+				<h3>A4 は PDF でも保存できます</h3>
+				<p>1か月分と1年分は「PDF で保存 (A4)」を押すと、A4 1枚の PDF になります。メールで取引先に送るときや、お店の外で印刷するときに便利です。PDF もお使いのブラウザーの中で作られ、どこにも送信されません。</p>
+				<div class="limits">
+					<p><strong>できること・できないこと</strong></p>
+					<ul>
+						<li>PDF の中身は、A4 の PNG と同じ絵です。文字も絵の一部なので、選んだり検索したりはできません。</li>
+						<li>PDF の保存と「印刷 (A4)」は、1か月分と1年分で使えます。1週間分は PNG で保存してください。</li>
+						<li>1年分の大きさは A4 縦だけです。</li>
+					</ul>
+				</div>
+			</div>
 		</div>
 	</div>
 </section>
@@ -397,7 +478,11 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(-
 				<tr><td>「ただいま営業中」の表示</td><td class="c no">－</td><td class="c yes">○</td></tr>
 				<tr><td>Google 向けの営業時間データ</td><td class="c no">－</td><td class="c yes">○</td></tr>
 				<tr><td>設定画面の日付選びに、長期休暇・営業区分も表示</td><td class="c no">－</td><td class="c yes">○</td></tr>
-				<tr><td>営業日のお知らせ画像（4デザイン・4サイズ・A4 印刷・投稿文）</td><td class="c no">－</td><td class="c yes">○</td></tr>
+				<tr><td>1か月の営業日のお知らせ画像（4サイズ・A4 印刷・投稿文）</td><td class="c no">－</td><td class="c yes">○</td></tr>
+				<tr><td>今週の営業日の画像（ストーリーズ・正方形・縦長）</td><td class="c no">－</td><td class="c yes">○</td></tr>
+				<tr><td>A4 1枚の年間カレンダー（月ごと・1年の営業日数つき）</td><td class="c no">－</td><td class="c yes">○</td></tr>
+				<tr><td>画像のデザイン10種類（和風・黒板風・季節の4種類など）</td><td class="c no">－</td><td class="c yes">○</td></tr>
+				<tr><td>A4 の PDF 保存（1か月分・1年分）</td><td class="c no">－</td><td class="c yes">○</td></tr>
 				<tr><td>Contact Form 7 の日付欄で、休業日を選べなくする</td><td class="c no">－</td><td class="c yes">○</td></tr>
 				<tr><td>自動返信メールに「ご返信は◯日以降」の一文</td><td class="c no">－</td><td class="c yes">○</td></tr>
 				<tr><td>フォームの上に「本日は休業日です」のお知らせ</td><td class="c no">－</td><td class="c yes">○</td></tr>
@@ -499,19 +584,22 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(-
 <section class="soft">
 	<div class="wrap narrow">
 		<h2>よくある質問</h2>
-		<details><summary>無料版だけでも使えますか？</summary><p>はい。定休日・祝日・臨時休業の表示、日付のクリック入力、前の月・次の月のボタン、色の設定は無料版でできます。営業区分・お知らせバー・営業時間・お知らせ画像・フォーム連携が要らなければ、無料版のままで十分です。</p></details>
+		<details><summary>無料版だけでも使えますか？</summary><p>はい。定休日・祝日・臨時休業の表示、日付のクリック入力、前の月・次の月のボタン、色の設定は無料版でできます。営業区分・お知らせバー・営業時間・お知らせ画像・年間カレンダー・フォーム連携が要らなければ、無料版のままで十分です。</p></details>
 		<details><summary>Google の検索結果に営業時間が出ますか？</summary><p>Pro は、Google が読み取れる形で営業時間と休業日をページに書き込みます。ただ、検索結果や地図に表示するかどうかは Google が決めるため、表示されるとはお約束できません。Google ビジネスプロフィールの営業時間も、あわせて更新してください。</p></details>
 		<details><summary>夜0時をまたぐ営業（18:00〜翌2:00 など）も入りますか？</summary><p>入ります。終了の時刻を開始より早く入れると、夜0時をまたぐ営業として扱い、深夜も「ただいま営業中」と表示します。</p></details>
 		<details><summary>パソコンに詳しくなくても設定できますか？</summary><p>設定画面はすべて日本語です。曜日を選ぶ、カレンダーの日付をクリックする、といった操作だけで、コードを書く必要はありません。フォーム連携だけは、Contact Form 7 のフォームの日付欄に <code>eigyo</code> と1語書き足す作業があります（書き方は設定画面からコピーできます）。</p></details>
 		<details><summary>Contact Form 7 以外のフォームでも使えますか？</summary><p>いまは Contact Form 7 だけに対応しています。ほかのフォームプラグインや、外部の予約サービスのフォームでは、日付欄のカレンダーやメールの一文は使えません。お使いのフォームで使えるかどうかは、14日間のお試しで確かめてください。</p></details>
-		<details><summary>お知らせ画像に、お店のロゴや写真は入れられますか？</summary><p>いいえ。画像に入れられるのは、店名・見出し・ひとことの文字と、4つのデザイン・アクセントの色です。ロゴを入れたいときは、保存した画像に、画像編集アプリなどで重ねてください。</p></details>
-		<details><summary>お知らせ画像は Instagram に自動で投稿されますか？</summary><p>いいえ。画像は PNG で保存（または A4 で印刷）するところまでです。投稿は、保存した画像と「文章をコピー」で写した文章を使って、ご自分で行ってください。</p></details>
-		<details><summary>無料版はどの版が必要ですか？</summary><p>Pro 0.3.0 は、無料版 0.1.2 以降で動きます。設定画面で日付をクリックする機能は無料版 0.2.0 からなので、その日付選びに長期休暇などを表示するには無料版 0.2.0 以降が必要です。無料版はいつも最新にしておくのがおすすめです。</p></details>
+		<details><summary>お知らせ画像に、お店のロゴや写真は入れられますか？</summary><p>いいえ。画像に入れられるのは、店名・見出し・ひとことの文字と、10種類のデザイン・アクセントの色です。ロゴを入れたいときは、保存した画像に、画像編集アプリなどで重ねてください。</p></details>
+		<details><summary>お知らせ画像は Instagram に自動で投稿されますか？</summary><p>いいえ。画像は PNG・PDF で保存するか、A4 で印刷するところまでです。投稿は、保存した画像と「文章をコピー」で写した文章を使って、ご自分で行ってください。</p></details>
+		<details><summary>年間の休業日数は、求人票の「年間休日」に使えますか？</summary><p>お店の休業日にスタッフも休むなら、使えます。年間カレンダーの日数は、お店のカレンダーの休業日を数えたものです。スタッフが交代で休むお店では、スタッフの休日の数と違うので、別に数えてください。</p></details>
+			<details><summary>PDF の文字は、選んだり検索したりできますか？</summary><p>できません。PDF の中身は A4 の PNG と同じ絵を印刷向けの細かさで入れたもので、文字も絵の一部です。見た目は PNG と同じです。</p></details>
+			<details><summary>お店のプリンターで印刷できますか？</summary><p>できます。1か月分と1年分は「印刷 (A4)」を押すと、ブラウザーの印刷画面が開きます。A4 は白地なので、インクも節約できます。PDF で保存して、あとから印刷してもかまいません。</p></details>
+			<details><summary>無料版はどの版が必要ですか？</summary><p>Pro 0.4.0 は、無料版 0.1.2 以降で動きます。設定画面で日付をクリックする機能は無料版 0.2.0 からなので、その日付選びに長期休暇などを表示するには無料版 0.2.0 以降が必要です。無料版はいつも最新にしておくのがおすすめです。</p></details>
 		<details><summary>お使いのテーマで表示できますか？</summary><p>WordPress 6.6 以降で、ブロック・ショートコード・ウィジェットのどれかが使えるテーマなら表示できます。お試し期間中に、ご自分のサイトで確かめてください。</p></details>
 		<details><summary>年額を更新しないとどうなりますか？</summary><p>Pro の機能はそのまま使えます。新しい版の受け取りとサポートが止まります。</p></details>
 		<details><summary>返金はできますか？</summary><p>購入から14日以内なら、理由を問わず全額返金します。</p></details>
 		<details><summary>領収書は出ますか？</summary><p>購入後、英語の領収書（PDF）がメールで届きます。販売元は Freemius です。</p></details>
-		<details><summary>外部にデータを送りますか？</summary><p>カレンダーの表示や祝日の計算で、外部に通信はしません。お知らせ画像もブラウザーの中で作るので、どこにも送りません。Pro はライセンスの確認と更新のためだけに Freemius と通信します。</p></details>
+		<details><summary>外部にデータを送りますか？</summary><p>カレンダーの表示や祝日の計算で、外部に通信はしません。お知らせ画像・年間カレンダー・PDF もブラウザーの中で作るので、どこにも送りません。Pro はライセンスの確認と更新のためだけに Freemius と通信します。</p></details>
 		<details><summary>問い合わせはどこからできますか？</summary><p>Pro を入れると、設定画面（設定 → 営業日カレンダー Pro）の一番下に問い合わせのリンクが出ます。フォームは英語ですが、日本語で書いてかまいません（50文字以上）。購入前のご質問も、14日間のお試しで Pro を入れてから、そこから送ってください。</p></details>
 	</div>
 </section>
