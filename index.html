@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>営業日カレンダー Pro｜「午前のみ」「年末年始休業」まで伝わる WordPress の営業日カレンダー</title>
-<meta name="description" content="無料の WordPress プラグイン「営業日カレンダー」の追加機能。午前のみ営業・予約のみなどの色分け、営業時間と「ただいま営業中」の表示、Google 向けの営業時間データ、年末年始の休業のお知らせバー、毎年くり返す長期休暇、店舗ごとのカレンダー。14日間無料でお試しできます（カード登録不要）。">
+<meta name="description" content="無料の WordPress プラグイン「営業日カレンダー」の追加機能。午前のみ営業・予約のみなどの色分け、営業時間と「ただいま営業中」の表示、Google 向けの営業時間データ、年末年始の休業のお知らせバー、毎年くり返す長期休暇、店舗ごとのカレンダー、Instagram・LINE・店頭用の営業日のお知らせ画像、Contact Form 7 の日付欄で休業日を選べなくする機能。14日間無料でお試しできます（カード登録不要）。">
 <meta property="og:type" content="website">
 <meta property="og:title" content="営業日カレンダー Pro">
 <meta property="og:description" content="「午前のみ」「年末年始休業」まで伝わる営業日カレンダー。14日間無料でお試しできます。">
@@ -64,7 +64,7 @@ figure{margin:0}
 table{width:100%;border-collapse:collapse;font-size:16px;background:#fff}
 th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
 thead th{background:var(--soft)}
-td.c{text-align:center;white-space:nowrap}
+td.c,th.c{text-align:center;white-space:nowrap}
 .yes{color:var(--accent);font-weight:700}
 .no{color:#8c8f94}
 .tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
@@ -92,6 +92,23 @@ details{border:1px solid var(--line);border-radius:10px;padding:14px 18px;backgr
 summary{font-weight:700;cursor:pointer}
 details p{margin:12px 0 0}
 footer.bottom{padding:36px 0 48px;font-size:14px;color:var(--sub)}
+.designs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:0 0 6px;padding:0;list-style:none}
+@media(min-width:760px){.designs{grid-template-columns:repeat(4,1fr)}}
+.designs li{margin:0}
+.designs .cap{margin-top:4px;text-align:center}
+.pair{display:grid;grid-template-columns:1fr;gap:20px;align-items:start}
+@media(min-width:700px){.pair{grid-template-columns:minmax(0,600px) minmax(0,300px);justify-content:start;gap:32px}}
+.feature.stack{grid-template-columns:1fr}
+.pair .phone{max-width:300px}
+@media(max-width:699px){.pair .desk{display:none}}
+.feature.stack > div:first-child{max-width:760px}
+.phone-sm{max-width:300px;margin:0 auto}
+.textbox{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:15px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.textbox-label{font-size:14px;font-weight:700;color:var(--sub);margin:0 0 6px}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
+.limits{background:var(--warm);border:1px solid #f0d4a8;border-radius:10px;padding:14px 18px;font-size:15px;margin-top:6px}
+.limits ul{margin:6px 0 0;padding-left:1.2em}
+.limits p{margin:0}
 .sticky{position:sticky;bottom:0;z-index:5;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:10px 0;display:none}
 @media(max-width:760px){header.top .btn,.brand small{display:none}.sticky{display:block}.sticky .wrap{display:flex;gap:10px;align-items:center;justify-content:space-between}.sticky .btn{flex:1}}
 </style>
@@ -111,7 +128,7 @@ footer.bottom{padding:36px 0 48px;font-size:14px;color:var(--sub)}
 	<div class="wrap hero-grid">
 		<div>
 			<h1>「午前のみ」も「年末年始休業」も、<br>お客様にきちんと伝わるカレンダーに。</h1>
-			<p class="lead">無料のプラグイン「営業日カレンダー」に足す、お店のための追加機能です。土曜は午前だけ、火曜は予約のみ、年末年始はお休み――カレンダーを見ればすぐ分かり、休業が近づくとサイトの一番上でお知らせします。営業時間と「ただいま営業中」の表示、Google 向けの営業時間データにも対応しました。</p>
+			<p class="lead">無料のプラグイン「営業日カレンダー」に足す、お店のための追加機能です。土曜は午前だけ、火曜は予約のみ、年末年始はお休み――カレンダーを見ればすぐ分かり、休業が近づくとサイトの一番上でお知らせします。営業時間と「ただいま営業中」の表示、Google 向けの営業時間データ、毎月の営業日のお知らせ画像づくり、予約フォームで休みの日を選べなくする機能もそろっています。</p>
 			<div class="cta-row">
 				<a class="btn btn-main" href="#trial">14日間 無料で試す</a>
 				<a class="btn btn-sub" href="#price">価格を見る</a>
@@ -219,6 +236,131 @@ footer.bottom{padding:36px 0 48px;font-size:14px;color:var(--sub)}
 	</div>
 </section>
 
+<section class="soft" id="image">
+	<div class="wrap">
+		<span class="tag tag-pro">Pro 0.3.0 の新機能</span>
+		<h2>毎月の営業日のお知らせ画像を、ワンクリックで</h2>
+		<p>Instagram や LINE に載せる「◯月の営業日」の画像を、設定画面で作れます。月を選ぶだけで、サイトのカレンダーと同じ休業日・祝日・年末年始の休み・「短縮」などの印が入った画像になります。毎月、画像アプリで日付を打ち直す手間がなくなります。</p>
+		<ul class="designs">
+			<li><div class="shot"><img src="img/calimg-simple.webp" width="480" height="480" alt="シンプルのデザイン。白地に紺の線で、サンプルベーカリーの12月の営業日" loading="lazy"></div><p class="cap">シンプル</p></li>
+			<li><div class="shot"><img src="img/calimg-soft.webp" width="480" height="480" alt="やわらかのデザイン。淡い地に角の丸いマス" loading="lazy"></div><p class="cap">やわらか</p></li>
+			<li><div class="shot"><img src="img/calimg-modern.webp" width="480" height="480" alt="モダンのデザイン。上部に色の帯と大きな見出し" loading="lazy"></div><p class="cap">モダン</p></li>
+			<li><div class="shot"><img src="img/calimg-natural.webp" width="480" height="480" alt="ナチュラルのデザイン。生成り色の地に落ち着いた緑" loading="lazy"></div><p class="cap">ナチュラル</p></li>
+		</ul>
+		<p class="cap">どれも実際にプラグインで作った画像です（見本：サンプルベーカリー、2026年12月。月曜定休、日曜は短縮営業、12月31日から年末年始休業）。アクセントの色は自由に変えられます。</p>
+
+		<div class="feature">
+			<div>
+				<h3>大きさは4種類。印刷用の A4 も</h3>
+				<ul>
+					<li>正方形 1080×1080（Instagram の投稿、LINE）</li>
+					<li>縦長 1080×1350（Instagram の投稿）</li>
+					<li>ストーリーズ 1080×1920（Instagram・LINE のストーリー）</li>
+					<li>A4 縦（お店の入口や受付に貼る印刷用。インクを節約する白地）</li>
+				</ul>
+				<p>店名・見出し・ひとこと（「パンのご予約はお電話で承ります。」など）を入れられ、営業時間・凡例・祝日名を載せるかどうかも選べます。休業日には「休」の文字が入るので、色が見分けにくい方にも伝わります。</p>
+			</div>
+			<figure><div class="shot"><img src="img/calimg-sizes.webp" width="1200" height="399" alt="同じ月の画像を4つの大きさで並べたもの。左から正方形、縦長、ストーリーズ、A4" loading="lazy"></div><figcaption class="cap">左から正方形・縦長・ストーリーズ・A4（デザインはナチュラル）</figcaption></figure>
+		</div>
+
+		<div class="feature stack">
+			<div>
+				<h3>選ぶと、その場で見本が変わります</h3>
+				<p>設定画面の「カレンダー画像」タブで月・大きさ・デザインを選ぶと、見本がすぐに描き直されます。できあがったら「PNG で保存」か「印刷 (A4)」を押すだけです。選んだ内容はカレンダーごとに覚えているので、来月は月を変えるだけで済みます。</p>
+				<p>投稿にそのまま使える文章も一緒にでき、「文章をコピー」で写せます。</p>
+				<p class="textbox-label">投稿用の文章（上の見本と一緒に作られたもの）</p>
+				<p class="textbox">サンプルベーカリー
+12月の営業日
+
+休業日: 2日 (水)、7日 (月)、14日 (月)、21日 (月)、28日 (月)、31日 (木)
+短縮営業: 6日 (日)、13日 (日)、20日 (日)、27日 (日)
+年末年始休業: 12月31日 (木)〜1月4日 (月)
+営業時間: 日 7:00〜15:00 / 火〜土 7:00〜18:00
+
+パンのご予約はお電話で承ります。</p>
+			</div>
+			<figure><div class="shot"><img src="img/calimg-settings.webp" width="1100" height="1081" alt="設定画面のカレンダー画像タブ。左に月・サイズ・デザイン・店名などの選択欄、右に画像の見本" loading="lazy"></div><figcaption class="cap">設定画面の「カレンダー画像」タブ</figcaption></figure>
+		</div>
+
+		<div class="feature">
+			<div>
+				<h3>スマートフォンのストーリーズにも</h3>
+				<p>縦に長いストーリーズの大きさでは日付の数字を大きくして、スマートフォンの画面いっぱいで読みやすくしています。</p>
+				<div class="limits">
+					<p><strong>できること・できないこと</strong></p>
+					<ul>
+						<li>画像はお使いのブラウザーの中で作られ、どこにも送信されません。保存した画像は、端末のダウンロードに入ります。</li>
+						<li>Instagram や LINE への投稿は、保存した画像を使ってご自分で行ってください。自動では投稿しません。</li>
+						<li>文字はお使いの端末のフォントで描くため、端末によって字の形が少し変わります。</li>
+						<li>祝日名が入りきらないときは、祝日名を省きます（休業日の「休」の印はそのまま残ります）。正方形・縦長、とくに6週にわたる月で起きやすくなります。</li>
+						<li>ロゴや写真は入れられません。入れられるのは文字（店名・見出し・ひとこと）です。</li>
+					</ul>
+				</div>
+			</div>
+			<figure class="phone-sm"><div class="phone"><img src="img/calimg-story.webp" width="540" height="960" alt="ストーリーズの大きさの画像。やわらかのデザインで12月の営業日" loading="lazy"></div><figcaption class="cap">ストーリーズ（やわらか）</figcaption></figure>
+		</div>
+	</div>
+</section>
+
+<section id="form">
+	<div class="wrap">
+		<span class="tag tag-pro">Pro 0.3.0 の新機能</span>
+		<h2>予約・お問い合わせフォームで、休みの日を選べないように</h2>
+		<p>無料のフォームプラグイン「Contact Form 7」の日付欄に、お店のカレンダーを付けられます。お客様はカレンダーから日付を選び、<strong>休業日と過ぎた日は選べません</strong>。「予約のみ」「短縮営業」などの日は、印つきで選べます。</p>
+		<p class="note"><strong>Contact Form 7（無料・WordPress 公式ディレクトリで配布）が必要です。</strong>ほかのフォームプラグインには、いまは対応していません。</p>
+
+		<div class="feature stack">
+			<div>
+				<h3>日付欄に「eigyo」と足すだけ</h3>
+				<p>Contact Form 7 のフォームの日付欄に <code>eigyo</code> という語を足します。たとえば <code>[date* visit-date eigyo]</code> です。書き方は設定画面の「Contact Form 7」タブにあり、コピーボタンで写せます。</p>
+				<ul>
+					<li><code>ahead:2</code> を足すと、2営業日先から選べるようにできます</li>
+					<li>店舗ごとのカレンダーを使うときは <code>calendar:</code> で指定します</li>
+					<li>送信されたときに、サーバーでもう一度日付を確かめます。休業日を直接入力されても受け付けません</li>
+				</ul>
+			</div>
+			<figure>
+				<div class="pair">
+					<div class="shot desk"><img src="img/cf7-picker.webp" width="760" height="963" alt="サンプル美容室の予約フォーム。上に「本日は休業日です」のお知らせ。日付欄は月のカレンダーで、休業日と過ぎた日は選べず、12月9日が選ばれている" loading="lazy"></div>
+					<div class="phone"><img src="img/cf7-picker-phone.webp" width="600" height="1233" alt="同じフォームをスマートフォンの幅で表示したところ" loading="lazy"></div>
+				</div>
+				<figcaption class="cap">見本：サンプル美容室（月曜定休・第3火曜休み・火曜は予約のみ）。休業日の月曜10時に開いたところです。</figcaption>
+			</figure>
+		</div>
+
+		<div class="feature stack">
+			<div>
+				<h3>休みの日の問い合わせには「ご返信は◯日以降」</h3>
+				<p>お客様への自動返信メールに <code>[_eigyo_reply_notice]</code> を入れておくと、休業日（営業時間を入れている場合は営業時間外も）に届いた問い合わせにだけ、いつ返信するかの一文が入ります。営業中に届いたものには何も入りません。</p>
+				<p class="textbox-label">自動返信メールの例（休業日の月曜に届いた場合）</p>
+				<p class="textbox">見本 花子 様
+
+サンプル美容室へのお問い合わせ、ありがとうございます。
+本日は休業日のため、ご返信は12月8日 (火)以降となります。
+
+ご来店希望日: 2026-12-09
+
+内容を確認のうえ、担当よりご連絡いたします。
+
+--
+サンプル美容室</p>
+				<p class="note" style="margin-top:10px">次の営業日を入れる <code>[_eigyo_next_open]</code>、本日の営業状況を入れる <code>[_eigyo_today]</code> もあります。</p>
+			</div>
+			<figure><div class="shot"><img src="img/cf7-settings.webp" width="1100" height="956" alt="設定画面の Contact Form 7 タブ。日付欄とメールタグの書き方にコピーボタン、自動返信の例、休業中のお知らせのスイッチ" loading="lazy"></div><figcaption class="cap">設定画面の「Contact Form 7」タブ</figcaption></figure>
+		</div>
+
+		<div class="feature">
+			<div>
+				<h3>休みの間は、フォームの上でお知らせ</h3>
+				<p>スイッチを入れると、休みの間だけフォームの上に「本日は休業日です。フォームは送信いただけますが、ご返信は12月8日 (火)以降となります。」のようなお知らせが出ます（初期設定はオフ）。見ている人の端末の時計で判断するので、キャッシュされたページでもずれません。</p>
+				<h3 style="margin-top:22px">JavaScript が動かないときも、送信時にお断り</h3>
+				<p>JavaScript が動かない環境では、カレンダーの代わりにブラウザー標準の日付欄が出ます。そこに休業日を入力して送信されても、受け付けずに別の日を選んでもらいます。</p>
+			</div>
+			<figure><div class="shot"><img src="img/cf7-refused.webp" width="760" height="330" alt="日付欄の下に「申し訳ありません。12月14日 (月)は休業日です。別の日を選んでください。」と表示されたフォーム" loading="lazy"></div><figcaption class="cap">休業日の12月14日（月）を入力して送信したところ</figcaption></figure>
+		</div>
+	</div>
+</section>
+
 <section class="soft">
 	<div class="wrap">
 		<h2>スマートフォンでも見やすく</h2>
@@ -243,6 +385,10 @@ footer.bottom{padding:36px 0 48px;font-size:14px;color:var(--sub)}
 				<tr><td>臨時休業日・臨時営業日</td><td class="c yes">○</td><td class="c yes">○</td></tr>
 				<tr><td>「本日は営業日です」の表示</td><td class="c yes">○</td><td class="c yes">○</td></tr>
 				<tr><td>ブロック・ショートコード・ウィジェット</td><td class="c yes">○</td><td class="c yes">○</td></tr>
+				<tr><td>設定画面で日付をクリックして臨時休業・臨時営業</td><td class="c yes">○</td><td class="c yes">○</td></tr>
+				<tr><td>前の月・次の月のボタン</td><td class="c yes">○</td><td class="c yes">○</td></tr>
+				<tr><td>キャッシュされたページでも「今日」がずれない</td><td class="c yes">○</td><td class="c yes">○</td></tr>
+				<tr><td>カレンダーの色を設定画面で選ぶ</td><td class="c yes">○</td><td class="c yes">○</td></tr>
 				<tr><td>午前のみ・予約のみなどの営業区分</td><td class="c no">－</td><td class="c yes">○</td></tr>
 				<tr><td>休業のお知らせバー（再開日つき）</td><td class="c no">－</td><td class="c yes">○</td></tr>
 				<tr><td>長期休暇の期間登録・毎年くり返し</td><td class="c no">－</td><td class="c yes">○</td></tr>
@@ -250,10 +396,15 @@ footer.bottom{padding:36px 0 48px;font-size:14px;color:var(--sub)}
 				<tr><td>営業時間・昼休み・最終受付の表示</td><td class="c no">－</td><td class="c yes">○</td></tr>
 				<tr><td>「ただいま営業中」の表示</td><td class="c no">－</td><td class="c yes">○</td></tr>
 				<tr><td>Google 向けの営業時間データ</td><td class="c no">－</td><td class="c yes">○</td></tr>
+				<tr><td>設定画面の日付選びに、長期休暇・営業区分も表示</td><td class="c no">－</td><td class="c yes">○</td></tr>
+				<tr><td>営業日のお知らせ画像（4デザイン・4サイズ・A4 印刷・投稿文）</td><td class="c no">－</td><td class="c yes">○</td></tr>
+				<tr><td>Contact Form 7 の日付欄で、休業日を選べなくする</td><td class="c no">－</td><td class="c yes">○</td></tr>
+				<tr><td>自動返信メールに「ご返信は◯日以降」の一文</td><td class="c no">－</td><td class="c yes">○</td></tr>
+				<tr><td>フォームの上に「本日は休業日です」のお知らせ</td><td class="c no">－</td><td class="c yes">○</td></tr>
 			</tbody>
 		</table>
 		</div>
-		<p class="note" style="margin-top:12px">Pro は無料版に足して使う追加プラグインです。無料版（WordPress 公式ディレクトリで配布）も入れておいてください。</p>
+		<p class="note" style="margin-top:12px">Pro は無料版に足して使う追加プラグインです。無料版（WordPress 公式ディレクトリで配布）も入れておいてください。日付のクリック入力・月送り・色の設定は、無料版 0.2.0 からの機能です。Contact Form 7 の機能を使うには、Contact Form 7（無料）も必要です。</p>
 	</div>
 </section>
 
@@ -348,15 +499,19 @@ footer.bottom{padding:36px 0 48px;font-size:14px;color:var(--sub)}
 <section class="soft">
 	<div class="wrap narrow">
 		<h2>よくある質問</h2>
-		<details><summary>無料版だけでも使えますか？</summary><p>はい。定休日・祝日・臨時休業の表示は無料版でできます。営業区分・お知らせバー・営業時間の表示が要らなければ、無料版のままで十分です。</p></details>
+		<details><summary>無料版だけでも使えますか？</summary><p>はい。定休日・祝日・臨時休業の表示、日付のクリック入力、前の月・次の月のボタン、色の設定は無料版でできます。営業区分・お知らせバー・営業時間・お知らせ画像・フォーム連携が要らなければ、無料版のままで十分です。</p></details>
 		<details><summary>Google の検索結果に営業時間が出ますか？</summary><p>Pro は、Google が読み取れる形で営業時間と休業日をページに書き込みます。ただ、検索結果や地図に表示するかどうかは Google が決めるため、表示されるとはお約束できません。Google ビジネスプロフィールの営業時間も、あわせて更新してください。</p></details>
 		<details><summary>夜0時をまたぐ営業（18:00〜翌2:00 など）も入りますか？</summary><p>入ります。終了の時刻を開始より早く入れると、夜0時をまたぐ営業として扱い、深夜も「ただいま営業中」と表示します。</p></details>
-		<details><summary>パソコンに詳しくなくても設定できますか？</summary><p>設定画面はすべて日本語です。曜日を選ぶ、日付を1行に1つ書く、といった入力だけで、コードを書く必要はありません。</p></details>
+		<details><summary>パソコンに詳しくなくても設定できますか？</summary><p>設定画面はすべて日本語です。曜日を選ぶ、カレンダーの日付をクリックする、といった操作だけで、コードを書く必要はありません。フォーム連携だけは、Contact Form 7 のフォームの日付欄に <code>eigyo</code> と1語書き足す作業があります（書き方は設定画面からコピーできます）。</p></details>
+		<details><summary>Contact Form 7 以外のフォームでも使えますか？</summary><p>いまは Contact Form 7 だけに対応しています。ほかのフォームプラグインや、外部の予約サービスのフォームでは、日付欄のカレンダーやメールの一文は使えません。お使いのフォームで使えるかどうかは、14日間のお試しで確かめてください。</p></details>
+		<details><summary>お知らせ画像に、お店のロゴや写真は入れられますか？</summary><p>いいえ。画像に入れられるのは、店名・見出し・ひとことの文字と、4つのデザイン・アクセントの色です。ロゴを入れたいときは、保存した画像に、画像編集アプリなどで重ねてください。</p></details>
+		<details><summary>お知らせ画像は Instagram に自動で投稿されますか？</summary><p>いいえ。画像は PNG で保存（または A4 で印刷）するところまでです。投稿は、保存した画像と「文章をコピー」で写した文章を使って、ご自分で行ってください。</p></details>
+		<details><summary>無料版はどの版が必要ですか？</summary><p>Pro 0.3.0 は、無料版 0.1.2 以降で動きます。設定画面で日付をクリックする機能は無料版 0.2.0 からなので、その日付選びに長期休暇などを表示するには無料版 0.2.0 以降が必要です。無料版はいつも最新にしておくのがおすすめです。</p></details>
 		<details><summary>お使いのテーマで表示できますか？</summary><p>WordPress 6.6 以降で、ブロック・ショートコード・ウィジェットのどれかが使えるテーマなら表示できます。お試し期間中に、ご自分のサイトで確かめてください。</p></details>
 		<details><summary>年額を更新しないとどうなりますか？</summary><p>Pro の機能はそのまま使えます。新しい版の受け取りとサポートが止まります。</p></details>
 		<details><summary>返金はできますか？</summary><p>購入から14日以内なら、理由を問わず全額返金します。</p></details>
 		<details><summary>領収書は出ますか？</summary><p>購入後、英語の領収書（PDF）がメールで届きます。販売元は Freemius です。</p></details>
-		<details><summary>外部にデータを送りますか？</summary><p>カレンダーの表示や祝日の計算で、外部に通信はしません。Pro はライセンスの確認と更新のためだけに Freemius と通信します。</p></details>
+		<details><summary>外部にデータを送りますか？</summary><p>カレンダーの表示や祝日の計算で、外部に通信はしません。お知らせ画像もブラウザーの中で作るので、どこにも送りません。Pro はライセンスの確認と更新のためだけに Freemius と通信します。</p></details>
 		<details><summary>問い合わせはどこからできますか？</summary><p>Pro を入れると、設定画面（設定 → 営業日カレンダー Pro）の一番下に問い合わせのリンクが出ます。フォームは英語ですが、日本語で書いてかまいません（50文字以上）。購入前のご質問も、14日間のお試しで Pro を入れてから、そこから送ってください。</p></details>
 	</div>
 </section>
