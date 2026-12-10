@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>営業日カレンダー Pro｜「午前のみ」「年末年始休業」まで伝わる WordPress の営業日カレンダー</title>
-<meta name="description" content="無料の WordPress プラグイン「営業日カレンダー」の追加機能。午前のみ営業・予約のみなどの色分け、営業時間と「ただいま営業中」の表示、Google 向けの営業時間データ、年末年始の休業のお知らせバー、毎年くり返す長期休暇、店舗ごとのカレンダー、Instagram・LINE・店頭用の営業日のお知らせ画像（1か月・1週間）、営業日数つきの A4 年間カレンダー、Contact Form 7 の日付欄で休業日を選べなくする機能。14日間無料でお試しできます（カード登録不要）。">
+<meta name="description" content="無料の WordPress プラグイン「営業日カレンダー」の追加機能。午前のみ営業・予約のみなどの色分け、営業時間と「ただいま営業中」の表示、Google 向けの営業時間データ、年末年始の休業のお知らせバー、毎年くり返す長期休暇、店舗ごとのカレンダー、Instagram・LINE・店頭用の営業日のお知らせ画像（1か月・2か月・1週間・A4 縦横の年間カレンダー、店舗ロゴ・QR コード・PDF 保存対応）、Contact Form 7 の日付欄で休業日を選べなくする機能。14日間無料でお試しできます（カード登録不要）。">
 <link rel="canonical" href="https://tystudio-jp.github.io/eigyo-calendar/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="営業日カレンダー Pro">
@@ -115,7 +115,7 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(-
 @media(max-width:760px){header.top .btn,.brand small{display:none}.sticky{display:block}.sticky .wrap{display:flex;gap:10px;align-items:center;justify-content:space-between}.sticky .btn{flex:1}}
 </style>
 <!-- structured-data -->
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://tystudio-jp.github.io/#org","name":"TYStudio","url":"https://tystudio-jp.github.io/","logo":"https://tystudio-jp.github.io/img/tystudio-mark.png","description":"日本のお店や会社の WordPress サイト向けのプラグインと、Windows アプリを作っています。","sameAs":["https://profiles.wordpress.org/tystudiojp/","https://github.com/TYStudio-JP","https://x.com/TYStudioJP"]},{"@type":"SoftwareApplication","@id":"https://tystudio-jp.github.io/eigyo-calendar/#software","name":"営業日カレンダー","description":"定休日・日本の祝日・臨時休業を月のカレンダーで見せる WordPress プラグイン。祝日・振替休日・国民の休日は、祝日法の決まりから自動で計算します。","url":"https://tystudio-jp.github.io/eigyo-calendar/","image":"https://tystudio-jp.github.io/img/calendar-pro.webp","applicationCategory":"BusinessApplication","publisher":{"@id":"https://tystudio-jp.github.io/#org"},"alternateName":"Eigyo Calendar","applicationSubCategory":"WordPress plugin","operatingSystem":"WordPress","offers":[{"@type":"Offer","name":"無料版","price":"0","priceCurrency":"USD","url":"https://ja.wordpress.org/plugins/eigyo-calendar/"},{"@type":"AggregateOffer","name":"Pro（年額）","lowPrice":"29","highPrice":"99","priceCurrency":"USD","offerCount":"3","url":"https://tystudio-jp.github.io/eigyo-calendar/"},{"@type":"AggregateOffer","name":"Pro（買い切り）","lowPrice":"59","highPrice":"199","priceCurrency":"USD","offerCount":"3","url":"https://tystudio-jp.github.io/eigyo-calendar/"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TYStudio","item":"https://tystudio-jp.github.io/"},{"@type":"ListItem","position":2,"name":"営業日カレンダー","item":"https://tystudio-jp.github.io/eigyo-calendar/"}]},{"@type":"FAQPage","@id":"https://tystudio-jp.github.io/eigyo-calendar/#faq","inLanguage":"ja","mainEntity":[{"@type":"Question","name":"無料版だけでも使えますか？","acceptedAnswer":{"@type":"Answer","text":"はい。定休日・祝日・臨時休業の表示、日付のクリック入力、前の月・次の月のボタン、色の設定は無料版でできます。営業区分・お知らせバー・営業時間・お知らせ画像・年間カレンダー・フォーム連携が要らなければ、無料版のままで十分です。"}},{"@type":"Question","name":"Google の検索結果に営業時間が出ますか？","acceptedAnswer":{"@type":"Answer","text":"Pro は、Google が読み取れる形で営業時間と休業日をページに書き込みます。ただ、検索結果や地図に表示するかどうかは Google が決めるため、表示されるとはお約束できません。Google ビジネスプロフィールの営業時間も、あわせて更新してください。"}},{"@type":"Question","name":"夜0時をまたぐ営業（18:00〜翌2:00 など）も入りますか？","acceptedAnswer":{"@type":"Answer","text":"入ります。終了の時刻を開始より早く入れると、夜0時をまたぐ営業として扱い、深夜も「ただいま営業中」と表示します。"}},{"@type":"Question","name":"パソコンに詳しくなくても設定できますか？","acceptedAnswer":{"@type":"Answer","text":"設定画面はすべて日本語です。曜日を選ぶ、カレンダーの日付をクリックする、といった操作だけで、コードを書く必要はありません。フォーム連携だけは、Contact Form 7 のフォームの日付欄に eigyo と1語書き足す作業があります（書き方は設定画面からコピーできます）。"}},{"@type":"Question","name":"Contact Form 7 以外のフォームでも使えますか？","acceptedAnswer":{"@type":"Answer","text":"いまは Contact Form 7 だけに対応しています。ほかのフォームプラグインや、外部の予約サービスのフォームでは、日付欄のカレンダーやメールの一文は使えません。お使いのフォームで使えるかどうかは、14日間のお試しで確かめてください。"}},{"@type":"Question","name":"お知らせ画像に、お店のロゴや写真は入れられますか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。画像に入れられるのは、店名・見出し・ひとことの文字と、10種類のデザイン・アクセントの色です。ロゴを入れたいときは、保存した画像に、画像編集アプリなどで重ねてください。"}},{"@type":"Question","name":"お知らせ画像は Instagram に自動で投稿されますか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。画像は PNG・PDF で保存するか、A4 で印刷するところまでです。投稿は、保存した画像と「文章をコピー」で写した文章を使って、ご自分で行ってください。"}},{"@type":"Question","name":"年間の休業日数は、求人票の「年間休日」に使えますか？","acceptedAnswer":{"@type":"Answer","text":"お店の休業日にスタッフも休むなら、使えます。年間カレンダーの日数は、お店のカレンダーの休業日を数えたものです。スタッフが交代で休むお店では、スタッフの休日の数と違うので、別に数えてください。"}},{"@type":"Question","name":"PDF の文字は、選んだり検索したりできますか？","acceptedAnswer":{"@type":"Answer","text":"できません。PDF の中身は A4 の PNG と同じ絵を印刷向けの細かさで入れたもので、文字も絵の一部です。見た目は PNG とほぼ同じです。"}},{"@type":"Question","name":"お店のプリンターで印刷できますか？","acceptedAnswer":{"@type":"Answer","text":"できます。1か月分と1年分は「印刷 (A4)」を押すと、ブラウザーの印刷画面が開きます。A4 は白地なので、インクも節約できます。PDF で保存して、あとから印刷してもかまいません。"}},{"@type":"Question","name":"無料版はどの版が必要ですか？","acceptedAnswer":{"@type":"Answer","text":"Pro 0.4.0 は、無料版 0.1.2 以降で動きます。設定画面で日付をクリックする機能は無料版 0.2.0 からなので、その日付選びに長期休暇などを表示するには無料版 0.2.0 以降が必要です。無料版はいつも最新にしておくのがおすすめです。"}},{"@type":"Question","name":"お使いのテーマで表示できますか？","acceptedAnswer":{"@type":"Answer","text":"WordPress 6.6 以降で、ブロック・ショートコード・ウィジェットのどれかが使えるテーマなら表示できます。お試し期間中に、ご自分のサイトで確かめてください。"}},{"@type":"Question","name":"年額を更新しないとどうなりますか？","acceptedAnswer":{"@type":"Answer","text":"Pro の機能はそのまま使えます。新しい版の受け取りとサポートが止まります。"}},{"@type":"Question","name":"返金はできますか？","acceptedAnswer":{"@type":"Answer","text":"購入から14日以内なら、理由を問わず全額返金します。"}},{"@type":"Question","name":"領収書は出ますか？","acceptedAnswer":{"@type":"Answer","text":"購入後、英語の領収書（PDF）がメールで届きます。販売元は Freemius です。"}},{"@type":"Question","name":"外部にデータを送りますか？","acceptedAnswer":{"@type":"Answer","text":"カレンダーの表示や祝日の計算で、外部に通信はしません。お知らせ画像・年間カレンダー・PDF もブラウザーの中で作るので、どこにも送りません。Pro はライセンスの確認と更新のためだけに Freemius と通信します。"}},{"@type":"Question","name":"問い合わせはどこからできますか？","acceptedAnswer":{"@type":"Answer","text":"Pro を入れると、設定画面（設定 → 営業日カレンダー Pro）の一番下に問い合わせのリンクが出ます。フォームは英語ですが、日本語で書いてかまいません（50文字以上）。購入前のご質問も、14日間のお試しで Pro を入れてから、そこから送ってください。"}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://tystudio-jp.github.io/#org","name":"TYStudio","url":"https://tystudio-jp.github.io/","logo":"https://tystudio-jp.github.io/img/tystudio-mark.png","description":"日本のお店や会社の WordPress サイト向けのプラグインと、Windows アプリを作っています。","sameAs":["https://profiles.wordpress.org/tystudiojp/","https://github.com/TYStudio-JP","https://x.com/TYStudioJP"]},{"@type":"SoftwareApplication","@id":"https://tystudio-jp.github.io/eigyo-calendar/#software","name":"営業日カレンダー","description":"定休日・日本の祝日・臨時休業を月のカレンダーで見せる WordPress プラグイン。祝日・振替休日・国民の休日は、祝日法の決まりから自動で計算します。","url":"https://tystudio-jp.github.io/eigyo-calendar/","image":"https://tystudio-jp.github.io/img/calendar-pro.webp","applicationCategory":"BusinessApplication","publisher":{"@id":"https://tystudio-jp.github.io/#org"},"alternateName":"Eigyo Calendar","applicationSubCategory":"WordPress plugin","operatingSystem":"WordPress","offers":[{"@type":"Offer","name":"無料版","price":"0","priceCurrency":"USD","url":"https://ja.wordpress.org/plugins/eigyo-calendar/"},{"@type":"AggregateOffer","name":"Pro（年額）","lowPrice":"29","highPrice":"99","priceCurrency":"USD","offerCount":"3","url":"https://tystudio-jp.github.io/eigyo-calendar/"},{"@type":"AggregateOffer","name":"Pro（買い切り）","lowPrice":"59","highPrice":"199","priceCurrency":"USD","offerCount":"3","url":"https://tystudio-jp.github.io/eigyo-calendar/"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TYStudio","item":"https://tystudio-jp.github.io/"},{"@type":"ListItem","position":2,"name":"営業日カレンダー","item":"https://tystudio-jp.github.io/eigyo-calendar/"}]},{"@type":"FAQPage","@id":"https://tystudio-jp.github.io/eigyo-calendar/#faq","inLanguage":"ja","mainEntity":[{"@type":"Question","name":"無料版だけでも使えますか？","acceptedAnswer":{"@type":"Answer","text":"はい。定休日・祝日・臨時休業の表示、日付のクリック入力、前の月・次の月のボタン、色の設定は無料版でできます。営業区分・お知らせバー・営業時間・お知らせ画像・年間カレンダー・フォーム連携が要らなければ、無料版のままで十分です。"}},{"@type":"Question","name":"Google の検索結果に営業時間が出ますか？","acceptedAnswer":{"@type":"Answer","text":"Pro は、Google が読み取れる形で営業時間と休業日をページに書き込みます。ただ、検索結果や地図に表示するかどうかは Google が決めるため、表示されるとはお約束できません。Google ビジネスプロフィールの営業時間も、あわせて更新してください。"}},{"@type":"Question","name":"夜0時をまたぐ営業（18:00〜翌2:00 など）も入りますか？","acceptedAnswer":{"@type":"Answer","text":"入ります。終了の時刻を開始より早く入れると、夜0時をまたぐ営業として扱い、深夜も「ただいま営業中」と表示します。"}},{"@type":"Question","name":"パソコンに詳しくなくても設定できますか？","acceptedAnswer":{"@type":"Answer","text":"設定画面はすべて日本語です。曜日を選ぶ、カレンダーの日付をクリックする、といった操作だけで、コードを書く必要はありません。フォーム連携だけは、Contact Form 7 のフォームの日付欄に eigyo と1語書き足す作業があります（書き方は設定画面からコピーできます）。"}},{"@type":"Question","name":"Contact Form 7 以外のフォームでも使えますか？","acceptedAnswer":{"@type":"Answer","text":"いまは Contact Form 7 だけに対応しています。ほかのフォームプラグインや、外部の予約サービスのフォームでは、日付欄のカレンダーやメールの一文は使えません。お使いのフォームで使えるかどうかは、14日間のお試しで確かめてください。"}},{"@type":"Question","name":"お知らせ画像に、お店のロゴや写真は入れられますか？","acceptedAnswer":{"@type":"Answer","text":"お店のロゴは、WordPress のメディアライブラリから選んで入れられます（ロゴと店名・ロゴのみ・非表示の3通り）。黒板風などの濃い背景では、ロゴが見やすいよう白地を自動で敷きます。なお、背景写真を入れる機能はありません。"}},{"@type":"Question","name":"お知らせ画像は Instagram に自動で投稿されますか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。画像は PNG・PDF で保存するか、A4 で印刷するところまでです。投稿は、保存した画像と「文章をコピー」で写した文章を使って、ご自分で行ってください。"}},{"@type":"Question","name":"年間の休業日数は、求人票の「年間休日」に使えますか？","acceptedAnswer":{"@type":"Answer","text":"お店の休業日にスタッフも休むなら、使えます。年間カレンダーの日数は、お店のカレンダーの休業日を数えたものです。スタッフが交代で休むお店では、スタッフの休日の数と違うので、別に数えてください。"}},{"@type":"Question","name":"PDF の文字は、選んだり検索したりできますか？","acceptedAnswer":{"@type":"Answer","text":"できません。PDF の中身は A4 の PNG と同じ絵を印刷向けの細かさで入れたもので、文字も絵の一部です。見た目は PNG とほぼ同じです。"}},{"@type":"Question","name":"お店のプリンターで印刷できますか？","acceptedAnswer":{"@type":"Answer","text":"できます。1か月分・2か月分・1年分は、A4 縦・A4 横のどちらでも「印刷 (A4)」からブラウザーの印刷画面を開けます。インクを節約する白地と、デザインの背景そのままのカラー印刷を切り替えられます。PDF で保存して、あとから印刷してもかまいません。"}},{"@type":"Question","name":"無料版はどの版が必要ですか？","acceptedAnswer":{"@type":"Answer","text":"Pro 1.0.0 は、無料版 0.1.2 以降で動きます。設定画面で日付をクリックする機能は無料版 0.2.0 からなので、その日付選びに長期休暇などを表示するには無料版 0.2.0 以降（最新 1.0.0 推奨）が必要です。"}},{"@type":"Question","name":"お使いのテーマで表示できますか？","acceptedAnswer":{"@type":"Answer","text":"WordPress 6.6 以降で、ブロック・ショートコード・ウィジェットのどれかが使えるテーマなら表示できます。お試し期間中に、ご自分のサイトで確かめてください。"}},{"@type":"Question","name":"年額を更新しないとどうなりますか？","acceptedAnswer":{"@type":"Answer","text":"Pro の機能はそのまま使えます。新しい版の受け取りとサポートが止まります。"}},{"@type":"Question","name":"返金はできますか？","acceptedAnswer":{"@type":"Answer","text":"購入から14日以内なら、理由を問わず全額返金します。"}},{"@type":"Question","name":"領収書は出ますか？","acceptedAnswer":{"@type":"Answer","text":"購入後、英語の領収書（PDF）がメールで届きます。販売元は Freemius です。"}},{"@type":"Question","name":"外部にデータを送りますか？","acceptedAnswer":{"@type":"Answer","text":"カレンダーの表示や祝日の計算で、外部に通信はしません。お知らせ画像・QR コード・年間カレンダー・PDF もすべてブラウザーの中で作るので、どこにも送りません。Pro はライセンスの確認と更新のためだけに Freemius と通信します。"}},{"@type":"Question","name":"問い合わせはどこからできますか？","acceptedAnswer":{"@type":"Answer","text":"Pro を入れると、設定画面（設定 → 営業日カレンダー Pro）の一番下に問い合わせのリンクが出ます。フォームは英語ですが、日本語で書いてかまいません（50文字以上）。購入前のご質問も、14日間のお試しで Pro を入れてから、そこから送ってください。"}}]}]}</script>
 <!-- /structured-data -->
 </head>
 <body>
@@ -239,7 +239,7 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(-
 			<figure style="max-width:560px"><div class="shot"><img src="img/clinic-google-settings.webp" width="900" height="1244" alt="Google 向けの営業時間データの設定画面。業種・店名・住所・電話番号を入れ、書き込まれるデータを確認できる" loading="lazy"></div><figcaption class="cap">設定画面（住所・電話番号は架空のものです）</figcaption></figure>
 		</div>
 
-		<p style="margin-top:12px">このほか、<a href="#image">営業日のお知らせ画像（1か月・1週間）</a>、<a href="#year">営業日数つきの A4 年間カレンダーと PDF 保存</a>、<a href="#form">予約・お問い合わせフォームとの連携</a>があります。下で順にご紹介します。</p>
+		<p style="margin-top:12px">このほか、<a href="#image">営業日のお知らせ画像（1か月・2か月・1週間）</a>、<a href="#year">営業日数つきの A4 年間カレンダーと PDF 保存</a>、<a href="#v100">店舗ロゴ・QR コード・A4 横向き対応</a>、<a href="#form">予約・お問い合わせフォームとの連携</a>があります。下で順にご紹介します。</p>
 	</div>
 </section>
 
@@ -258,12 +258,12 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(-
 
 		<div class="feature">
 			<div>
-				<h3>大きさは4種類。印刷用の A4 も</h3>
+				<h3>大きさは5種類。印刷用の A4 縦・横も</h3>
 				<ul>
 					<li>正方形 1080×1080（Instagram の投稿、LINE）</li>
 					<li>縦長 1080×1350（Instagram の投稿）</li>
 					<li>ストーリーズ 1080×1920（Instagram・LINE のストーリー）</li>
-					<li>A4 縦（お店の入口や受付に貼る印刷用。インクを節約する白地）</li>
+					<li>A4 縦・A4 横（お店の入口や受付に貼る印刷・PDF 用。インク節約の白地とカラー印刷を切り替え可能）</li>
 				</ul>
 				<p>店名・見出し・ひとこと（「パンのご予約はお電話で承ります。」など）を入れられ、営業時間・凡例・祝日名を載せるかどうかも選べます。休業日には「休」の文字が入るので、色が見分けにくい方にも伝わります。</p>
 			</div>
@@ -300,7 +300,7 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(-
 						<li>Instagram や LINE への投稿は、保存した画像を使ってご自分で行ってください。自動では投稿しません。</li>
 						<li>文字はお使いの端末のフォントで描くため、端末によって字の形が少し変わります。</li>
 						<li>祝日名が入りきらないときは、祝日名を省きます（休業日の「休」の印はそのまま残ります）。正方形・縦長、とくに6週にわたる月で起きやすくなります。</li>
-						<li>ロゴや写真は入れられません。入れられるのは文字（店名・見出し・ひとこと）です。</li>
+						<li>お店のロゴは WordPress のメディアライブラリから入れられます（背景に写真を入れる機能はありません）。</li>
 					</ul>
 				</div>
 			</div>
@@ -354,7 +354,7 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(-
 		<div class="feature stack" id="designs">
 			<div>
 				<h3>デザインは10種類に</h3>
-				<p>これまでの4種類（シンプル・やわらか・モダン・ナチュラル）に、和風・黒板風と、季節の4種類（春・夏・秋・冬）が加わりました。1か月・1週間・1年の、どの画像でも選べます。印刷用の A4 と1年分は、インクを節約するため白地になります。</p>
+				<p>これまでの4種類（シンプル・やわらか・モダン・ナチュラル）に、和風・黒板風と、季節の4種類（春・夏・秋・冬）が加わりました。1か月・2か月・1週間・1年の、どの画像でも選べます。印刷用の A4（縦・横）では、「インクを節約する（白地）」のチェックを外すと、デザインの背景色や帯をそのままカラーで印刷・PDF 保存できます。</p>
 			</div>
 			<div>
 				<ul class="designs six">
@@ -373,16 +373,58 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(-
 		<div class="feature stack">
 			<div>
 				<h3>A4 は PDF でも保存できます</h3>
-				<p>1か月分と1年分は「PDF で保存 (A4)」を押すと、A4 1枚の PDF になります。メールで取引先に送るときや、お店の外で印刷するときに便利です。PDF もお使いのブラウザーの中で作られ、どこにも送信されません。</p>
+				<p>1か月分・2か月分・1年分は「PDF で保存 (A4)」を押すと、A4 縦または A4 横 1枚の PDF になります。メールで取引先に送るときや、お店の外で印刷するときに便利です。PDF もお使いのブラウザーの中で作られ、どこにも送信されません。</p>
 				<div class="limits">
 					<p><strong>できること・できないこと</strong></p>
 					<ul>
 						<li>PDF の中身は、A4 の PNG と同じ絵です。文字も絵の一部なので、選んだり検索したりはできません。</li>
-						<li>PDF の保存と「印刷 (A4)」は、1か月分と1年分で使えます。1週間分は PNG で保存してください。</li>
-						<li>1年分の大きさは A4 縦だけです。</li>
+						<li>PDF の保存と「印刷 (A4)」は、1か月分・2か月分・1年分で使えます。1週間分は PNG で保存してください。</li>
+						<li>1年分の大きさは A4 縦（3列×4段）と A4 横（4列×3段）から選べます。</li>
 					</ul>
 				</div>
 			</div>
+		</div>
+	</div>
+</section>
+
+<section class="soft" id="v100">
+	<div class="wrap">
+		<span class="tag tag-pro">Pro 1.0.0 の新機能</span>
+		<h2>お店のロゴ・QR コード・2か月並び・A4 横向きに対応</h2>
+		<p>店頭の貼り紙や取引先への配布、SNS の案内がそのまま仕上がるよう、カレンダー画像と A4 PDF を強化しました。ロゴの読み込みも QR コードの生成も、すべてお使いのブラウザーの中で完結し、外部へは送信しません。</p>
+
+		<div class="feature">
+			<div>
+				<h3>お店のロゴと QR コードを自動で配置</h3>
+				<p>WordPress のメディアライブラリからお店のロゴを選び、「ロゴと店名」「ロゴのみ」「隠す」を切り替えられます。黒板風などの濃い背景では、ロゴが見やすいように白地を自動で敷きます。</p>
+				<p>予約ページ・公式 LINE・店舗サイトなどの URL を入れると、QR コードをブラウザーの中で生成して右下にすっきり配置します。下の添え書き（「ご予約・最新情報」など）も入れられます。</p>
+			</div>
+			<figure>
+				<div class="shot"><img src="img/v100-month-chalk-land.webp" width="1200" height="848" alt="黒板風の A4 横向き 12月の営業日カレンダー。上部に白地つきの店舗ロゴ、右下に予約ページの QR コードと「ご予約・最新情報」の添え書き" loading="lazy"></div>
+				<figcaption class="cap">見本：A4 横・黒板風（カラーそのまま）、店舗ロゴと QR コード入り</figcaption>
+			</figure>
+		</div>
+
+		<div class="feature">
+			<div>
+				<h3>今月と来月を1枚に「2か月並び」</h3>
+				<p>「2か月分（今月と来月など）」を選ぶと、連続する2か月を1枚の画像や A4 PDF にまとめられます。A4 横や正方形では左右に2列、A4 縦やストーリーズでは上下に2段で並びます。投稿用の文章も2か月分まとめて作られます。</p>
+			</div>
+			<figure>
+				<div class="shot"><img src="img/v100-two-months-wa.webp" width="1200" height="848" alt="和風の A4 横向き 12月・1月の2か月並び営業日カレンダー。左右に2026年12月と2027年1月が並び、店舗ロゴと QR コード入り" loading="lazy"></div>
+				<figcaption class="cap">見本：2か月並び・A4 横・和風（カラーそのまま）</figcaption>
+			</figure>
+		</div>
+
+		<div class="feature">
+			<div>
+				<h3>A4 横向き（年間 4列×3段）とカラー印刷の切り替え</h3>
+				<p>1か月・2か月・1年間のすべてで A4 横向きに対応しました。年間カレンダーは A4 横で 4列×3段にゆったり並び、印刷も PDF 保存も横向きのまま出力できます。A4 の「インク節約（白地）」チェックを外せば、店頭カラー印刷にも対応します。</p>
+			</div>
+			<figure>
+				<div class="shot"><img src="img/v100-year-land.webp" width="1200" height="848" alt="2027年 営業日カレンダーの A4 横向き（4列×3段）。各月の営業日数・休業日数、年間の合計289日・76日、店舗ロゴと QR コード入り" loading="lazy"></div>
+				<figcaption class="cap">見本：年間カレンダー A4 横（4列×3段・インク節約の白地）</figcaption>
+			</figure>
 		</div>
 	</div>
 </section>
@@ -482,11 +524,12 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(-
 				<tr><td>「ただいま営業中」の表示</td><td class="c no">－</td><td class="c yes">○</td></tr>
 				<tr><td>Google 向けの営業時間データ</td><td class="c no">－</td><td class="c yes">○</td></tr>
 				<tr><td>設定画面の日付選びに、長期休暇・営業区分も表示</td><td class="c no">－</td><td class="c yes">○</td></tr>
-				<tr><td>1か月の営業日のお知らせ画像（4サイズ・A4 印刷・投稿文）</td><td class="c no">－</td><td class="c yes">○</td></tr>
+				<tr><td>1か月・2か月の営業日のお知らせ画像（5サイズ・A4 縦横印刷・投稿文）</td><td class="c no">－</td><td class="c yes">○</td></tr>
 				<tr><td>今週の営業日の画像（ストーリーズ・正方形・縦長）</td><td class="c no">－</td><td class="c yes">○</td></tr>
-				<tr><td>A4 1枚の年間カレンダー（月ごと・1年の営業日数つき）</td><td class="c no">－</td><td class="c yes">○</td></tr>
-				<tr><td>画像のデザイン10種類（和風・黒板風・季節の4種類など）</td><td class="c no">－</td><td class="c yes">○</td></tr>
-				<tr><td>A4 の PDF 保存（1か月分・1年分）</td><td class="c no">－</td><td class="c yes">○</td></tr>
+				<tr><td>A4 1枚の年間カレンダー（縦・横、月ごと・1年の営業日数つき）</td><td class="c no">－</td><td class="c yes">○</td></tr>
+				<tr><td>画像のデザイン10種類（和風・黒板風・季節の4種類など、A4 カラー／白地切替）</td><td class="c no">－</td><td class="c yes">○</td></tr>
+				<tr><td>画像への店舗ロゴ埋め込み・QR コード自動挿入（オフライン生成）</td><td class="c no">－</td><td class="c yes">○</td></tr>
+				<tr><td>A4 の PDF 保存（1か月分・2か月分・1年分、縦・横対応）</td><td class="c no">－</td><td class="c yes">○</td></tr>
 				<tr><td>Contact Form 7 の日付欄で、休業日を選べなくする</td><td class="c no">－</td><td class="c yes">○</td></tr>
 				<tr><td>自動返信メールに「ご返信は◯日以降」の一文</td><td class="c no">－</td><td class="c yes">○</td></tr>
 				<tr><td>フォームの上に「本日は休業日です」のお知らせ</td><td class="c no">－</td><td class="c yes">○</td></tr>
@@ -593,17 +636,17 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(-
 		<details><summary>夜0時をまたぐ営業（18:00〜翌2:00 など）も入りますか？</summary><p>入ります。終了の時刻を開始より早く入れると、夜0時をまたぐ営業として扱い、深夜も「ただいま営業中」と表示します。</p></details>
 		<details><summary>パソコンに詳しくなくても設定できますか？</summary><p>設定画面はすべて日本語です。曜日を選ぶ、カレンダーの日付をクリックする、といった操作だけで、コードを書く必要はありません。フォーム連携だけは、Contact Form 7 のフォームの日付欄に <code>eigyo</code> と1語書き足す作業があります（書き方は設定画面からコピーできます）。</p></details>
 		<details><summary>Contact Form 7 以外のフォームでも使えますか？</summary><p>いまは Contact Form 7 だけに対応しています。ほかのフォームプラグインや、外部の予約サービスのフォームでは、日付欄のカレンダーやメールの一文は使えません。お使いのフォームで使えるかどうかは、14日間のお試しで確かめてください。</p></details>
-		<details><summary>お知らせ画像に、お店のロゴや写真は入れられますか？</summary><p>いいえ。画像に入れられるのは、店名・見出し・ひとことの文字と、10種類のデザイン・アクセントの色です。ロゴを入れたいときは、保存した画像に、画像編集アプリなどで重ねてください。</p></details>
+		<details><summary>お知らせ画像に、お店のロゴや写真は入れられますか？</summary><p>お店のロゴは、WordPress のメディアライブラリから選んで入れられます（ロゴと店名・ロゴのみ・非表示の3通り）。黒板風などの濃い背景では、ロゴが見やすいように白地を自動で敷きます。なお、背景写真を入れる機能はありません。</p></details>
 		<details><summary>お知らせ画像は Instagram に自動で投稿されますか？</summary><p>いいえ。画像は PNG・PDF で保存するか、A4 で印刷するところまでです。投稿は、保存した画像と「文章をコピー」で写した文章を使って、ご自分で行ってください。</p></details>
 		<details><summary>年間の休業日数は、求人票の「年間休日」に使えますか？</summary><p>お店の休業日にスタッフも休むなら、使えます。年間カレンダーの日数は、お店のカレンダーの休業日を数えたものです。スタッフが交代で休むお店では、スタッフの休日の数と違うので、別に数えてください。</p></details>
 		<details><summary>PDF の文字は、選んだり検索したりできますか？</summary><p>できません。PDF の中身は A4 の PNG と同じ絵を印刷向けの細かさで入れたもので、文字も絵の一部です。見た目は PNG とほぼ同じです。</p></details>
-		<details><summary>お店のプリンターで印刷できますか？</summary><p>できます。1か月分と1年分は「印刷 (A4)」を押すと、ブラウザーの印刷画面が開きます。A4 は白地なので、インクも節約できます。PDF で保存して、あとから印刷してもかまいません。</p></details>
-		<details><summary>無料版はどの版が必要ですか？</summary><p>Pro 0.4.0 は、無料版 0.1.2 以降で動きます。設定画面で日付をクリックする機能は無料版 0.2.0 からなので、その日付選びに長期休暇などを表示するには無料版 0.2.0 以降が必要です。無料版はいつも最新にしておくのがおすすめです。</p></details>
+		<details><summary>お店のプリンターで印刷できますか？</summary><p>できます。1か月分・2か月分・1年分は、A4 縦・A4 横のどちらでも「印刷 (A4)」からブラウザーの印刷画面を開けます。インクを節約する白地と、デザインの背景そのままのカラー印刷を切り替えられます。PDF で保存して、あとから印刷してもかまいません。</p></details>
+		<details><summary>無料版はどの版が必要ですか？</summary><p>Pro 1.0.0 は、無料版 0.1.2 以降で動きます。設定画面で日付をクリックする機能は無料版 0.2.0 からなので、その日付選びに長期休暇などを表示するには無料版 0.2.0 以降（最新 1.0.0 推奨）が必要です。</p></details>
 		<details><summary>お使いのテーマで表示できますか？</summary><p>WordPress 6.6 以降で、ブロック・ショートコード・ウィジェットのどれかが使えるテーマなら表示できます。お試し期間中に、ご自分のサイトで確かめてください。</p></details>
 		<details><summary>年額を更新しないとどうなりますか？</summary><p>Pro の機能はそのまま使えます。新しい版の受け取りとサポートが止まります。</p></details>
 		<details><summary>返金はできますか？</summary><p>購入から14日以内なら、理由を問わず全額返金します。</p></details>
 		<details><summary>領収書は出ますか？</summary><p>購入後、英語の領収書（PDF）がメールで届きます。販売元は Freemius です。</p></details>
-		<details><summary>外部にデータを送りますか？</summary><p>カレンダーの表示や祝日の計算で、外部に通信はしません。お知らせ画像・年間カレンダー・PDF もブラウザーの中で作るので、どこにも送りません。Pro はライセンスの確認と更新のためだけに Freemius と通信します。</p></details>
+		<details><summary>外部にデータを送りますか？</summary><p>カレンダーの表示や祝日の計算で、外部に通信はしません。お知らせ画像・QR コード・年間カレンダー・PDF もすべてブラウザーの中で作るので、どこにも送りません。Pro はライセンスの確認と更新のためだけに Freemius と通信します。</p></details>
 		<details><summary>問い合わせはどこからできますか？</summary><p>Pro を入れると、設定画面（設定 → 営業日カレンダー Pro）の一番下に問い合わせのリンクが出ます。フォームは英語ですが、日本語で書いてかまいません（50文字以上）。購入前のご質問も、14日間のお試しで Pro を入れてから、そこから送ってください。</p></details>
 	</div>
 </section>
