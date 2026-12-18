@@ -68,16 +68,31 @@
 				<li>管理画面はすべて日本語</li>
 			</ul>
 		</div>
-		<div class="hero-stage">
-			<figure class="frame hero-main-shot">
-				<div class="frame-bar"><span class="frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>サンプル美容室 <span>／ お知らせバー＋営業区分カレンダー</span></div>
-				<div class="shot" style="border:0;border-radius:0;box-shadow:none"><picture><source media="(max-width:640px)" srcset="img/salon-pro-calendar.webp" width="900" height="666"><img src="img/salon-pro.webp" width="1200" height="977" alt="サンプル美容室のサイト。上部に年末年始休業のお知らせ、カレンダーに休業日・予約のみ・短縮営業が色分けされている" fetchpriority="high"></picture></div>
-			</figure>
-			<figure class="frame hero-float">
-				<div class="frame-bar"><span class="frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>Pro 出力見本 <span>／ 黒板風・店舗ロゴ・QR コード入り A4 横</span></div>
-				<div class="shot" style="border:0;border-radius:0;box-shadow:none"><img src="img/v100-month-chalk-land.webp" width="1200" height="848" alt="黒板風の A4 横向き 12月の営業日カレンダー。上部に白地つきの店舗ロゴ、右下に予約ページの QR コードと「ご予約・最新情報」の添え書き"></div>
-			</figure>
-			<p class="cap">同じ設定からサイト表示と店頭・SNS用画像を同時生成（架空のお店による見本です）</p>
+		<div class="hero-stage" id="hero-stage">
+			<div class="hero-console">
+				<div class="hero-console-top">
+					<div class="hero-tabs" role="tablist" aria-label="Pro の3つの画面を切り替え">
+						<button type="button" class="hero-tab is-active" role="tab" aria-selected="true" data-hero-tab="site">① サイト表示</button>
+						<button type="button" class="hero-tab" role="tab" aria-selected="false" data-hero-tab="image">② ロゴ＆QR黒板</button>
+						<button type="button" class="hero-tab" role="tab" aria-selected="false" data-hero-tab="cf7">③ CF7予約連携</button>
+					</div>
+					<span class="hero-hol-chip" id="hero-hol-next">2000–2099 祝日自動</span>
+				</div>
+				<div class="hero-live-bar st-open" id="hero-live-clock">お使いの端末時計に合わせて「ただいま営業中」を自動判定</div>
+				<div class="hero-panel" data-hero-panel="site">
+					<div class="shot" style="border:0;border-radius:0;box-shadow:none"><picture><source media="(max-width:640px)" srcset="img/salon-pro-calendar.webp" width="900" height="666"><img src="img/salon-pro.webp" width="1200" height="977" alt="サンプル美容室のサイト。上部に年末年始休業のお知らせ、カレンダーに休業日・予約のみ・短縮営業が色分けされている" fetchpriority="high"></picture></div>
+					<div class="hero-panel-cap">サイト上部のお知らせバー（再開日自動計算）＋営業区分色分けカレンダー</div>
+				</div>
+				<div class="hero-panel" data-hero-panel="image" hidden>
+					<div class="shot" style="border:0;border-radius:0;box-shadow:none"><img src="img/v100-month-chalk-land.webp" width="1200" height="848" alt="黒板風の A4 横向き 12月の営業日カレンダー。上部に白地つきの店舗ロゴ、右下に予約ページの QR コードと「ご予約・最新情報」の添え書き"></div>
+					<div class="hero-panel-cap">同じ設定から 1 クリック生成：店舗ロゴ＋オフライン QR 入り黒板風 A4 横 PDF</div>
+				</div>
+				<div class="hero-panel" data-hero-panel="cf7" hidden>
+					<div class="shot" style="border:0;border-radius:0;box-shadow:none"><img src="img/cf7-picker.webp" width="760" height="963" alt="サンプル美容室の予約フォーム。上に「本日は休業日です」のお知らせ。日付欄は月のカレンダーで、休業日と過ぎた日は選べず、12月9日が選ばれている"></div>
+					<div class="hero-panel-cap">Contact Form 7 日付欄に eigyo と1語足すだけで休業日・過去日を自動ブロック</div>
+				</div>
+			</div>
+			<p class="cap">タブを押して 3 つの実画面を切り替えられます（架空のお店による見本です）</p>
 		</div>
 	</div>
 </section>
@@ -243,8 +258,12 @@
 					</div>
 
 					<div class="ctl-group">
-						<label class="ctl-label" for="st-note">7. ひとこと欄</label>
-						<input id="st-note" class="ctl-input" type="text" maxlength="60" value="ご予約はプロフィールURLまたはお電話から承ります。">
+						<span class="ctl-label">7. 営業区分の印・名前＆ひとこと欄（自由に書き換え可）</span>
+						<div class="ctl-row two">
+							<input id="st-custom-badge" class="ctl-input" type="text" maxlength="3" placeholder="印（例：午前・貸切）" value="予約" aria-label="営業区分の短い印">
+							<input id="st-custom-label" class="ctl-input" type="text" maxlength="12" placeholder="区分名（例：午前のみ）" value="予約のみ" aria-label="営業区分の名前">
+						</div>
+						<input id="st-note" class="ctl-input" type="text" maxlength="60" value="ご予約はプロフィールURLまたはお電話から承ります。" aria-label="ひとこと欄">
 					</div>
 				</div>
 
@@ -434,83 +453,123 @@
 	</div>
 </section>
 
-<!-- ===== PILLAR 1: SITE DISPLAY, HOURS & GOOGLE ===== -->
+<!-- ===== PILLAR 1: BENTO SHOWCASE (SITE DISPLAY, HOURS, GOOGLE, MULTI-STORE) ===== -->
 <section class="soft" id="features">
 	<div class="wrap">
-		<span class="eyebrow">Pro の柱 1 ／ サイト表示・営業時間・Google 連携</span>
-		<h2>お店のルールを、見た瞬間に迷わず伝える</h2>
+		<span class="eyebrow">Pro の柱 1 ／ サイト表示・営業時間・Google 連携・複数店舗</span>
+		<h2>お店の複雑なルールを、見た瞬間に迷わず伝える</h2>
+		<p class="sec-lead">午前のみ営業、年末年始の再開日、昼休み・深夜営業、最大 20 店舗の管理、Google 向け構造化データまで、すべて日本語の設定画面から表を埋めるだけで反映されます（画面写真はクリックで拡大できます）。</p>
 
-		<div class="feature">
-			<div>
-				<h3>1. 営業区分を色と印でわかりやすく表示（最大6種類）</h3>
-				<p>「午前のみ」「午後のみ」「短縮営業」「予約のみ」など、お店独自の営業パターンを色と短い印でカレンダーに出します。名前・印・色はすべて自由に変えられます。</p>
-				<ul>
-					<li>曜日で決める：毎週土曜は午前のみ、火曜は予約のみ など</li>
-					<li>日付で決める：12月24日だけ短縮営業 など</li>
-					<li>「今日の営業状況」も「本日は午前のみ営業です」に自動で切り替わります</li>
-				</ul>
-			</div>
-			<figure><div class="shot"><img src="img/salon-pro-calendar.webp" width="900" height="666" alt="火曜日に「予約」、12月24日と29日に「短縮」の印が付いたカレンダー" loading="lazy"></div></figure>
-		</div>
+		<div class="bento">
+			<article class="bento-card span-7" data-reveal>
+				<span class="bento-k">01 ／ 営業区分（最大 6 種類）</span>
+				<h3>「午前のみ」「予約のみ」「短縮営業」を色と印で一目瞭然に</h3>
+				<p>曜日ごと（毎週木・土は午前のみ）でも特定の日付（12/24 だけ短縮）でも設定でき、「今日の営業状況」の文章も自動で切り替わります。</p>
+				<div class="bento-shot shot"><img src="img/salon-pro-calendar.webp" width="900" height="666" alt="火曜日に「予約」、12月24日と29日に「短縮」の印が付いたカレンダー" loading="lazy"></div>
+			</article>
 
-		<div class="feature">
-			<div>
-				<h3>2. 休業のお知らせバー＆毎年くり返す長期休暇</h3>
-				<p>臨時休業や年末年始・お盆などの長期休暇が近づくと、サイトの全ページ上部に休業期間と<strong>営業を再開する日</strong>を自動表示。休み明けの日は定休日もふまえて計算し、休業が終われば自動で消えます。</p>
-				<p>長期休暇は「毎年くり返す」にしておけば、来年からの入れ直しも不要です。</p>
-			</div>
-			<figure>
-				<div class="shot"><img src="img/salon-pro-banner.webp" width="1400" height="55" alt="お知らせバー：12月30日（水）〜1月4日（月）は年末年始休業です。1月5日（火）から営業します。" loading="lazy"></div>
-				<div class="shot" style="margin-top:10px"><img src="img/clinic-pro-banner.webp" width="1400" height="55" alt="お知らせバー：12月30日（水）〜1月3日（日）は年末年始休業です。1月4日（月）から営業します。" loading="lazy"></div>
-				<figcaption class="cap">上：美容室（1月4日の月曜が定休日なので、再開は5日）。下：整骨院。</figcaption>
-			</figure>
-		</div>
+			<article class="bento-card span-5" data-reveal>
+				<span class="bento-k">02 ／ 営業時間＆「ただいま営業中」</span>
+				<h3>昼休み・最終受付・夜0時跨ぎ（18:00〜翌2:00）まで対応</h3>
+				<p>訪問者の端末時計で判定するため、キャッシュプラグイン併用でも「ただいま営業中です」「休憩中です」の時刻がずれません。</p>
+				<div class="bento-shot shot"><img src="img/clinic-hours.webp" width="900" height="758" alt="サンプル整骨院の営業時間。「ただいま営業中です（20:00まで・最終受付 19:30）」の表示と、曜日ごとの営業時間の表" loading="lazy"></div>
+			</article>
 
-		<div class="feature">
-			<div>
-				<h3>3. 営業時間・昼休み・夜0時跨ぎと「ただいま営業中」</h3>
-				<p>曜日ごとの営業時間を表で出し、昼休み（9:00〜12:00 / 15:00〜20:00）や最終受付・ラストオーダー、18:00〜翌2:00 のような日跨ぎ営業にも対応します。</p>
-				<ul>
-					<li>「ただいま営業中です（20:00まで）」「ただいま休憩中です」「本日の営業は終了しました」を自動表示</li>
-					<li>訪問者の端末時計で判定するため、キャッシュプラグイン併用でも時刻がずれません</li>
-				</ul>
-			</div>
-			<figure>
-				<div class="shot"><img src="img/clinic-hours.webp" width="900" height="758" alt="サンプル整骨院の営業時間。「ただいま営業中です（20:00まで・最終受付 19:30）」の表示と、曜日ごとの営業時間の表" loading="lazy"></div>
-				<figcaption class="cap">見本：サンプル整骨院（金曜16時に見たところ）</figcaption>
-			</figure>
-		</div>
+			<article class="bento-card span-12" data-reveal>
+				<span class="bento-k">03 ／ 休業お知らせバー＆毎年くり返す長期休暇</span>
+				<h3>休業が近づくと全ページ上部に自動表示、定休日を跨いだ「本当の再開日」を計算</h3>
+				<p>年末年始・お盆を期間登録して「毎年くり返す」をオンにするだけ。休業終了とともにバーも自動で消えるため、消し忘れゼロになります。</p>
+				<div class="bento-shot shot"><img src="img/salon-pro-banner.webp" width="1400" height="55" alt="お知らせバー：12月30日（水）〜1月4日（月）は年末年始休業です。1月5日（火）から営業します。" loading="lazy"></div>
+				<div class="bento-shot shot" style="margin-top:8px"><img src="img/clinic-pro-banner.webp" width="1400" height="55" alt="お知らせバー：12月30日（水）〜1月3日（日）は年末年始休業です。1月4日（月）から営業します。" loading="lazy"></div>
+			</article>
 
-		<div class="feature">
-			<div>
-				<h3>4. 店舗・部門ごとのカレンダー（最大20個）と Google 向けデータ</h3>
-				<p>本店と駅前店、診療科ごとなど定休日の違うカレンダーを最大 20 個まで管理可能。さらに業種と住所を入れるだけで、この先 60 日の祝日・臨時休業・年末年始も含めた Google 向け営業時間データ（構造化データ）をページに書き込みます。</p>
-				<p class="note">検索結果に表示するかどうかは Google が決めます。Google ビジネスプロフィールの営業時間もあわせて更新してください。</p>
-			</div>
-			<figure>
-				<div class="shot"><img src="img/bakery-pro.webp" width="1200" height="1581" alt="サンプルベーカリーのページ。本店（月曜定休）と駅前店（水曜定休）のカレンダーが並び、日曜は短縮営業" loading="lazy"></div>
-				<figcaption class="cap">見本：サンプルベーカリー（本店は月曜、駅前店は水曜が定休日）</figcaption>
-			</figure>
-		</div>
+			<article class="bento-card span-6" data-reveal>
+				<span class="bento-k">04 ／ 最大 20 店舗・部門別カレンダー</span>
+				<h3>本店と駅前店、診療科ごとを 1 サイトで一元管理</h3>
+				<p>定休日の異なるカレンダーを最大 20 個まで作成し、ブロックやショートコードで好きなページに配置できます。</p>
+				<div class="bento-shot tall shot"><img src="img/bakery-pro.webp" width="1200" height="1581" alt="サンプルベーカリーのページ。本店（月曜定休）と駅前店（水曜定休）のカレンダーが並び、日曜は短縮営業" loading="lazy"></div>
+			</article>
 
-		<div class="feature">
-			<div>
-				<h3>5. 日本語の設定画面で、表を埋めて保存するだけ</h3>
-				<p>設定画面はすべて日本語です。コードを書く必要はなく、営業区分・長期休暇・Google 向けデータも表の欄を埋めて保存するだけで反映されます。</p>
-			</div>
-			<figure>
-				<div class="compare">
-					<div class="shot"><img src="img/clinic-pro-settings.webp" width="1100" height="1796" alt="営業日カレンダー Pro の設定画面。営業区分の名前・印・色・日付と、曜日ごとの区分を設定する" loading="lazy"></div>
-					<div class="shot"><img src="img/clinic-google-settings.webp" width="900" height="1244" alt="Google 向けの営業時間データの設定画面。業種・店名・住所・電話番号を入れ、書き込まれるデータを確認できる" loading="lazy"></div>
+			<article class="bento-card span-6" data-reveal>
+				<span class="bento-k">05 ／ Google 向け営業時間データ＆日本語設定画面</span>
+				<h3>業種と住所を入れるだけで 60 日先の特別休業まで構造化データ出力</h3>
+				<p>出力内容は設定画面でそのまま確認可能。検索結果への表示可否は Google が決めるため、Google ビジネスプロフィールと併せてご活用ください。</p>
+				<div class="compare" style="gap:10px;margin-top:auto">
+					<div class="bento-shot tall shot"><img src="img/clinic-pro-settings.webp" width="1100" height="1796" alt="営業日カレンダー Pro の設定画面。営業区分の名前・印・色・日付と、曜日ごとの区分を設定する" loading="lazy"></div>
+					<div class="bento-shot tall shot"><img src="img/clinic-google-settings.webp" width="900" height="1244" alt="Google 向けの営業時間データの設定画面。業種・店名・住所・電話番号を入れ、書き込まれるデータを確認できる" loading="lazy"></div>
 				</div>
-				<figcaption class="cap">左：営業区分と長期休暇の設定画面／右：Google 向け営業時間データの設定画面（住所・電話は架空）</figcaption>
-			</figure>
+			</article>
+		</div>
+	</div>
+</section>
+
+<!-- ===== 2000-2099 HOLIDAY LAW PROOF & WCAG THEME SIMULATOR ===== -->
+<section id="holiday-proof">
+	<div class="wrap">
+		<span class="eyebrow">技術の実証 ／ 外部 API 不要の祝日法計算＆配色アクセシビリティ</span>
+		<h2>2000〜2099年の日本の祝日法を、今ここで 100 年分たしかめる</h2>
+		<p class="sec-lead">スライダーを 2000 年〜2099 年のどこへ動かしても、春分・秋分・ハッピーマンデー・振替休日・国民の休日まで外部通信ゼロで即座に算出します。たとえば <strong>2026年9月22日の国民の休日（シルバーウィーク5連休）</strong> も自動反映されます。</p>
+
+		<div class="hp-shell js-only-box">
+			<div class="hp-top">
+				<div class="hp-year-big" id="hp-year-out">2026年</div>
+				<div class="ctl-row">
+					<button type="button" class="chip is-active" data-hp-year="2026">2026年（5連休あり）</button>
+					<button type="button" class="chip" data-hp-year="2027">2027年</button>
+					<button type="button" class="chip" data-hp-year="2032">2032年（国民の休日）</button>
+					<button type="button" class="chip" data-hp-year="2049">2049年</button>
+					<button type="button" class="chip" data-hp-year="2099">2099年</button>
+				</div>
+			</div>
+			<div class="hp-slider-row">
+				<span class="note">2000年</span>
+				<input id="hp-year-slider" type="range" min="2000" max="2099" step="1" value="2026" aria-label="確認する西暦年">
+				<span class="note">2099年</span>
+			</div>
+			<div class="hp-meta">
+				<span class="hp-count" id="hp-count-out"></span>
+				<span class="hp-special" id="hp-special-out"></span>
+			</div>
+			<div class="hp-grid" id="hp-grid"></div>
+		</div>
+
+		<div id="theme-sim" style="margin-top:42px" class="js-only-box">
+			<h3>お使いのサイト背景との相性＆文字の読みやすさ（WCAG コントラスト自動警告）</h3>
+			<p class="note" style="margin-bottom:14px">営業日カレンダーは CSS カスタムプロパティ（<code>--bdcal-*</code>）でテーマに自然になじみ、文字が読みにくい配色を選ぶと設定画面で自動警告します。ここで試せます。</p>
+			<div class="ts-shell">
+				<div class="ts-controls">
+					<div class="ctl-row">
+						<button type="button" class="chip is-active" data-ts-preset="white">白系サイト</button>
+						<button type="button" class="chip" data-ts-preset="warm">カフェ・和モダン</button>
+						<button type="button" class="chip" data-ts-preset="dark">ダークテーマ</button>
+						<button type="button" class="chip" data-ts-preset="lowcon">読みにくい例（警告デモ）</button>
+					</div>
+					<div class="ts-pickers">
+						<label class="ts-pick">サイト背景色<input id="ts-bg" type="color" value="#ffffff"></label>
+						<label class="ts-pick">休業日の背景色<input id="ts-closed-bg" type="color" value="#fde8e8"></label>
+						<label class="ts-pick">休業日の文字色<input id="ts-closed-ink" type="color" value="#b91c1c"></label>
+					</div>
+					<div id="ts-contrast-out" class="ts-badge is-ok"></div>
+					<pre class="code-pre" id="ts-css-out" style="max-height:none"></pre>
+				</div>
+				<div class="ts-preview" id="ts-preview">
+					<h4>2026年 12月 営業日カレンダー（サイト色シミュレーション）</h4>
+					<div class="ts-cal">
+						<span class="h">日</span><span class="h">月</span><span class="h">火</span><span class="h">水</span><span class="h">木</span><span class="h">金</span><span class="h">土</span>
+						<span></span><span></span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span>
+						<span class="cl">6<br>休</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span>
+						<span class="cl">13<br>休</span><span>14</span><span>15</span><span>16</span><span>17</span><span>18</span><span>19</span>
+						<span class="cl">20<br>休</span><span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span>
+						<span class="cl">27<br>休</span><span>28</span><span>29</span><span class="cl">30<br>休</span><span class="cl">31<br>休</span><span></span><span></span>
+					</div>
+				</div>
+			</div>
 		</div>
 	</div>
 </section>
 
 <!-- ===== PILLAR 2: CALENDAR IMAGES, LOGO, QR, 2-MONTH, A4 PDF ===== -->
-<section id="image">
+<section class="soft" id="image">
 	<div class="wrap">
 		<span id="v100"></span>
 		<span id="year"></span>
@@ -615,7 +674,7 @@
 </section>
 
 <!-- ===== PILLAR 3: CONTACT FORM 7 INTEGRATION ===== -->
-<section class="soft" id="form">
+<section id="form">
 	<div class="wrap">
 		<span class="eyebrow">Pro の柱 3 ／ Contact Form 7 予約・お問い合わせ連携</span>
 		<h2>予約フォームで休みの日を選べなくし、休み中の返信目安も自動案内</h2>
@@ -661,7 +720,7 @@
 </section>
 
 <!-- ===== FILTERABLE FREE VS PRO COMPARISON MATRIX ===== -->
-<section id="compare-matrix">
+<section class="soft" id="compare-matrix">
 	<div class="wrap narrow">
 		<span class="eyebrow">機能一覧の比較</span>
 		<h2>無料版と Pro のちがい</h2>
@@ -712,12 +771,56 @@
 	</div>
 </section>
 
-<!-- ===== TRANSPARENT ROI & PLAN CALCULATOR ===== -->
-<section class="soft" id="roi">
+<!-- ===== TRANSPARENT ROI & HONEST 10-SECOND FIT DIAGNOSIS ===== -->
+<section id="roi">
 	<div class="wrap">
-		<span class="eyebrow">ご自身の数字で試算</span>
-		<h2>毎月どれくらい手間が減るか、スライダーで確かめる</h2>
-		<p class="sec-lead">ご自身がいま掛けている時間をそのまま入力して、年間の削減時間と料金の目安を比べられます（入力値の単純計算のみで、根拠のない数字は使っていません）。</p>
+		<span class="eyebrow">導入の判断材料 ／ 手作業との違い・10秒診断・時短試算</span>
+		<h2>あなたのお店に Pro は必要？ 10 秒で正直に診断します</h2>
+		<p class="sec-lead">無料版だけで十分な方には「無料版だけで十分です」とはっきりお伝えします。いま困っていることにチェックを入れてみてください。</p>
+
+		<div id="fit-diag" class="fd-shell js-only-box" style="margin-bottom:32px">
+			<div>
+				<div class="fd-checks">
+					<label class="fd-opt"><input type="checkbox" value="types" checked><span>「午前のみ」「予約のみ」「短縮営業」や、年末年始の再開日お知らせバーを出したい</span></label>
+					<label class="fd-opt"><input type="checkbox" value="image" checked><span>毎月 Instagram・LINE・店頭 A4 用の営業日画像（ロゴ・QR入り）や年間 PDF を作りたい</span></label>
+					<label class="fd-opt"><input type="checkbox" value="hours"><span>営業時間表・「ただいま営業中」・Google 向けの営業時間データを出したい</span></label>
+					<label class="fd-opt"><input type="checkbox" value="cf7"><span>Contact Form 7 の予約フォームで休業日を選べなくし、休み中の返信目安も送りたい</span></label>
+					<label class="fd-opt"><input type="checkbox" value="multi"><span>複数店舗・部門ごとの別カレンダーや、毎年くり返す長期休暇を使いたい</span></label>
+				</div>
+				<div class="ctl-row" style="margin-top:12px">
+					<label class="ctl-label" for="fd-sites">使うサイト数：</label>
+					<select id="fd-sites" class="ctl-select" style="width:auto">
+						<option value="1" selected>1サイト（お店1つ）</option>
+						<option value="5">2〜5サイト（複数店舗など）</option>
+						<option value="unlimited">6サイト以上（制作会社・受託保守）</option>
+					</select>
+				</div>
+			</div>
+			<div class="fd-result">
+				<span class="eyebrow" style="align-self:start;margin:0">診断結果</span>
+				<h3 id="fd-title">おすすめ：営業日カレンダー Pro — 1サイト</h3>
+				<p id="fd-desc"></p>
+				<ul id="fd-list"></ul>
+				<div style="margin-top:6px"><a id="fd-cta" class="btn btn-amber" href="https://checkout.freemius.com/plugin/44582/plan/78517/?trial=free">Pro を 14 日間無料で試す（カード不要）</a></div>
+			</div>
+		</div>
+
+		<h3 style="margin-bottom:12px">日々の運用方法の違い（手作業 vs 無料版 vs Pro）</h3>
+		<div class="tablewrap" style="margin-bottom:32px">
+		<table class="cmp-table wf-table">
+			<thead><tr><th>毎月の運用項目</th><th>手作業（画像アプリ＋手書き）</th><th>無料版</th><th class="hl-pro">営業日カレンダー Pro</th></tr></thead>
+			<tbody>
+				<tr><td>日本の祝日・振替休日</td><td>毎年カレンダーを見て手入力</td><td>2000〜2099年を自動計算</td><td class="hl-pro">2000〜2099年を自動計算＋長期休暇も毎年自動</td></tr>
+				<tr><td>「午前のみ」や再開日の案内</td><td>毎回ブログや本文を書き換え</td><td>休業日のみ（区分は文章で補足）</td><td class="hl-pro">色・印で自動表示＋全ページ上部バー自動出し分け</td></tr>
+				<tr><td>Instagram・LINE・店頭 A4 画像</td><td>毎月アプリで日付と休を打ち直し</td><td>非対応</td><td class="hl-pro">10デザイン・ロゴ・QR・投稿文・A4縦横 PDF を1クリック</td></tr>
+				<tr><td>予約フォームの休業日対策</td><td>届いたあとにお詫びと日程調整</td><td>非対応</td><td class="hl-pro">CF7 で休業日・過去日をブロック＋休業中自動返信</td></tr>
+				<tr><td>外部サービスへのデータ送信</td><td>クラウド画像ツール等へ送信</td><td>外部通信ゼロ</td><td class="hl-pro">画像・QR・PDF すべてブラウザ内完結（認証のみ Freemius）</td></tr>
+			</tbody>
+		</table>
+		</div>
+
+		<h3 style="margin-bottom:8px">毎月の手間をスライダーで試算（ご自身の数字だけで計算）</h3>
+		<p class="note" style="margin-bottom:14px">入力した分数と件数の単純な掛け算のみで、根拠のない数字は使っていません。</p>
 
 		<div id="roi-calc" class="roi-box js-only-box">
 			<div class="roi-sliders">
@@ -746,7 +849,7 @@
 </section>
 
 <!-- ===== 14-DAY FREE TRIAL ===== -->
-<section id="trial">
+<section class="soft" id="trial">
 	<div class="wrap narrow">
 		<div class="trialbox">
 			<span class="eyebrow">カードの登録なし・自動課金なし</span>
@@ -767,7 +870,7 @@
 </section>
 
 <!-- ===== PRICING ===== -->
-<section class="soft" id="price">
+<section id="price">
 	<div class="wrap">
 		<span class="eyebrow">料金プラン</span>
 		<h2>価格</h2>
@@ -820,7 +923,7 @@
 </section>
 
 <!-- ===== INTERACTIVE ENGLISH CHECKOUT GUIDE ===== -->
-<section id="checkout-guide">
+<section class="soft" id="checkout-guide">
 	<div class="wrap">
 		<span class="eyebrow">英語の購入画面も迷わない</span>
 		<h2>購入画面の進み方（番号を押して日本語で確認）</h2>
@@ -856,7 +959,7 @@
 </section>
 
 <!-- ===== FAQ (Parsed automatically by build-seo.py) ===== -->
-<section class="soft" id="faq">
+<section id="faq">
 	<div class="wrap narrow">
 		<span class="eyebrow">疑問を解消</span>
 		<h2>よくある質問</h2>

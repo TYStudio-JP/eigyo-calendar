@@ -1174,15 +1174,68 @@
 
   function init() {
     document.documentElement.classList.add('js-ready');
+    initHeroStage();
     initStudio();
     initSyncSimulator();
+    initHolidayExplorer();
+    initThemeContrastSim();
     initCompareSlider();
     initDesignSpotlight();
+    initFitDiagnosis();
     initRoiCalculator();
     initCheckoutGuide();
     initComparisonFilter();
     initLightbox();
+    initScrollReveal();
     initScrollNav();
+  }
+
+  /* --- 0. Hero Live Interactive Stage (Instant 3-Second Proof Above the Fold) --- */
+  function initHeroStage() {
+    var root = document.getElementById('hero-stage');
+    if (!root) return;
+    var tabs = root.querySelectorAll('[data-hero-tab]');
+    var panels = root.querySelectorAll('[data-hero-panel]');
+    var clockEl = document.getElementById('hero-live-clock');
+    var holCountEl = document.getElementById('hero-hol-next');
+
+    function showTab(key) {
+      tabs.forEach(function (t) {
+        var on = t.getAttribute('data-hero-tab') === key;
+        t.classList.toggle('is-active', on);
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      panels.forEach(function (p) {
+        p.hidden = p.getAttribute('data-hero-panel') !== key;
+      });
+    }
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () { showTab(t.getAttribute('data-hero-tab')); });
+    });
+
+    // Live browser-local clock demonstration (proving cache-proof real-time status)
+    function tickClock() {
+      var now = new Date();
+      var y = now.getFullYear(), m = now.getMonth() + 1, d = now.getDate();
+      var hh = pad2(now.getHours()), mm = pad2(now.getMinutes());
+      var todayStr = ymd(y, m, d);
+      var ev = evaluateNow(todayStr, hh + ':' + mm, PRESETS.salon);
+      if (clockEl) {
+        clockEl.textContent = m + '月' + d + '日(' + DOW_JA[now.getDay()] + ') ' + hh + ':' + mm + ' 時点 — ' + ev.headline;
+        clockEl.className = 'hero-live-bar st-' + ev.state;
+      }
+      if (holCountEl && y >= 2000 && y <= 2099) {
+        var hols = Object.assign({}, holidaysForYear(y), holidaysForYear(y + 1));
+        var nextH = Object.keys(hols).sort().find(function (k) { return k >= todayStr; });
+        if (nextH) {
+          var hp = parseYmd(nextH);
+          holCountEl.textContent = '次の祝日：' + hp.m + '/' + hp.d + '(' + DOW_JA[weekdayOf(nextH)] + ') ' + HOLIDAY_LABELS[hols[nextH]];
+        }
+      }
+    }
+    tickClock();
+    setInterval(tickClock, 30000);
+    showTab('site');
   }
 
   /* --- A. Live Studio (with Direct Canvas Date-Click + 3 Mockup Views + Real A4 PDF!) --- */
@@ -1214,6 +1267,8 @@
     var logoFileInput = document.getElementById('st-logo-file');
     var logoFileName = document.getElementById('st-logo-filename');
     var logoResetBtn = document.getElementById('st-logo-reset');
+    var customBadgeInput = document.getElementById('st-custom-badge');
+    var customLabelInput = document.getElementById('st-custom-label');
     var captionEl = document.getElementById('st-caption');
     var copyBtn = document.getElementById('st-copy-caption');
     var dlPngBtn = document.getElementById('st-download-png');
@@ -1246,6 +1301,11 @@
       inkCheck.checked = !!state.inkSave;
       accentInput.value = state.accent;
       logoModeSel.value = state.logoMode;
+      var firstTypeKey = Object.keys(state.cfg.types || {})[0];
+      if (firstTypeKey && customBadgeInput && customLabelInput) {
+        customBadgeInput.value = state.cfg.types[firstTypeKey].badge;
+        customLabelInput.value = state.cfg.types[firstTypeKey].label;
+      }
 
       presetBtns.forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-st-preset') === state.preset); });
       modeBtns.forEach(function (b) { b.classList.toggle('is-active', b.getAttribute('data-st-mode') === state.mode); });
@@ -1374,6 +1434,18 @@
     inkCheck.addEventListener('change', function () { state.inkSave = inkCheck.checked; update(); });
     accentInput.addEventListener('input', function () { state.accent = accentInput.value; update(); });
     logoModeSel.addEventListener('change', function () { state.logoMode = logoModeSel.value; update(); });
+    if (customBadgeInput) {
+      customBadgeInput.addEventListener('input', function () {
+        var k = Object.keys(state.cfg.types || {})[0];
+        if (k) { state.cfg.types[k].badge = customBadgeInput.value.slice(0, 3) || '特'; update(); }
+      });
+    }
+    if (customLabelInput) {
+      customLabelInput.addEventListener('input', function () {
+        var k = Object.keys(state.cfg.types || {})[0];
+        if (k) { state.cfg.types[k].label = customLabelInput.value.slice(0, 12) || '特別営業'; update(); }
+      });
+    }
 
     logoFileInput.addEventListener('change', function () {
       var file = logoFileInput.files && logoFileInput.files[0];
@@ -1662,6 +1734,184 @@
       sendToStudioBtn.addEventListener('click', function () { if (studioApi) studioApi.loadFromPreset(simPreset); });
     }
     renderSim();
+  }
+
+  /* --- B2. Live 2000–2099 Japanese Holiday Law Proof Explorer --- */
+  function initHolidayExplorer() {
+    var root = document.getElementById('holiday-proof');
+    if (!root) return;
+    var slider = document.getElementById('hp-year-slider');
+    var yearOut = document.getElementById('hp-year-out');
+    var countOut = document.getElementById('hp-count-out');
+    var specialOut = document.getElementById('hp-special-out');
+    var grid = document.getElementById('hp-grid');
+    var jumps = root.querySelectorAll('[data-hp-year]');
+
+    function renderYear(y) {
+      y = Math.max(2000, Math.min(2099, Number(y)));
+      slider.value = String(y);
+      yearOut.textContent = y + '年';
+      jumps.forEach(function (b) { b.classList.toggle('is-active', +b.getAttribute('data-hp-year') === y); });
+
+      var hols = holidaysForYear(y);
+      var keys = Object.keys(hols).sort();
+      var subs = keys.filter(function (k) { return hols[k] === 'substitute_holiday'; });
+      var cits = keys.filter(function (k) { return hols[k] === 'citizens_holiday'; });
+      var verified = (y >= 2000 && y <= 2027) ? '（内閣府公表一覧と照合済み）' : '（現行の祝日法ルールから自動計算）';
+
+      countOut.textContent = '祝日・休日 計 ' + keys.length + ' 日' + verified;
+      var notes = [];
+      if (cits.length) notes.push('★ 国民の休日あり：' + cits.map(function (d) { return formatJaDate(d, false); }).join('・'));
+      if (subs.length) notes.push('振替休日 ' + subs.length + '日（' + subs.map(function (d) { var p = parseYmd(d); return p.m + '/' + p.d; }).join('・') + '）');
+      specialOut.textContent = notes.length ? notes.join(' ／ ') : 'この年は日曜と重なる祝日がなく振替休日 0 日です。';
+
+      grid.innerHTML = keys.map(function (k) {
+        var p = parseYmd(k), key = hols[k], lbl = HOLIDAY_LABELS[key] || key;
+        var cls = 'hp-item' + (key === 'citizens_holiday' ? ' is-cit' : (key === 'substitute_holiday' ? ' is-sub' : ''));
+        return '<div class="' + cls + '"><span class="hp-date">' + p.m + '/' + p.d + ' (' + DOW_JA[weekdayOf(k)] + ')</span><b>' + lbl + '</b></div>';
+      }).join('');
+    }
+
+    slider.addEventListener('input', function () { renderYear(slider.value); });
+    jumps.forEach(function (b) { b.addEventListener('click', function () { renderYear(b.getAttribute('data-hp-year')); }); });
+    renderYear(2026);
+  }
+
+  /* --- B3. Live Site Theme Color & WCAG 2.1 Contrast Simulator --- */
+  function initThemeContrastSim() {
+    var root = document.getElementById('theme-sim');
+    if (!root) return;
+    var preview = document.getElementById('ts-preview');
+    var bgPick = document.getElementById('ts-bg');
+    var closedBgPick = document.getElementById('ts-closed-bg');
+    var closedInkPick = document.getElementById('ts-closed-ink');
+    var ratioOut = document.getElementById('ts-contrast-out');
+    var cssOut = document.getElementById('ts-css-out');
+    var presets = root.querySelectorAll('[data-ts-preset]');
+
+    var SITE_THEMES = {
+      white:  { bg: '#ffffff', ink: '#1d2327', border: '#e2e6ec', closedBg: '#fde8e8', closedInk: '#b91c1c', label: '白系サイト' },
+      warm:   { bg: '#f8f5ee', ink: '#2c221b', border: '#dfd6c5', closedBg: '#f9ded8', closedInk: '#9f2a1c', label: 'カフェ・和モダン' },
+      dark:   { bg: '#111922', ink: '#f1f5f9', border: '#273545', closedBg: '#4c1d24', closedInk: '#fecaca', label: 'ダークテーマ' },
+      lowcon: { bg: '#ffffff', ink: '#1d2327', border: '#e2e6ec', closedBg: '#fee2e2', closedInk: '#f87171', label: '読みにくい例（警告デモ）' }
+    };
+
+    function hexToRgb(hex) {
+      var h = hex.replace('#', '');
+      return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+    }
+    function relLum(rgb) {
+      var a = rgb.map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+      return 0.2126 * a[0] + 0.7152 * a[1] + 0.0722 * a[2];
+    }
+    function contrast(h1, h2) {
+      var l1 = relLum(hexToRgb(h1)), l2 = relLum(hexToRgb(h2));
+      return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+    }
+
+    var curInk = '#1d2327', curBorder = '#e2e6ec';
+    function applyColors() {
+      var bg = bgPick.value, cbg = closedBgPick.value, cink = closedInkPick.value;
+      var isDarkBg = relLum(hexToRgb(bg)) < 0.25;
+      curInk = isDarkBg ? '#f1f5f9' : '#1d2327';
+      curBorder = isDarkBg ? '#2c3c4e' : '#dfe4ea';
+
+      preview.style.setProperty('--ts-bg', bg);
+      preview.style.setProperty('--ts-ink', curInk);
+      preview.style.setProperty('--ts-border', curBorder);
+      preview.style.setProperty('--ts-cbg', cbg);
+      preview.style.setProperty('--ts-cink', cink);
+
+      var ratio = contrast(cbg, cink);
+      var rStr = ratio.toFixed(2) + ' : 1';
+      if (ratio >= 7) {
+        ratioOut.className = 'ts-badge is-ok';
+        ratioOut.textContent = 'コントラスト比 ' + rStr + '（WCAG AAA 合格 — はっきり読めます）';
+      } else if (ratio >= 4.5) {
+        ratioOut.className = 'ts-badge is-ok';
+        ratioOut.textContent = 'コントラスト比 ' + rStr + '（WCAG AA 合格 — 読みやすい配色です）';
+      } else {
+        ratioOut.className = 'ts-badge is-warn';
+        ratioOut.textContent = '⚠ コントラスト比 ' + rStr + '（文字が読みにくいです — 設定画面でも自動で警告します）';
+      }
+      cssOut.textContent = '.bdcal { --bdcal-closed-bg: ' + cbg + '; --bdcal-closed-color: ' + cink + '; }';
+    }
+
+    presets.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var k = b.getAttribute('data-ts-preset'), t = SITE_THEMES[k];
+        if (!t) return;
+        presets.forEach(function (x) { x.classList.toggle('is-active', x === b); });
+        bgPick.value = t.bg; closedBgPick.value = t.closedBg; closedInkPick.value = t.closedInk;
+        applyColors();
+      });
+    });
+    [bgPick, closedBgPick, closedInkPick].forEach(function (el) { el.addEventListener('input', applyColors); });
+    applyColors();
+  }
+
+  /* --- D2. 10-Second Honest Fit Diagnosis (Even recommends Free-only when appropriate!) --- */
+  function initFitDiagnosis() {
+    var root = document.getElementById('fit-diag');
+    if (!root) return;
+    var checks = root.querySelectorAll('input[type="checkbox"]');
+    var sitesSel = document.getElementById('fd-sites');
+    var titleEl = document.getElementById('fd-title');
+    var descEl = document.getElementById('fd-desc');
+    var listEl = document.getElementById('fd-list');
+    var ctaEl = document.getElementById('fd-cta');
+
+    function evaluate() {
+      var picked = [];
+      checks.forEach(function (c) { if (c.checked) picked.push(c.value); });
+      var sites = sitesSel ? sitesSel.value : '1';
+
+      if (picked.length === 0) {
+        titleEl.textContent = 'いまの条件なら「無料版」だけで十分です';
+        descEl.textContent = '定休日・日本の祝日自動計算・臨時休業のクリック入力・月送り・色設定はすべて無料版に含まれています。まずは無料版だけでお使いください。';
+        listEl.innerHTML = '<li>WordPress.org 公式ディレクトリから永久無料で利用可能</li><li>将来「午前のみ」や SNS 画像が必要になったときに Pro を足せます</li>';
+        ctaEl.textContent = '無料版を入れる（WordPress.org）';
+        ctaEl.href = 'https://ja.wordpress.org/plugins/eigyo-calendar/';
+        ctaEl.className = 'btn btn-main';
+        return;
+      }
+
+      var featureNames = {
+        types: '営業区分（午前のみ・予約のみ等の色分け）と休業お知らせバー',
+        hours: '営業時間表・「ただいま営業中」表示・Google 向け営業時間データ',
+        image: '店舗ロゴ＆QR入り SNS 画像（10デザイン）と A4 縦横年間 PDF',
+        cf7:   'Contact Form 7 休業日ブロック＆休業中の自動返信メール',
+        multi: '最大 20 店舗の別カレンダー＆毎年くり返す長期休暇'
+      };
+      var planText = sites === '1'
+        ? '1サイト（年額 $29・約4,400円 ／ 買い切り $59・約8,900円）'
+        : (sites === '5'
+          ? '5サイト（年額 $59・約8,900円 ／ 買い切り $119・約17,900円）'
+          : 'サイト数無制限（年額 $99・約14,900円 ／ 買い切り $199・約29,900円）');
+
+      titleEl.textContent = 'おすすめ：営業日カレンダー Pro — ' + planText;
+      descEl.textContent = '選ばれた ' + picked.length + ' つの手間は、Pro を足すだけで 1 つの設定画面からまとめて自動化できます。まずはカード不要の 14 日間お試しで実感してみてください。';
+      listEl.innerHTML = picked.map(function (k) { return '<li>' + featureNames[k] + '</li>'; }).join('');
+      ctaEl.textContent = 'Pro を 14 日間無料で試す（カード不要）';
+      ctaEl.href = 'https://checkout.freemius.com/plugin/44582/plan/78517/?trial=free';
+      ctaEl.className = 'btn btn-amber';
+    }
+
+    checks.forEach(function (c) { c.addEventListener('change', evaluate); });
+    if (sitesSel) sitesSel.addEventListener('change', evaluate);
+    evaluate();
+  }
+
+  /* --- I2. Subtle Scroll-Reveal Observer --- */
+  function initScrollReveal() {
+    var els = document.querySelectorAll('[data-reveal]');
+    if (!els.length || typeof IntersectionObserver === 'undefined') return;
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) { en.target.classList.add('is-in'); obs.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    els.forEach(function (el) { obs.observe(el); });
   }
 
   /* --- C. Interactive Before/After Drag Comparison Slider --- */

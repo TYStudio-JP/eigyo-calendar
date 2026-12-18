@@ -443,3 +443,100 @@ footer.bottom p{margin-bottom:10px}
 html:not(.js-ready) .js-only-box{display:none}
 .noscript-fallback{background:var(--stone);border:1px solid var(--line);border-radius:var(--r-md);padding:18px;font-size:14.5px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* ---------- V3 Upgrades: Hero Live Stage, Holiday Explorer, WCAG Sim, Bento, Fit Diagnosis ---------- */
+@media(min-width:960px){.hero-grid{grid-template-columns:12fr 10fr;gap:40px}}
+h1{font-size:clamp(22px,2.35vw,31.5px);line-height:1.4;margin:0 0 16px;letter-spacing:.01em;font-weight:800}
+
+.hero-console{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:var(--r-lg);padding:12px;box-shadow:var(--sh-2);backdrop-filter:blur(8px)}
+.hero-console-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.hero-tabs{display:inline-flex;gap:4px;background:rgba(0,0,0,.32);padding:4px;border-radius:999px}
+.hero-tab{appearance:none;border:0;background:transparent;color:#cfe2d9;font-family:inherit;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;cursor:pointer;transition:all .15s}
+.hero-tab:hover{color:#fff}
+.hero-tab.is-active{background:#fff;color:var(--forest);box-shadow:0 2px 8px rgba(0,0,0,.22)}
+.hero-hol-chip{font-size:11.5px;font-weight:700;color:#bbf7d0;background:rgba(22,124,59,.36);border:1px solid rgba(74,222,128,.35);padding:4px 10px;border-radius:999px}
+.hero-live-bar{font-size:12px;font-weight:700;padding:7px 11px;border-radius:8px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.hero-live-bar::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.hero-panel{border-radius:11px;overflow:hidden;background:#fff;border:1px solid rgba(255,255,255,.16)}
+.hero-panel[hidden]{display:none}
+.hero-panel img{width:100%;height:auto;max-height:380px;object-fit:cover;object-position:top}
+.hero-panel-cap{padding:9px 13px;background:#f4f7f5;color:#273830;font-size:12.5px;font-weight:600;border-top:1px solid var(--line)}
+
+/* Bento Grid Showcase (Replaces repetitive vertical list) */
+.bento{display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:860px){.bento{grid-template-columns:repeat(12,1fr)}}
+.bento-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:22px;box-shadow:var(--sh-1);display:flex;flex-direction:column;gap:12px}
+.bento-card.span-7{grid-column:span 1}
+.bento-card.span-5{grid-column:span 1}
+.bento-card.span-6{grid-column:span 1}
+.bento-card.span-4{grid-column:span 1}
+.bento-card.span-12{grid-column:span 1}
+@media(min-width:860px){
+	.bento-card.span-7{grid-column:span 7}
+	.bento-card.span-5{grid-column:span 5}
+	.bento-card.span-6{grid-column:span 6}
+	.bento-card.span-4{grid-column:span 4}
+	.bento-card.span-12{grid-column:span 12}
+}
+.bento-k{font-size:12px;font-weight:800;color:var(--accent);letter-spacing:.06em}
+.bento-card h3{margin:0;font-size:18.5px}
+.bento-card p{margin:0;font-size:14.5px;color:var(--sub);line-height:1.7}
+.bento-shot{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fafaf8;margin-top:auto}
+.bento-shot img{width:100%;height:auto;display:block}
+.bento-shot.tall img{max-height:320px;object-fit:cover;object-position:top}
+
+/* 2000-2099 Holiday Law Proof Explorer */
+.hp-shell{background:#fff;border:1px solid var(--line-2);border-radius:var(--r-lg);padding:24px;box-shadow:var(--sh-1);display:grid;gap:16px}
+.hp-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.hp-year-big{font-size:34px;font-weight:800;color:var(--forest);font-variant-numeric:tabular-nums;line-height:1}
+.hp-slider-row{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
+.hp-slider-row input[type="range"]{width:100%;accent-color:var(--accent);cursor:pointer}
+.hp-meta{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:13.5px}
+.hp-count{font-weight:800;color:var(--accent)}
+.hp-special{color:var(--amber-ink);font-weight:700;background:var(--amber-soft);border:1px solid var(--amber-line);padding:3px 10px;border-radius:999px;font-size:12.5px}
+.hp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:720px){.hp-grid{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:1040px){.hp-grid{grid-template-columns:repeat(6,1fr)}}
+.hp-item{background:var(--stone);border:1px solid var(--line);border-radius:9px;padding:9px 11px;display:flex;flex-direction:column;gap:2px}
+.hp-item .hp-date{font-size:12px;font-weight:700;color:var(--sub);font-variant-numeric:tabular-nums}
+.hp-item b{font-size:13px;color:var(--ink)}
+.hp-item.is-sub{background:#fff7e8;border-color:#f5d096}
+.hp-item.is-sub b{color:#9a4400}
+.hp-item.is-cit{background:#eaf7ee;border-color:#4ade80;box-shadow:0 0 0 2px rgba(22,124,59,.14)}
+.hp-item.is-cit b{color:#14532d}
+
+/* Site Theme & WCAG 2.1 Contrast Simulator */
+.ts-shell{display:grid;grid-template-columns:1fr;gap:20px;background:#fff;border:1px solid var(--line-2);border-radius:var(--r-lg);padding:24px;box-shadow:var(--sh-1)}
+@media(min-width:860px){.ts-shell{grid-template-columns:1fr 1fr;align-items:center}}
+.ts-controls{display:grid;gap:14px}
+.ts-pickers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ts-pick{display:grid;gap:5px;font-size:12px;font-weight:700;color:var(--sub)}
+.ts-pick input[type="color"]{width:100%;height:38px;border:1px solid var(--line-2);border-radius:8px;padding:2px;background:#fff;cursor:pointer}
+.ts-badge{font-size:13px;font-weight:700;padding:10px 14px;border-radius:9px}
+.ts-badge.is-ok{background:var(--accent-soft);color:#14532d;border:1px solid var(--accent-line)}
+.ts-badge.is-warn{background:var(--danger-soft);color:var(--danger);border:1px solid var(--danger-line)}
+.ts-preview{--ts-bg:#fff;--ts-ink:#1d2327;--ts-border:#dfe4ea;--ts-cbg:#fde8e8;--ts-cink:#b91c1c;background:var(--ts-bg);color:var(--ts-ink);border:1px solid var(--ts-border);border-radius:14px;padding:18px;transition:all .2s}
+.ts-preview h4{margin:0 0 10px;font-size:15px}
+.ts-cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:12.5px}
+.ts-cal span{padding:7px 2px;border-radius:6px;border:1px solid var(--ts-border)}
+.ts-cal span.h{border:0;font-weight:700;opacity:.75;padding:3px 0}
+.ts-cal span.cl{background:var(--ts-cbg);color:var(--ts-cink);border-color:transparent;font-weight:800}
+
+/* Workflow Comparison & 10-Second Honest Fit Diagnosis */
+.wf-table th.hl-pro{background:var(--forest);color:#fff}
+.wf-table td.hl-pro{background:#f3faf5;font-weight:700;color:var(--forest)}
+.fd-shell{background:#fff;border:2px solid var(--forest);border-radius:var(--r-lg);padding:26px;box-shadow:var(--sh-1);display:grid;grid-template-columns:1fr;gap:22px}
+@media(min-width:860px){.fd-shell{grid-template-columns:11fr 9fr;align-items:center}}
+.fd-checks{display:grid;gap:9px}
+.fd-opt{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;font-size:14.5px;font-weight:600;background:#fafaf7;transition:border-color .15s,background .15s}
+.fd-opt:hover{border-color:var(--accent);background:#fff}
+.fd-opt input{width:18px;height:18px;margin-top:2px;accent-color:var(--accent);flex:none}
+.fd-result{background:var(--stone);border:1px solid var(--line-2);border-radius:var(--r-md);padding:22px;display:grid;gap:10px}
+.fd-result h3{margin:0;font-size:19px;color:var(--forest)}
+.fd-result p{margin:0;font-size:14px;color:var(--sub);line-height:1.65}
+.fd-result ul{margin:0;padding-left:1.25em;font-size:14px;color:var(--ink)}
+
+/* Scroll Reveal (Graceful progressive enhancement) */
+html.js-ready [data-reveal]{opacity:0;transform:translateY(14px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
+html.js-ready [data-reveal].is-in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html.js-ready [data-reveal]{opacity:1;transform:none}}
