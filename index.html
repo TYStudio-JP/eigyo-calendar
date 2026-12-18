@@ -53,20 +53,18 @@
 <section class="hero dark">
 	<div class="wrap hero-grid">
 		<div>
-			<span class="hero-kicker">WordPress 6.6〜7.2 対応・外部通信ゼロ・日本の祝日（2000〜2099年）を自動計算</span>
-			<h1>休みの日も、営業時間も、SNS画像も。<br>1か所直せば、お店の案内が全部そろう。</h1>
-			<p class="lead">無料の WordPress プラグイン「営業日カレンダー」に足す、お店のための追加機能です。「木曜・土曜は午前のみ」「年末年始の再開日」「ただいま営業中」の表示から、<strong>お店のロゴ・QRコード入りの SNS・店頭用画像（A4 縦横 PDF 対応）</strong>、<strong>Contact Form 7 で休業日を選べなくする予約フォーム</strong>まで、1つの設定からすべて連動します。</p>
+			<span class="hero-kicker">WordPress 6.6〜7.2 対応・外部通信ゼロ・日本の祝日（2000〜2099年）自動計算</span>
+			<h1>休みの日も、営業時間も、SNS画像も。<br>1か所直せば、<wbr>お店の案内が全部そろう。</h1>
+			<p class="lead">無料の「営業日カレンダー」に足す、お店のための追加プラグインです。「午前のみ」「年末年始の再開日」「ただいま営業中」の表示から、<strong>店舗ロゴ・QR入り SNS 画像＆A4 縦横 PDF</strong>、<strong>Contact Form 7 休業日ブロック予約フォーム</strong>まで、1つの設定からすべて連動します。</p>
 			<div class="cta-row">
 				<a class="btn btn-amber" href="#trial">Pro を14日間 無料で試す</a>
-				<a class="btn btn-light" href="#studio">このページで実物を触る</a>
-				<a class="btn btn-ghost" href="https://ja.wordpress.org/plugins/eigyo-calendar/?preview=1">無料版をブラウザで試す</a>
+				<a class="btn btn-light" href="#studio">このページで10秒体験する</a>
 			</div>
-			<p class="note">お試しはカード登録不要・自動課金なし。年額 $29（約4,400円）から、買い切りもあります。無料版は <a href="https://ja.wordpress.org/plugins/eigyo-calendar/">WordPress 公式ディレクトリ</a> で永久無料配布中。</p>
-			<ul class="hero-pills" aria-label="主な特徴">
+			<p class="note">カード登録不要・自動課金なし（年額 $29／約4,400円〜、買い切りあり）。無料版は <a href="https://ja.wordpress.org/plugins/eigyo-calendar/">WordPress.org</a> で永久無料配布中（<a href="https://ja.wordpress.org/plugins/eigyo-calendar/?preview=1">入れずにブラウザで試す</a>）。</p>
+			<ul class="hero-specs" aria-label="主な特徴">
 				<li>外部サービス通信ゼロ</li>
-				<li>店舗ロゴ＆オフライン QR 生成</li>
+				<li>店舗ロゴ＆オフライン QR</li>
 				<li>1か月・2か月・週間・年間 A4 縦横 PDF</li>
-				<li>CF7 休業日ブロック＆自動返信</li>
 				<li>管理画面はすべて日本語</li>
 			</ul>
 		</div>
@@ -230,7 +228,10 @@
 								<option value="only">ロゴのみ</option>
 								<option value="off">ロゴを隠す</option>
 							</select>
-							<input id="st-logo-file" class="ctl-input" type="file" accept="image/*" aria-label="お店のロゴ画像を選ぶ">
+							<div class="file-upload">
+								<label class="file-btn">ロゴ画像を選ぶ<input id="st-logo-file" type="file" accept="image/*"></label>
+								<span class="file-name" id="st-logo-filename">見本マーク</span>
+							</div>
 						</div>
 						<button type="button" id="st-logo-reset" class="chip" hidden>見本マークに戻す</button>
 					</div>
@@ -248,9 +249,26 @@
 				</div>
 
 				<div class="studio-stage">
+					<div class="stage-toolbar">
+						<div class="view-switch" role="group" aria-label="表示スタイルを切り替え">
+							<button type="button" class="chip is-active" data-st-view="raw">原寸プレビュー</button>
+							<button type="button" class="chip" data-st-view="insta">Instagram 投稿画面</button>
+							<button type="button" class="chip" data-st-view="poster">店頭ポスター（A4額縁）</button>
+						</div>
+						<span class="click-hint" id="st-click-hint">日付をクリックすると臨時休業も試せます</span>
+					</div>
 					<div class="hol-badge" id="st-hol-info">2026年の日本の祝日を祝日法から自動計算中…</div>
-					<div class="canvas-wrap">
-						<canvas id="studio-canvas" width="1528" height="1080" aria-label="カレンダー画像のリアルタイム見本"></canvas>
+					<div class="stage-frame" id="studio-stage-box" data-view="raw">
+						<div class="stage-inner">
+							<div class="ig-chrome" aria-hidden="true"><span class="ig-user"><i class="ig-ava"></i><span id="ig-handle">salon_midori_sample</span></span><span>•••</span></div>
+							<div class="canvas-wrap">
+								<canvas id="studio-canvas" width="1528" height="1080" aria-label="カレンダー画像のリアルタイム見本"></canvas>
+							</div>
+							<div class="ig-foot" aria-hidden="true">
+								<div class="ig-icons"><span>♡ ◯ ▷</span><span>口</span></div>
+								<pre class="ig-cap" id="ig-caption-preview"></pre>
+							</div>
+						</div>
 					</div>
 					<div class="studio-out-grid">
 						<div>
@@ -259,6 +277,7 @@
 						</div>
 						<div class="studio-actions">
 							<button type="button" id="st-download-png" class="btn btn-main btn-small">見本 PNG を保存して確認</button>
+							<button type="button" id="st-download-pdf" class="btn btn-sub btn-small">見本 A4 PDF を保存</button>
 							<button type="button" id="st-copy-caption" class="btn btn-sub btn-small">投稿文をコピー</button>
 							<a class="btn btn-amber btn-small" href="#trial">Pro で本番印刷・PDF を使う</a>
 						</div>
@@ -314,7 +333,7 @@
 					<div class="sync-card-head"><span><i class="sync-card-num">1</i>サイト月カレンダー</span><span id="sim-cal-title"></span></div>
 					<div id="sim-cal-status" class="sim-status-line st-open"></div>
 					<div id="sim-cal-grid"></div>
-					<p class="note" style="margin:0;font-size:12.5px">キャッシュされたページでも、見ている人の時計に合わせて「今日」と状況が自動で切り替わります。</p>
+					<p id="sim-cal-note" class="note" style="margin:0;font-size:12.5px">★ このカレンダーの日付をクリックすると臨時休業が切り替わり、右の CF7 予約フォーム・自動返信・Google データまで連動します。</p>
 				</div>
 
 				<!-- Surface 3: Business Hours & Live Status -->
@@ -364,23 +383,45 @@
 	</div>
 </section>
 
-<!-- ===== BEFORE / AFTER REAL SCREENSHOTS ===== -->
+<!-- ===== BEFORE / AFTER DRAG SLIDER & REAL SCREENSHOTS ===== -->
 <section>
 	<div class="wrap">
 		<span class="eyebrow">実際の WordPress サイト画面（架空のお店）</span>
-		<h2>同じお店のカレンダーで、無料版と Pro を比べる</h2>
-		<p class="sec-lead">架空の「サンプル整骨院」です。日曜・祝日が休み、木曜と土曜は午前のみの受付、年末年始は 12月30日から休業します（画面写真はクリックで拡大できます）。</p>
+		<h2>同じお店のカレンダーで、無料版と Pro をスライド比較</h2>
+		<p class="sec-lead">架空の「サンプル整骨院」（日曜・祝日休み／木・土は午前のみ／年末年始12月30日から休業）。真ん中のつまみを左右に動かすと、無料版から Pro への変化を一目で比べられます。</p>
+
+		<div class="ba-wrap js-only-box">
+			<div class="ba-bar"><span class="ba-bar-left">◀ 無料版（定休日・祝日のみ）</span><span class="ba-bar-right">Pro（「午前」・年末年始入り） ▶</span></div>
+			<div class="ba-slider" id="ba-slider">
+				<img class="ba-base no-lb" src="img/clinic-pro-calendar.webp" width="900" height="667" alt="Pro のカレンダー。木曜と土曜に「午前」の印、12月30日と31日が休業">
+				<div class="ba-overlay" id="ba-overlay">
+					<img class="no-lb" src="img/clinic-free-calendar.webp" width="900" height="667" alt="無料版のカレンダー。休業日だけが表示され、木曜と土曜の午前のみは分からない">
+				</div>
+				<div class="ba-handle" id="ba-handle"><span class="ba-knob" aria-hidden="true">⇄</span></div>
+				<input id="ba-range" class="ba-range" type="range" min="5" max="95" value="48" aria-label="無料版と Pro の比較位置を調整">
+			</div>
+			<p class="cap" style="text-align:center">左へ動かすと Pro、右へ動かすと無料版が広がります。木曜・土曜の「午前」印と 12/30–31 の年末年始休業、本日の状況表示が自動で加わります。</p>
+		</div>
+
+		<noscript>
 		<div class="compare">
 			<figure>
 				<span class="tag tag-free">無料版</span>
 				<div class="shot"><img src="img/clinic-free-calendar.webp" width="900" height="667" alt="無料版のカレンダー。休業日だけが表示され、木曜と土曜の午前のみは分からない" loading="lazy"></div>
-				<figcaption class="cap">休みの日は分かりますが、「午前のみ」や年末年始の休業は、ページの文章で別に書く必要があります。</figcaption>
 			</figure>
 			<figure>
 				<span class="tag tag-pro">Pro</span>
 				<div class="shot"><img src="img/clinic-pro-calendar.webp" width="900" height="667" alt="Pro のカレンダー。木曜と土曜に「午前」の印、12月30日と31日が休業" loading="lazy"></div>
-				<figcaption class="cap">木曜・土曜に「午前」の印。12月30日・31日の休業も入り、「本日は午前のみ営業です」と表示されます。</figcaption>
 			</figure>
+		</div>
+		</noscript>
+
+		<div class="spec-strip" aria-label="検証済みの技術仕様">
+			<div class="spec-card"><b>2000–2099</b><span>日本の祝日法を自動計算（内閣府 2000–2027 照合済み）</span></div>
+			<div class="spec-card"><b>約 7 KB</b><span>フロント圧縮スクリプト・jQuery 不使用・設置ページ限定</span></div>
+			<div class="spec-card"><b>通信 0 件</b><span>祝日・画像・QR・PDF すべてサイトとブラウザ内で完結</span></div>
+			<div class="spec-card"><b>WP 6.6–7.2</b><span>PHP 7.4〜8.3 対応・ブロック／ショートコード／ウィジェット</span></div>
+			<div class="spec-card"><b>最大 20 店舗</b><span>店舗・部門ごとの別カレンダーと営業時間を一元管理</span></div>
 		</div>
 
 		<h3 style="margin-top:44px">スマートフォンでも色だけでなく文字で伝わる</h3>
@@ -502,16 +543,16 @@
 			</div>
 			<div>
 				<ul class="designs">
-					<li><div class="shot"><img src="img/calimg-simple.webp" width="480" height="480" alt="シンプルのデザイン。白地に紺の線で、サンプルベーカリーの12月の営業日" loading="lazy"></div><p class="cap">シンプル</p></li>
-					<li><div class="shot"><img src="img/calimg-soft.webp" width="480" height="480" alt="やわらかのデザイン。淡い地に角の丸いマス" loading="lazy"></div><p class="cap">やわらか</p></li>
-					<li><div class="shot"><img src="img/calimg-modern.webp" width="480" height="480" alt="モダンのデザイン。上部に色の帯と大きな見出し" loading="lazy"></div><p class="cap">モダン</p></li>
-					<li><div class="shot"><img src="img/calimg-natural.webp" width="480" height="480" alt="ナチュラルのデザイン。生成り色の地に落ち着いた緑" loading="lazy"></div><p class="cap">ナチュラル</p></li>
-					<li><div class="shot"><img src="img/calimg-wa.webp" width="480" height="480" alt="和風のデザイン。生成り色の地に明朝体の見出しで、サンプル珈琲店の12月の営業日" loading="lazy"></div><p class="cap">和風</p></li>
-					<li><div class="shot"><img src="img/calimg-chalk.webp" width="480" height="480" alt="黒板風のデザイン。深い緑の黒板に木の枠と白い文字" loading="lazy"></div><p class="cap">黒板風</p></li>
-					<li><div class="shot"><img src="img/calimg-spring.webp" width="480" height="480" alt="春のデザイン。淡い桃色の地の隅に桜の花" loading="lazy"></div><p class="cap">春（桜）</p></li>
-					<li><div class="shot"><img src="img/calimg-summer.webp" width="480" height="480" alt="夏のデザイン。水色の地に太陽、下に波の模様" loading="lazy"></div><p class="cap">夏（波）</p></li>
-					<li><div class="shot"><img src="img/calimg-autumn.webp" width="480" height="480" alt="秋のデザイン。生成り色の地に紅葉の葉" loading="lazy"></div><p class="cap">秋（紅葉）</p></li>
-					<li><div class="shot"><img src="img/calimg-winter.webp" width="480" height="480" alt="冬のデザイン。淡い青の地に雪の結晶" loading="lazy"></div><p class="cap">冬（雪）</p></li>
+					<li><div class="shot"><img src="img/calimg-simple.webp" width="480" height="480" alt="シンプルのデザイン。白地に紺の線で、サンプルベーカリーの12月の営業日" loading="lazy"></div><p class="cap">シンプル</p><button type="button" class="design-try js-only-box" data-design-pick="simple">スタジオで試す</button></li>
+					<li><div class="shot"><img src="img/calimg-soft.webp" width="480" height="480" alt="やわらかのデザイン。淡い地に角の丸いマス" loading="lazy"></div><p class="cap">やわらか</p><button type="button" class="design-try js-only-box" data-design-pick="soft">スタジオで試す</button></li>
+					<li><div class="shot"><img src="img/calimg-modern.webp" width="480" height="480" alt="モダンのデザイン。上部に色の帯と大きな見出し" loading="lazy"></div><p class="cap">モダン</p><button type="button" class="design-try js-only-box" data-design-pick="modern">スタジオで試す</button></li>
+					<li><div class="shot"><img src="img/calimg-natural.webp" width="480" height="480" alt="ナチュラルのデザイン。生成り色の地に落ち着いた緑" loading="lazy"></div><p class="cap">ナチュラル</p><button type="button" class="design-try js-only-box" data-design-pick="natural">スタジオで試す</button></li>
+					<li><div class="shot"><img src="img/calimg-wa.webp" width="480" height="480" alt="和風のデザイン。生成り色の地に明朝体の見出しで、サンプル珈琲店の12月の営業日" loading="lazy"></div><p class="cap">和風</p><button type="button" class="design-try js-only-box" data-design-pick="wa">スタジオで試す</button></li>
+					<li><div class="shot"><img src="img/calimg-chalk.webp" width="480" height="480" alt="黒板風のデザイン。深い緑の黒板に木の枠と白い文字" loading="lazy"></div><p class="cap">黒板風</p><button type="button" class="design-try js-only-box" data-design-pick="chalk">スタジオで試す</button></li>
+					<li><div class="shot"><img src="img/calimg-spring.webp" width="480" height="480" alt="春のデザイン。淡い桃色の地の隅に桜の花" loading="lazy"></div><p class="cap">春（桜）</p><button type="button" class="design-try js-only-box" data-design-pick="spring">スタジオで試す</button></li>
+					<li><div class="shot"><img src="img/calimg-summer.webp" width="480" height="480" alt="夏のデザイン。水色の地に太陽、下に波の模様" loading="lazy"></div><p class="cap">夏（波）</p><button type="button" class="design-try js-only-box" data-design-pick="summer">スタジオで試す</button></li>
+					<li><div class="shot"><img src="img/calimg-autumn.webp" width="480" height="480" alt="秋のデザイン。生成り色の地に紅葉の葉" loading="lazy"></div><p class="cap">秋（紅葉）</p><button type="button" class="design-try js-only-box" data-design-pick="autumn">スタジオで試す</button></li>
+					<li><div class="shot"><img src="img/calimg-winter.webp" width="480" height="480" alt="冬のデザイン。淡い青の地に雪の結晶" loading="lazy"></div><p class="cap">冬（雪）</p><button type="button" class="design-try js-only-box" data-design-pick="winter">スタジオで試す</button></li>
 				</ul>
 				<p class="note">黒板風の手書きらしい書体は端末のフォントを使うため、Windows・Mac・スマートフォンで字の形が少し変わります。</p>
 			</div>
