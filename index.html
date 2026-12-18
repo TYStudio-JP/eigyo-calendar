@@ -3,160 +3,378 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>営業日カレンダー Pro｜「午前のみ」「年末年始休業」まで伝わる WordPress の営業日カレンダー</title>
-<meta name="description" content="無料の WordPress プラグイン「営業日カレンダー」の追加機能。午前のみ営業・予約のみなどの色分け、営業時間と「ただいま営業中」の表示、Google 向けの営業時間データ、年末年始の休業のお知らせバー、毎年くり返す長期休暇、店舗ごとのカレンダー、Instagram・LINE・店頭用の営業日のお知らせ画像（1か月・2か月・1週間・A4 縦横の年間カレンダー、店舗ロゴ・QR コード・PDF 保存対応）、Contact Form 7 の日付欄で休業日を選べなくする機能。14日間無料でお試しできます（カード登録不要）。">
+<title>営業日カレンダー Pro｜休みの日も、営業時間も、SNS画像も1か所でそろう WordPress プラグイン</title>
+<meta name="description" content="無料の WordPress プラグイン「営業日カレンダー」に足す追加機能。午前のみ営業・予約のみの色分け、営業時間と「ただいま営業中」表示、Google 向け構造化データ、休業お知らせバー、毎年くり返す長期休暇、最大20店舗カレンダー、店舗ロゴ・QRコード入りのSNS・店頭用カレンダー画像とA4縦横年間PDF、Contact Form 7予約フォーム連携。14日間無料でお試しできます（カード登録不要）。">
 <link rel="canonical" href="https://tystudio-jp.github.io/eigyo-calendar/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="営業日カレンダー Pro">
-<meta property="og:description" content="「午前のみ」「年末年始休業」まで伝わる営業日カレンダー。14日間無料でお試しできます。">
-<meta property="og:image" content="https://tystudio-jp.github.io/eigyo-calendar/img/salon-pro.webp">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="営業日カレンダー Pro">
+<meta property="og:title" content="営業日カレンダー Pro｜1か所直せば、お店の案内が全部そろう">
+<meta property="og:description" content="サイトの営業日・営業時間・休業お知らせバー・店舗ロゴ＆QR入りSNS画像・A4縦横年間PDF・CF7予約フォームまで連動。14日間無料でお試し（カード不要）。">
+<meta property="og:image" content="https://tystudio-jp.github.io/eigyo-calendar/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="営業日カレンダー Pro。お店のサイトカレンダーと、ロゴ・QRコード入りの黒板風カレンダー画像の見本">
 <meta property="og:url" content="https://tystudio-jp.github.io/eigyo-calendar/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="max-image-preview:large,max-snippet:-1">
+<meta name="theme-color" content="#071712">
 <link rel="icon" href="img/icon.png">
-<style>
-:root{
-	--ink:#1d2327; --sub:#50575e; --line:#dcdcde; --bg:#ffffff; --soft:#f6f7f7;
-	--accent:#1a7f37; --accent-ink:#ffffff; --accent-soft:#edf7ef;
-	--warm:#fff4e5; --warm-ink:#8a4b00; --link:#1a56db;
-}
-*{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif;font-size:17px;line-height:1.85;letter-spacing:.01em}
-img{max-width:100%;height:auto;display:block}
-a{color:var(--link)}
-.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-.narrow{max-width:760px}
-header.top{border-bottom:1px solid var(--line);background:#fff}
-header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
-.brand{font-weight:700;font-size:18px;text-decoration:none;color:var(--ink)}
-.brand small{font-weight:400;color:var(--sub);font-size:13px;margin-left:6px}
-.btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:8px;padding:14px 22px;line-height:1.4;text-align:center}
-.btn-main{background:var(--accent);color:var(--accent-ink)}
-.btn-main:hover{filter:brightness(.92)}
-.btn-sub{background:#fff;color:var(--ink);border:2px solid var(--ink)}
-.btn-small{padding:8px 14px;font-size:14px}
-.note{font-size:14px;color:var(--sub)}
-section{padding:64px 0;border-bottom:1px solid var(--line)}
-section.soft{background:var(--soft)}
-h1{font-size:clamp(26px,4.6vw,40px);line-height:1.45;margin:0 0 18px;letter-spacing:.02em}
-h2{font-size:clamp(22px,3.4vw,30px);line-height:1.5;margin:0 0 20px}
-h3{font-size:20px;line-height:1.5;margin:0 0 10px}
-p{margin:0 0 16px}
-.hero{padding:48px 0 56px}
-.hero-grid{display:grid;grid-template-columns:1fr;gap:28px;align-items:center}
-@media(min-width:900px){.hero-grid{grid-template-columns:5fr 6fr}}
-.hero .lead{font-size:18px}
-.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:22px 0 8px}
-.shot{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.06)}
-.cap{font-size:14px;color:var(--sub);margin-top:8px}
-.compare{display:grid;grid-template-columns:1fr;gap:24px}
-@media(min-width:800px){.compare{grid-template-columns:1fr 1fr}}
-.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;margin-bottom:8px}
-.tag-free{background:#ececec;color:#3c434a}
-.tag-pro{background:var(--accent-soft);color:var(--accent)}
-.feature{display:grid;grid-template-columns:1fr;gap:20px;align-items:start;padding:28px 0;border-top:1px dashed var(--line)}
-.feature:first-of-type{border-top:0}
-@media(min-width:860px){.feature{grid-template-columns:5fr 6fr;gap:36px}}
-.feature ul{margin:0 0 12px;padding-left:1.2em}
-.feature li{margin-bottom:4px}
-.phones{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-@media(max-width:640px){.phones{grid-template-columns:1fr 1fr}.phones figure:nth-child(3){display:none}}
-figure{margin:0}
-.phone{border:6px solid #1d2327;border-radius:22px;overflow:hidden;background:#fff}
-table{width:100%;border-collapse:collapse;font-size:16px;background:#fff}
-th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
-thead th{background:var(--soft)}
-td.c,th.c{text-align:center;white-space:nowrap}
-.yes{color:var(--accent);font-weight:700}
-.no{color:#8c8f94}
-.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.plans{display:grid;grid-template-columns:1fr;gap:16px;margin-top:8px}
-@media(min-width:760px){.plans{grid-template-columns:repeat(3,1fr)}}
-.plan{border:1px solid var(--line);border-radius:12px;padding:20px;background:#fff;display:flex;flex-direction:column}
-.plan.pop{border:2px solid var(--accent)}
-.plan h3{margin-bottom:4px}
-.plan .who{font-size:14px;color:var(--sub);margin-bottom:14px}
-.price{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:10px 0;border-top:1px solid var(--line)}
-.price b{font-size:24px}
-.price span.y{font-size:13px;color:var(--sub);display:block}
-.plan .btns{margin-top:auto;display:grid;gap:8px;padding-top:14px}
-.trialbox{background:var(--accent-soft);border:1px solid #b7dfc0;border-radius:12px;padding:24px}
-.steps{counter-reset:s;list-style:none;padding:0;margin:0 0 12px}
-.steps li{counter-increment:s;position:relative;padding:0 0 12px 42px}
-.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center}
-.howto{display:grid;grid-template-columns:1fr;gap:24px;align-items:start}
-@media(min-width:860px){.howto{grid-template-columns:5fr 6fr}}
-dl.words{margin:0;display:grid;grid-template-columns:minmax(0,12em) 1fr;gap:6px 16px;font-size:16px}
-dl.words dt{font-family:ui-monospace,Consolas,monospace;font-weight:700;overflow-wrap:anywhere}
-dl.words dd{margin:0}
-@media(max-width:520px){dl.words{grid-template-columns:1fr;gap:2px}dl.words dt{white-space:normal;margin-top:8px}}
-details{border:1px solid var(--line);border-radius:10px;padding:14px 18px;background:#fff;margin-bottom:10px}
-summary{font-weight:700;cursor:pointer}
-details p{margin:12px 0 0}
-footer.bottom{padding:36px 0 48px;font-size:14px;color:var(--sub)}
-.designs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:0 0 6px;padding:0;list-style:none}
-@media(min-width:760px){.designs{grid-template-columns:repeat(4,1fr)}}
-.designs li{margin:0}
-.designs .cap{margin-top:4px;text-align:center}
-@media(min-width:760px){.designs.six{grid-template-columns:repeat(3,1fr)}}
-.pair{display:grid;grid-template-columns:1fr;gap:20px;align-items:start}
-@media(min-width:700px){.pair{grid-template-columns:minmax(0,600px) minmax(0,300px);justify-content:start;gap:32px}}
-.feature.stack{grid-template-columns:1fr}
-.pair .phone{max-width:300px}
-@media(max-width:699px){.pair .desk{display:none}}
-.feature.stack > div:first-child{max-width:760px}
-.phone-sm{max-width:300px;margin:0 auto}
-.textbox{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:15px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
-.textbox-label{font-size:14px;font-weight:700;color:var(--sub);margin:0 0 6px}
-code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
-.limits{background:var(--warm);border:1px solid #f0d4a8;border-radius:10px;padding:14px 18px;font-size:15px;margin-top:6px}
-.limits ul{margin:6px 0 0;padding-left:1.2em}
-.limits p{margin:0}
-.sticky{position:sticky;bottom:0;z-index:5;background:rgba(255,255,255,.96);border-top:1px solid var(--line);padding:10px 0;display:none}
-@media(max-width:760px){header.top .btn,.brand small{display:none}.sticky{display:block}.sticky .wrap{display:flex;gap:10px;align-items:center;justify-content:space-between}.sticky .btn{flex:1}}
-</style>
+<link rel="stylesheet" href="style.css">
 <!-- structured-data -->
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://tystudio-jp.github.io/#org","name":"TYStudio","url":"https://tystudio-jp.github.io/","logo":"https://tystudio-jp.github.io/img/tystudio-mark.png","description":"日本のお店や会社の WordPress サイト向けのプラグインと、Windows アプリを作っています。","sameAs":["https://profiles.wordpress.org/tystudiojp/","https://github.com/TYStudio-JP","https://x.com/TYStudioJP"]},{"@type":"SoftwareApplication","@id":"https://tystudio-jp.github.io/eigyo-calendar/#software","name":"営業日カレンダー","description":"定休日・日本の祝日・臨時休業を月のカレンダーで見せる WordPress プラグイン。祝日・振替休日・国民の休日は、祝日法の決まりから自動で計算します。","url":"https://tystudio-jp.github.io/eigyo-calendar/","image":"https://tystudio-jp.github.io/img/calendar-pro.webp","applicationCategory":"BusinessApplication","publisher":{"@id":"https://tystudio-jp.github.io/#org"},"alternateName":"Eigyo Calendar","applicationSubCategory":"WordPress plugin","operatingSystem":"WordPress","offers":[{"@type":"Offer","name":"無料版","price":"0","priceCurrency":"USD","url":"https://ja.wordpress.org/plugins/eigyo-calendar/"},{"@type":"AggregateOffer","name":"Pro（年額）","lowPrice":"29","highPrice":"99","priceCurrency":"USD","offerCount":"3","url":"https://tystudio-jp.github.io/eigyo-calendar/"},{"@type":"AggregateOffer","name":"Pro（買い切り）","lowPrice":"59","highPrice":"199","priceCurrency":"USD","offerCount":"3","url":"https://tystudio-jp.github.io/eigyo-calendar/"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TYStudio","item":"https://tystudio-jp.github.io/"},{"@type":"ListItem","position":2,"name":"営業日カレンダー","item":"https://tystudio-jp.github.io/eigyo-calendar/"}]},{"@type":"FAQPage","@id":"https://tystudio-jp.github.io/eigyo-calendar/#faq","inLanguage":"ja","mainEntity":[{"@type":"Question","name":"無料版だけでも使えますか？","acceptedAnswer":{"@type":"Answer","text":"はい。定休日・祝日・臨時休業の表示、日付のクリック入力、前の月・次の月のボタン、色の設定は無料版でできます。営業区分・お知らせバー・営業時間・お知らせ画像・年間カレンダー・フォーム連携が要らなければ、無料版のままで十分です。"}},{"@type":"Question","name":"Google の検索結果に営業時間が出ますか？","acceptedAnswer":{"@type":"Answer","text":"Pro は、Google が読み取れる形で営業時間と休業日をページに書き込みます。ただ、検索結果や地図に表示するかどうかは Google が決めるため、表示されるとはお約束できません。Google ビジネスプロフィールの営業時間も、あわせて更新してください。"}},{"@type":"Question","name":"夜0時をまたぐ営業（18:00〜翌2:00 など）も入りますか？","acceptedAnswer":{"@type":"Answer","text":"入ります。終了の時刻を開始より早く入れると、夜0時をまたぐ営業として扱い、深夜も「ただいま営業中」と表示します。"}},{"@type":"Question","name":"パソコンに詳しくなくても設定できますか？","acceptedAnswer":{"@type":"Answer","text":"設定画面はすべて日本語です。曜日を選ぶ、カレンダーの日付をクリックする、といった操作だけで、コードを書く必要はありません。フォーム連携だけは、Contact Form 7 のフォームの日付欄に eigyo と1語書き足す作業があります（書き方は設定画面からコピーできます）。"}},{"@type":"Question","name":"Contact Form 7 以外のフォームでも使えますか？","acceptedAnswer":{"@type":"Answer","text":"いまは Contact Form 7 だけに対応しています。ほかのフォームプラグインや、外部の予約サービスのフォームでは、日付欄のカレンダーやメールの一文は使えません。お使いのフォームで使えるかどうかは、14日間のお試しで確かめてください。"}},{"@type":"Question","name":"お知らせ画像に、お店のロゴや写真は入れられますか？","acceptedAnswer":{"@type":"Answer","text":"お店のロゴは、WordPress のメディアライブラリから選んで入れられます（ロゴと店名・ロゴのみ・非表示の3通り）。黒板風などの濃い背景では、ロゴが見やすいように白地を自動で敷きます。なお、背景写真を入れる機能はありません。"}},{"@type":"Question","name":"お知らせ画像は Instagram に自動で投稿されますか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。画像は PNG・PDF で保存するか、A4 で印刷するところまでです。投稿は、保存した画像と「文章をコピー」で写した文章を使って、ご自分で行ってください。"}},{"@type":"Question","name":"年間の休業日数は、求人票の「年間休日」に使えますか？","acceptedAnswer":{"@type":"Answer","text":"お店の休業日にスタッフも休むなら、使えます。年間カレンダーの日数は、お店のカレンダーの休業日を数えたものです。スタッフが交代で休むお店では、スタッフの休日の数と違うので、別に数えてください。"}},{"@type":"Question","name":"PDF の文字は、選んだり検索したりできますか？","acceptedAnswer":{"@type":"Answer","text":"できません。PDF の中身は A4 の PNG と同じ絵を印刷向けの細かさで入れたもので、文字も絵の一部です。見た目は PNG とほぼ同じです。"}},{"@type":"Question","name":"お店のプリンターで印刷できますか？","acceptedAnswer":{"@type":"Answer","text":"できます。1か月分・2か月分・1年分は、A4 縦・A4 横のどちらでも「印刷 (A4)」からブラウザーの印刷画面を開けます。インクを節約する白地と、デザインの背景そのままのカラー印刷を切り替えられます。PDF で保存して、あとから印刷してもかまいません。"}},{"@type":"Question","name":"無料版はどの版が必要ですか？","acceptedAnswer":{"@type":"Answer","text":"Pro 1.0.0 は、無料版 0.1.2 以降で動きます。設定画面で日付をクリックする機能は無料版 0.2.0 からなので、その日付選びに長期休暇などを表示するには無料版 0.2.0 以降（最新 1.0.0 推奨）が必要です。"}},{"@type":"Question","name":"お使いのテーマで表示できますか？","acceptedAnswer":{"@type":"Answer","text":"WordPress 6.6 以降で、ブロック・ショートコード・ウィジェットのどれかが使えるテーマなら表示できます。お試し期間中に、ご自分のサイトで確かめてください。"}},{"@type":"Question","name":"年額を更新しないとどうなりますか？","acceptedAnswer":{"@type":"Answer","text":"Pro の機能はそのまま使えます。新しい版の受け取りとサポートが止まります。"}},{"@type":"Question","name":"返金はできますか？","acceptedAnswer":{"@type":"Answer","text":"購入から14日以内なら、理由を問わず全額返金します。"}},{"@type":"Question","name":"領収書は出ますか？","acceptedAnswer":{"@type":"Answer","text":"購入後、英語の領収書（PDF）がメールで届きます。販売元は Freemius です。"}},{"@type":"Question","name":"外部にデータを送りますか？","acceptedAnswer":{"@type":"Answer","text":"カレンダーの表示や祝日の計算で、外部に通信はしません。お知らせ画像・QR コード・年間カレンダー・PDF もすべてブラウザーの中で作るので、どこにも送りません。Pro はライセンスの確認と更新のためだけに Freemius と通信します。"}},{"@type":"Question","name":"問い合わせはどこからできますか？","acceptedAnswer":{"@type":"Answer","text":"Pro を入れると、設定画面（設定 → 営業日カレンダー Pro）の一番下に問い合わせのリンクが出ます。フォームは英語ですが、日本語で書いてかまいません（50文字以上）。購入前のご質問も、14日間のお試しで Pro を入れてから、そこから送ってください。"}}]}]}</script>
 <!-- /structured-data -->
 </head>
 <body>
 
-<header class="top">
+<header class="top dark">
 	<div class="wrap">
-		<a class="brand" href="./">営業日カレンダー Pro<small>by TYStudio</small></a>
-		<a class="btn btn-main btn-small" href="#trial">14日間 無料で試す</a>
+		<a class="brand" href="./"><img width="64" height="64" src="img/icon.png" alt="">営業日カレンダー Pro<small>by TYStudio</small></a>
+		<nav class="top-nav" aria-label="ページ内メニュー">
+			<ul>
+				<li><a href="#studio">10秒体験</a></li>
+				<li><a href="#sync">7連動デモ</a></li>
+				<li><a href="#features">機能</a></li>
+				<li><a href="#compare-matrix">比較</a></li>
+				<li><a href="#price">価格</a></li>
+				<li><a href="#faq">FAQ</a></li>
+			</ul>
+		</nav>
+		<div class="head-cta">
+			<a class="btn btn-ghost btn-small btn-ghost-sm" href="https://ja.wordpress.org/plugins/eigyo-calendar/?preview=1">無料版をブラウザで試す</a>
+			<a class="btn btn-amber btn-small" href="#trial">14日間 無料で試す</a>
+		</div>
 	</div>
 </header>
 
 <main>
 
-<section class="hero">
+<!-- ===== HERO ===== -->
+<section class="hero dark">
 	<div class="wrap hero-grid">
 		<div>
-			<h1>「午前のみ」も「年末年始休業」も、<br>お客様にきちんと伝わるカレンダーに。</h1>
-			<p class="lead">無料のプラグイン「営業日カレンダー」に足す、お店のための追加機能です。土曜は午前だけ、火曜は予約のみ、年末年始はお休み――カレンダーを見ればすぐ分かり、休業が近づくとサイトの一番上でお知らせします。営業時間と「ただいま営業中」の表示、Google 向けの営業時間データ、お店のロゴや QR コード入りの SNS・店頭用カレンダー画像（1か月・2か月・1週間・A4 縦横の年間 PDF）、予約フォームで休みの日を選べなくする機能までそろっています。</p>
+			<span class="hero-kicker">WordPress 6.6〜7.2 対応・外部通信ゼロ・日本の祝日（2000〜2099年）を自動計算</span>
+			<h1>休みの日も、営業時間も、SNS画像も。<br>1か所直せば、お店の案内が全部そろう。</h1>
+			<p class="lead">無料の WordPress プラグイン「営業日カレンダー」に足す、お店のための追加機能です。「木曜・土曜は午前のみ」「年末年始の再開日」「ただいま営業中」の表示から、<strong>お店のロゴ・QRコード入りの SNS・店頭用画像（A4 縦横 PDF 対応）</strong>、<strong>Contact Form 7 で休業日を選べなくする予約フォーム</strong>まで、1つの設定からすべて連動します。</p>
 			<div class="cta-row">
-				<a class="btn btn-main" href="#trial">14日間 無料で試す</a>
-				<a class="btn btn-sub" href="#price">価格を見る</a>
+				<a class="btn btn-amber" href="#trial">Pro を14日間 無料で試す</a>
+				<a class="btn btn-light" href="#studio">このページで実物を触る</a>
+				<a class="btn btn-ghost" href="https://ja.wordpress.org/plugins/eigyo-calendar/?preview=1">無料版をブラウザで試す</a>
 			</div>
-			<p class="note">お試しはカードの登録なし。年額 29ドル（約4,400円）から、買い切りもあります。</p>
-			<p class="note" style="margin-top:8px">注目機能：<a href="#v100">店舗ロゴ・QR・2か月・A4 横 PDF</a> ／ <a href="#image">SNS お知らせ画像</a> ／ <a href="#year">年間営業日数</a> ／ <a href="#form">CF7 予約フォーム連携</a></p>
+			<p class="note">お試しはカード登録不要・自動課金なし。年額 $29（約4,400円）から、買い切りもあります。無料版は <a href="https://ja.wordpress.org/plugins/eigyo-calendar/">WordPress 公式ディレクトリ</a> で永久無料配布中。</p>
+			<ul class="hero-pills" aria-label="主な特徴">
+				<li>外部サービス通信ゼロ</li>
+				<li>店舗ロゴ＆オフライン QR 生成</li>
+				<li>1か月・2か月・週間・年間 A4 縦横 PDF</li>
+				<li>CF7 休業日ブロック＆自動返信</li>
+				<li>管理画面はすべて日本語</li>
+			</ul>
 		</div>
-		<figure>
-			<div class="shot"><picture><source media="(max-width:640px)" srcset="img/salon-pro-calendar.webp" width="900" height="666"><img src="img/salon-pro.webp" width="1200" height="977" alt="サンプル美容室のサイト。上部に年末年始休業のお知らせ、カレンダーに休業日・予約のみ・短縮営業が色分けされている"></picture></div>
-			<figcaption class="cap">見本：サンプル美容室（架空のお店です）</figcaption>
-		</figure>
+		<div class="hero-stage">
+			<figure class="frame hero-main-shot">
+				<div class="frame-bar"><span class="frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>サンプル美容室 <span>／ お知らせバー＋営業区分カレンダー</span></div>
+				<div class="shot" style="border:0;border-radius:0;box-shadow:none"><picture><source media="(max-width:640px)" srcset="img/salon-pro-calendar.webp" width="900" height="666"><img src="img/salon-pro.webp" width="1200" height="977" alt="サンプル美容室のサイト。上部に年末年始休業のお知らせ、カレンダーに休業日・予約のみ・短縮営業が色分けされている" fetchpriority="high"></picture></div>
+			</figure>
+			<figure class="frame hero-float">
+				<div class="frame-bar"><span class="frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>Pro 出力見本 <span>／ 黒板風・店舗ロゴ・QR コード入り A4 横</span></div>
+				<div class="shot" style="border:0;border-radius:0;box-shadow:none"><img src="img/v100-month-chalk-land.webp" width="1200" height="848" alt="黒板風の A4 横向き 12月の営業日カレンダー。上部に白地つきの店舗ロゴ、右下に予約ページの QR コードと「ご予約・最新情報」の添え書き"></div>
+			</figure>
+			<p class="cap">同じ設定からサイト表示と店頭・SNS用画像を同時生成（架空のお店による見本です）</p>
+		</div>
 	</div>
 </section>
 
+<!-- ===== 4-COLUMN TRUST BAND ===== -->
+<section class="trust-band" aria-label="導入前に確認できる4つの安心">
+	<div class="wrap">
+		<ul class="trust-list">
+			<li><span class="trust-k">無料版から開始</span><b>WordPress 公式ディレクトリで配布</b><span>無料版にお試し期限はなく、基本機能はこれからも無料です。入れる前にライブプレビューも試せます。</span></li>
+			<li><span class="trust-k">14日間お試し</span><b>カードの登録なしで Pro を体験</b><span>メールアドレスと名前だけで開始。終わっても自動で課金されず、入れた設定も消えません。</span></li>
+			<li><span class="trust-k">全額返金保証</span><b>購入から14日以内なら理由を問わず返金</b><span>ご自身のサイトやテーマで確かめたあとでも、合わなければメール1通で全額返金します。</span></li>
+			<li><span class="trust-k">ずっと使える</span><b>年額を更新しなくても Pro は止まらない</b><span>止まるのは新しい版の受け取りとサポートだけ。追加費用なしの「買い切り」も選べます。</span></li>
+		</ul>
+	</div>
+</section>
+
+<!-- ===== PAIN POINTS ===== -->
 <section class="soft">
 	<div class="wrap">
-		<h2>同じお店のカレンダーで比べてみてください</h2>
-		<p>架空の「サンプル整骨院」です。日曜・祝日が休み、木曜と土曜は午前のみの受付、年末年始は 12月30日から休業します。</p>
+		<span class="eyebrow">お店と会社の現場で起きていること</span>
+		<h2>休みの案内、毎月バラバラに作り直していませんか？</h2>
+		<p class="sec-lead">サイトのカレンダー、お知らせ文、Instagram の投稿画像、店頭の貼り紙、予約フォーム。同じ「お休み」なのに、毎月あちこち手で直すほど手間もミスも増えていきます。</p>
+		<ul class="pains">
+			<li>
+				<span class="pain-num">01</span>
+				<strong>毎月、画像アプリで営業日カレンダーを作り直している</strong>
+				<span>Instagram・LINE・店頭掲示用に、毎月数字と「休」の印を打ち直す作業。臨時休業が入るたびに作り直しになります。</span>
+			</li>
+			<li>
+				<span class="pain-num">02</span>
+				<strong>「午前のみ」「年末年始の再開日」を毎回文章で書き足している</strong>
+				<span>ただの休業日カレンダーでは伝わらず、ページの文章を書き換えては休み明けに消し忘れることが起きがちです。</span>
+			</li>
+			<li>
+				<span class="pain-num">03</span>
+				<strong>休業日に予約フォームから希望日が届いてしまう</strong>
+				<span>休みの日を選んで送信されたお客様に「その日は休業でして…」とお詫びと日程調整のメールを書く手間が発生します。</span>
+			</li>
+			<li>
+				<span class="pain-num">04</span>
+				<strong>毎年、祝日・振替休日や営業時間データを入れ直している</strong>
+				<span>祝日や連休をうっかり入れ忘れると、Google やサイトを見たお客様が閉まったお店に来てしまう原因になります。</span>
+			</li>
+		</ul>
+	</div>
+</section>
+
+<!-- ===== INTERACTIVE LIVE STUDIO (10-SECOND HANDS-ON) ===== -->
+<section id="studio">
+	<div class="wrap">
+		<span class="eyebrow amber">インストール不要・外部送信ゼロ・このページで実働体験</span>
+		<h2>あなたの店のカレンダー画像と投稿文を、今ここで 10 秒体験</h2>
+		<p class="sec-lead">業種を選ぶか、ご自身の店名・定休日・URL を入れてみてください。2000〜2099年の日本の祝日法と、本物のオフライン QR コード生成がこのブラウザの中だけで動き、10 デザイン・4 出力形式をリアルタイムに描画します。</p>
+
+		<div id="live-studio" class="studio-shell js-only-box">
+			<div class="studio-top">
+				<div class="studio-top-title"><span class="studio-dot" aria-hidden="true"></span>リアルタイム・カレンダー画像スタジオ（ブラウザ内完結）</div>
+				<div class="preset-bar" role="group" aria-label="業種見本を切り替え">
+					<button type="button" class="chip is-active" data-st-preset="salon">美容室</button>
+					<button type="button" class="chip" data-st-preset="clinic">整骨院・医院</button>
+					<button type="button" class="chip" data-st-preset="cafe">カフェ・居酒屋</button>
+					<button type="button" class="chip" data-st-preset="bakery">パン屋・小売</button>
+					<button type="button" class="chip" data-st-preset="office">士業・事務所</button>
+					<button type="button" class="chip" data-st-preset="craft">工務店・製造業</button>
+				</div>
+			</div>
+
+			<div class="studio-grid">
+				<div class="studio-controls">
+					<div class="ctl-group">
+						<label class="ctl-label" for="st-shop-name">1. お店の名前（自由に入力できます）</label>
+						<input id="st-shop-name" class="ctl-input" type="text" maxlength="40" value="サンプル美容室 ミドリ">
+					</div>
+
+					<div class="ctl-group">
+						<span class="ctl-label">2. 定休日と祝日（押してオン／オフ）</span>
+						<div class="dow-bar" role="group" aria-label="定休日の曜日">
+							<button type="button" class="dow-btn" data-st-dow="0">日</button>
+							<button type="button" class="dow-btn is-active" data-st-dow="1">月</button>
+							<button type="button" class="dow-btn" data-st-dow="2">火</button>
+							<button type="button" class="dow-btn" data-st-dow="3">水</button>
+							<button type="button" class="dow-btn" data-st-dow="4">木</button>
+							<button type="button" class="dow-btn" data-st-dow="5">金</button>
+							<button type="button" class="dow-btn" data-st-dow="6">土</button>
+						</div>
+						<label class="chk-label"><input type="checkbox" id="st-hol-closed"> 日本の祝日・振替休日を休業日にする</label>
+					</div>
+
+					<div class="ctl-group">
+						<span class="ctl-label">3. 表示期間とサイズ</span>
+						<div class="ctl-row">
+							<button type="button" class="chip is-active" data-st-mode="month">1か月</button>
+							<button type="button" class="chip" data-st-mode="two">2か月並び</button>
+							<button type="button" class="chip" data-st-mode="week">今週</button>
+							<button type="button" class="chip" data-st-mode="year">年間 A4</button>
+						</div>
+						<div class="ctl-row two">
+							<select id="st-year" class="ctl-select" aria-label="年">
+								<option value="2026" selected>2026年</option>
+								<option value="2027">2027年</option>
+								<option value="2028">2028年</option>
+								<option value="2029">2029年</option>
+								<option value="2030">2030年</option>
+							</select>
+							<select id="st-month" class="ctl-select" aria-label="月">
+								<option value="1">1月</option><option value="2">2月</option><option value="3">3月</option>
+								<option value="4">4月</option><option value="5">5月</option><option value="6">6月</option>
+								<option value="7">7月</option><option value="8">8月</option><option value="9">9月</option>
+								<option value="10">10月</option><option value="11">11月</option><option value="12" selected>12月</option>
+							</select>
+						</div>
+						<div class="ctl-row">
+							<button type="button" class="chip" data-st-size="square">正方形</button>
+							<button type="button" class="chip" data-st-size="story">ストーリーズ</button>
+							<button type="button" class="chip" data-st-size="a4">A4 縦</button>
+							<button type="button" class="chip is-active" data-st-size="a4_land">A4 横</button>
+						</div>
+						<div id="st-ink-wrap">
+							<label class="chk-label"><input type="checkbox" id="st-ink-save"> A4 印刷でインクを節約する（白地にする）</label>
+						</div>
+					</div>
+
+					<div class="ctl-group">
+						<span class="ctl-label">4. デザイン10種類＆アクセント色</span>
+						<div class="theme-grid">
+							<button type="button" class="theme-btn" data-st-theme="simple">シンプル</button>
+							<button type="button" class="theme-btn" data-st-theme="soft">やわらか</button>
+							<button type="button" class="theme-btn" data-st-theme="modern">モダン</button>
+							<button type="button" class="theme-btn" data-st-theme="natural">ナチュラル</button>
+							<button type="button" class="theme-btn" data-st-theme="wa">和風</button>
+							<button type="button" class="theme-btn is-active" data-st-theme="chalk">黒板風</button>
+							<button type="button" class="theme-btn" data-st-theme="spring">春（桜）</button>
+							<button type="button" class="theme-btn" data-st-theme="summer">夏（波）</button>
+							<button type="button" class="theme-btn" data-st-theme="autumn">秋（紅葉）</button>
+							<button type="button" class="theme-btn" data-st-theme="winter">冬（雪）</button>
+						</div>
+						<div class="ctl-row">
+							<input id="st-accent" class="color-pick" type="color" value="#2f6f4e" aria-label="アクセント色">
+							<span class="note">アクセント色も自由に変えられます</span>
+						</div>
+					</div>
+
+					<div class="ctl-group">
+						<span class="ctl-label">5. お店のロゴ（手元の画像でも試せます・外部送信なし）</span>
+						<div class="ctl-row two">
+							<select id="st-logo-mode" class="ctl-select" aria-label="ロゴの表示">
+								<option value="with_name" selected>ロゴと店名</option>
+								<option value="only">ロゴのみ</option>
+								<option value="off">ロゴを隠す</option>
+							</select>
+							<input id="st-logo-file" class="ctl-input" type="file" accept="image/*" aria-label="お店のロゴ画像を選ぶ">
+						</div>
+						<button type="button" id="st-logo-reset" class="chip" hidden>見本マークに戻す</button>
+					</div>
+
+					<div class="ctl-group">
+						<label class="ctl-label" for="st-qr-url">6. QR コード（URL を入れるとスマホで読み取れる本物を生成）</label>
+						<input id="st-qr-url" class="ctl-input" type="url" placeholder="https://example.com" value="https://salon-midori.example/reserve">
+						<input id="st-qr-cap" class="ctl-input" type="text" maxlength="20" placeholder="添え書き（例：ご予約・最新情報）" value="24時間ネット予約">
+					</div>
+
+					<div class="ctl-group">
+						<label class="ctl-label" for="st-note">7. ひとこと欄</label>
+						<input id="st-note" class="ctl-input" type="text" maxlength="60" value="ご予約はプロフィールURLまたはお電話から承ります。">
+					</div>
+				</div>
+
+				<div class="studio-stage">
+					<div class="hol-badge" id="st-hol-info">2026年の日本の祝日を祝日法から自動計算中…</div>
+					<div class="canvas-wrap">
+						<canvas id="studio-canvas" width="1528" height="1080" aria-label="カレンダー画像のリアルタイム見本"></canvas>
+					</div>
+					<div class="studio-out-grid">
+						<div>
+							<p class="textbox-label" style="margin-bottom:4px">同時に自動生成される SNS 投稿文</p>
+							<pre class="caption-box" id="st-caption"></pre>
+						</div>
+						<div class="studio-actions">
+							<button type="button" id="st-download-png" class="btn btn-main btn-small">見本 PNG を保存して確認</button>
+							<button type="button" id="st-copy-caption" class="btn btn-sub btn-small">投稿文をコピー</button>
+							<a class="btn btn-amber btn-small" href="#trial">Pro で本番印刷・PDF を使う</a>
+						</div>
+					</div>
+					<p class="note" style="margin:0">※ 上のプレビューは LP 用の体験版です。実際の <strong>営業日カレンダー Pro</strong> では、WordPress 管理画面からサンプル表記なし・印刷向け 300dpi 相当の PNG / A4 PDF / 直接印刷（縦横）が出力されます。ロゴ画像も QR コードも外部サーバーへは一切送信しません。</p>
+				</div>
+			</div>
+		</div>
+
+		<noscript>
+			<div class="noscript-fallback">
+				JavaScript がオフのため、インタラクティブな体験スタジオの代わりに下の実画面見本をご覧ください。すべての説明・画面写真・価格・FAQ はこのままご覧いただけます。
+			</div>
+		</noscript>
+	</div>
+</section>
+
+<!-- ===== 7-SURFACE SYNCHRONIZED SIMULATOR ===== -->
+<section class="soft" id="sync">
+	<div class="wrap">
+		<span class="eyebrow dark-pill">Pro 最大の本質・7 か所リアルタイム連動</span>
+		<h2>1 か所設定すれば、お店の案内 7 か所が矛盾なく同時に動く</h2>
+		<p class="sec-lead">下の「業種」と「時刻・状況」を切り替えてみてください。お知らせバーの再開日、カレンダー、ただいま営業中、Contact Form 7 予約フォーム、自動返信メール、Google 用データまで、1つの設定からすべて自動で連動します。</p>
+
+		<div id="sync-sim" class="js-only-box">
+			<div class="sync-bar">
+				<div class="sync-bar-row" role="group" aria-label="業種を切り替え">
+					<span class="sync-bar-label">業種：</span>
+					<button type="button" class="chip" data-sim-preset="salon">美容室</button>
+					<button type="button" class="chip is-active" data-sim-preset="clinic">整骨院・医院</button>
+					<button type="button" class="chip" data-sim-preset="cafe">カフェ・居酒屋</button>
+					<button type="button" class="chip" data-sim-preset="bakery">パン屋・小売</button>
+					<button type="button" class="chip" data-sim-preset="office">士業・事務所</button>
+					<button type="button" class="chip" data-sim-preset="craft">工務店</button>
+				</div>
+				<div class="sync-bar-row" role="group" aria-label="見ている日時を切り替え">
+					<span class="sync-bar-label">見ている日時：</span>
+					<button type="button" class="chip is-active" data-sim-scene="open">金曜 16:00（営業中）</button>
+					<button type="button" class="chip" data-sim-scene="break">金曜 13:30（昼休み）</button>
+					<button type="button" class="chip" data-sim-scene="morning">土曜 10:30（午前区分）</button>
+					<button type="button" class="chip" data-sim-scene="closed">日曜 11:00（定休日）</button>
+					<button type="button" class="chip" data-sim-scene="yearend">12/29（年末年始直前）</button>
+					<button type="button" class="chip" data-sim-scene="midnight">土曜 0:30（深夜営業）</button>
+				</div>
+			</div>
+
+			<!-- Surface 1: Top Closure Notice Banner -->
+			<div id="sim-banner" class="sim-banner is-off" aria-live="polite"></div>
+
+			<div class="sync-grid">
+				<!-- Surface 2: Site Monthly Calendar -->
+				<div class="sync-card">
+					<div class="sync-card-head"><span><i class="sync-card-num">1</i>サイト月カレンダー</span><span id="sim-cal-title"></span></div>
+					<div id="sim-cal-status" class="sim-status-line st-open"></div>
+					<div id="sim-cal-grid"></div>
+					<p class="note" style="margin:0;font-size:12.5px">キャッシュされたページでも、見ている人の時計に合わせて「今日」と状況が自動で切り替わります。</p>
+				</div>
+
+				<!-- Surface 3: Business Hours & Live Status -->
+				<div class="sync-card">
+					<div class="sync-card-head"><span><i class="sync-card-num">2</i>営業時間＆ただいま営業中</span><span>昼休み・日跨ぎ対応</span></div>
+					<div><span id="sim-hours-badge" class="live-pill st-open"></span></div>
+					<table class="mini-hours"><tbody id="sim-hours-table"></tbody></table>
+				</div>
+
+				<!-- Surface 4: Interactive CF7 Booking Picker -->
+				<div class="sync-card">
+					<div class="sync-card-head"><span><i class="sync-card-num">3</i>CF7 予約フォーム日付欄</span><span>クリックして試せます</span></div>
+					<div id="sim-cf7-notice" class="cf7-notice" hidden></div>
+					<div id="sim-cf7-grid"></div>
+					<p class="note" style="margin:0;font-size:12.5px">選択中の希望日：<strong id="sim-cf7-selected">2026-12-15</strong></p>
+					<p id="sim-cf7-feedback" class="cf7-fb"></p>
+				</div>
+
+				<!-- Surface 5: Auto-Reply Email -->
+				<div class="sync-card">
+					<div class="sync-card-head"><span><i class="sync-card-num">4</i>CF7 自動返信メール</span><span>[_eigyo_reply_notice]</span></div>
+					<pre id="sim-mail-body" class="mail-pre"></pre>
+					<p class="note" style="margin:0;font-size:12.5px">休業日・営業時間外に届いた問い合わせにだけ、次の営業日への案内を自動で差し込みます。</p>
+				</div>
+
+				<!-- Surface 6: Google Structured Data -->
+				<div class="sync-card">
+					<div class="sync-card-head"><span><i class="sync-card-num">5</i>Google 向け構造化データ</span><span>JSON-LD 自動出力</span></div>
+					<pre id="sim-jsonld" class="code-pre"></pre>
+					<p class="note" style="margin:0;font-size:12.5px">この先 60 日の祝日・長期休暇も特別な営業時間として出力（検索結果への表示可否は Google が決めます）。</p>
+				</div>
+
+				<!-- Surface 7: Hand-off to Calendar Image Studio -->
+				<div class="sync-card" style="justify-content:space-between;background:linear-gradient(160deg,#f5fbf7 0%,#ffffff 100%);border-color:var(--accent-line)">
+					<div>
+						<div class="sync-card-head"><span><i class="sync-card-num">6</i>SNS 画像・A4 店頭 PDF</span><span>そのまま連動</span></div>
+						<p style="font-size:14.5px;margin-top:8px">ここにある定休日・祝日・営業区分・営業時間・長期休暇を、そのまま <strong>Instagram・LINE・店頭 A4 縦横 PDF</strong> にワンクリックで出力できます。</p>
+						<p style="font-size:14px;color:var(--sub);margin:0">さらに最大 20 店舗まで別カレンダーを持てるため、本店と駅前店のような複数店舗でも同じ手順で管理できます。</p>
+					</div>
+					<div style="display:grid;gap:8px">
+						<button type="button" id="sim-to-studio" class="btn btn-main btn-small">この業種設定を上の画像スタジオで開く</button>
+						<a class="btn btn-sub btn-small" href="#trial">14日間 無料で試す</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- ===== BEFORE / AFTER REAL SCREENSHOTS ===== -->
+<section>
+	<div class="wrap">
+		<span class="eyebrow">実際の WordPress サイト画面（架空のお店）</span>
+		<h2>同じお店のカレンダーで、無料版と Pro を比べる</h2>
+		<p class="sec-lead">架空の「サンプル整骨院」です。日曜・祝日が休み、木曜と土曜は午前のみの受付、年末年始は 12月30日から休業します（画面写真はクリックで拡大できます）。</p>
 		<div class="compare">
 			<figure>
 				<span class="tag tag-free">無料版</span>
 				<div class="shot"><img src="img/clinic-free-calendar.webp" width="900" height="667" alt="無料版のカレンダー。休業日だけが表示され、木曜と土曜の午前のみは分からない" loading="lazy"></div>
-				<figcaption class="cap">休みの日は分かりますが、「午前のみ」や年末の休業は、ページの文章で別に書く必要があります。</figcaption>
+				<figcaption class="cap">休みの日は分かりますが、「午前のみ」や年末年始の休業は、ページの文章で別に書く必要があります。</figcaption>
 			</figure>
 			<figure>
 				<span class="tag tag-pro">Pro</span>
@@ -164,21 +382,31 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(-
 				<figcaption class="cap">木曜・土曜に「午前」の印。12月30日・31日の休業も入り、「本日は午前のみ営業です」と表示されます。</figcaption>
 			</figure>
 		</div>
+
+		<h3 style="margin-top:44px">スマートフォンでも色だけでなく文字で伝わる</h3>
+		<p class="note" style="margin-bottom:18px">お客様の多くはスマートフォンで見ます。表は画面幅に合わせて縮み、「休」「午前」「予約」と文字でも入るため、色が見分けにくい方にも伝わります。</p>
+		<div class="phones">
+			<figure><div class="phone"><img src="img/salon-pro-phone.webp" width="600" height="1440" alt="スマートフォンで見たサンプル美容室" loading="lazy"></div><figcaption class="cap">美容室</figcaption></figure>
+			<figure><div class="phone"><img src="img/clinic-pro-phone.webp" width="600" height="1440" alt="スマートフォンで見たサンプル整骨院" loading="lazy"></div><figcaption class="cap">整骨院</figcaption></figure>
+			<figure><div class="phone"><img src="img/bakery-pro-phone.webp" width="600" height="1440" alt="スマートフォンで見たサンプルベーカリー" loading="lazy"></div><figcaption class="cap">パン屋</figcaption></figure>
+		</div>
 	</div>
 </section>
 
-<section>
+<!-- ===== PILLAR 1: SITE DISPLAY, HOURS & GOOGLE ===== -->
+<section class="soft" id="features">
 	<div class="wrap">
-		<h2>Pro でできること</h2>
+		<span class="eyebrow">Pro の柱 1 ／ サイト表示・営業時間・Google 連携</span>
+		<h2>お店のルールを、見た瞬間に迷わず伝える</h2>
 
 		<div class="feature">
 			<div>
-				<h3>1. 営業区分を色分けして表示</h3>
-				<p>「午前のみ」「午後のみ」「短縮営業」「予約のみ」を、それぞれの色と印でカレンダーに出します。名前・印・色は自由に変えられ、最大6種類まで使えます。</p>
+				<h3>1. 営業区分を色と印でわかりやすく表示（最大6種類）</h3>
+				<p>「午前のみ」「午後のみ」「短縮営業」「予約のみ」など、お店独自の営業パターンを色と短い印でカレンダーに出します。名前・印・色はすべて自由に変えられます。</p>
 				<ul>
-					<li>曜日で決める：毎週土曜は午前のみ、など</li>
-					<li>日付で決める：12月24日だけ短縮営業、など</li>
-					<li>「今日の営業状況」も「本日は午前のみ営業です」に変わります</li>
+					<li>曜日で決める：毎週土曜は午前のみ、火曜は予約のみ など</li>
+					<li>日付で決める：12月24日だけ短縮営業 など</li>
+					<li>「今日の営業状況」も「本日は午前のみ営業です」に自動で切り替わります</li>
 				</ul>
 			</div>
 			<figure><div class="shot"><img src="img/salon-pro-calendar.webp" width="900" height="666" alt="火曜日に「予約」、12月24日と29日に「短縮」の印が付いたカレンダー" loading="lazy"></div></figure>
@@ -186,9 +414,9 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(-
 
 		<div class="feature">
 			<div>
-				<h3>2. 休業のお知らせバー</h3>
-				<p>臨時休業や長期休暇が近づくと、サイトのすべてのページの一番上に、休業の期間と<strong>営業を再開する日</strong>を自動で表示します。休み明けの日は、定休日もふまえて計算します。</p>
-				<p>何日前から出すか、ひとこと添える文（「ご予約はお早めにどうぞ。」など）を選べます。休業が終われば自動で消えます。</p>
+				<h3>2. 休業のお知らせバー＆毎年くり返す長期休暇</h3>
+				<p>臨時休業や年末年始・お盆などの長期休暇が近づくと、サイトの全ページ上部に休業期間と<strong>営業を再開する日</strong>を自動表示。休み明けの日は定休日もふまえて計算し、休業が終われば自動で消えます。</p>
+				<p>長期休暇は「毎年くり返す」にしておけば、来年からの入れ直しも不要です。</p>
 			</div>
 			<figure>
 				<div class="shot"><img src="img/salon-pro-banner.webp" width="1400" height="55" alt="お知らせバー：12月30日（水）〜1月4日（月）は年末年始休業です。1月5日（火）から営業します。" loading="lazy"></div>
@@ -199,29 +427,11 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(-
 
 		<div class="feature">
 			<div>
-				<h3>3. 長期休暇を期間で登録、毎年くり返し</h3>
-				<p>年末年始・お盆・夏休みを「12月30日〜1月3日」のように期間で登録できます。「毎年くり返す」にしておけば、来年からの入れ直しは要りません。年をまたぐ休みもそのまま入ります。</p>
-			</div>
-			<figure style="max-width:560px"><div class="shot"><img src="img/clinic-pro-settings.webp" width="1100" height="1796" alt="営業日カレンダー Pro の設定画面。営業区分の名前・印・色・日付と、曜日ごとの区分を設定する" loading="lazy"></div><figcaption class="cap">設定画面（日本語）。表の欄を埋めて保存するだけです。</figcaption></figure>
-		</div>
-
-		<div class="feature">
-			<div>
-				<h3>4. 店舗・部門ごとに別のカレンダー</h3>
-				<p>本店と駅前店、診療科ごと、など定休日の違うカレンダーを最大20個まで作れます。ブロックの設定かショートコードで、どのカレンダーを出すか選ぶだけです。</p>
-			</div>
-			<figure><div class="shot"><img src="img/bakery-pro.webp" width="1200" height="1581" alt="サンプルベーカリーのページ。本店（月曜定休）と駅前店（水曜定休）のカレンダーが並び、日曜は短縮営業" loading="lazy"></div><figcaption class="cap">見本：サンプルベーカリー（本店は月曜、駅前店は水曜が定休日）</figcaption></figure>
-		</div>
-
-		<div class="feature">
-			<div>
-				<h3>5. 営業時間と「ただいま営業中」</h3>
-				<p>曜日ごとの営業時間を表で出します。昼休み（9:00〜12:00、15:00〜20:00 など）、最終受付・ラストオーダーも入れられます。</p>
+				<h3>3. 営業時間・昼休み・夜0時跨ぎと「ただいま営業中」</h3>
+				<p>曜日ごとの営業時間を表で出し、昼休み（9:00〜12:00 / 15:00〜20:00）や最終受付・ラストオーダー、18:00〜翌2:00 のような日跨ぎ営業にも対応します。</p>
 				<ul>
-					<li>「午前のみ」の日なら「9:00〜13:00」のように、営業区分ごとの時間も決められます</li>
-					<li>12月28日だけ早く閉める、など日付ごとの時間も入ります</li>
-					<li>「ただいま営業中です（20:00まで）」「ただいま休憩中です」「本日の営業は終了しました。次の営業日は…」を自動で表示</li>
-					<li>見ている人の端末の時計で判定するので、ページがキャッシュされていても時刻がずれません</li>
+					<li>「ただいま営業中です（20:00まで）」「ただいま休憩中です」「本日の営業は終了しました」を自動表示</li>
+					<li>訪問者の端末時計で判定するため、キャッシュプラグイン併用でも時刻がずれません</li>
 				</ul>
 			</div>
 			<figure>
@@ -232,51 +442,91 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(-
 
 		<div class="feature">
 			<div>
-				<h3>6. Google 向けの営業時間データ</h3>
-				<p>営業時間・定休日・住所を、検索エンジンが読み取れる形（構造化データ）でページに書き込みます。祝日・臨時休業・年末年始など、この先60日の休みも「特別な営業時間」として入ります。</p>
-				<p>チェックを入れて、業種と住所を入れるだけです。書き込まれる内容は設定画面で確かめられます。</p>
-				<p class="note">検索結果に表示するかどうかは Google が決めます。Google ビジネスプロフィールの営業時間も、あわせて更新してください。</p>
+				<h3>4. 店舗・部門ごとのカレンダー（最大20個）と Google 向けデータ</h3>
+				<p>本店と駅前店、診療科ごとなど定休日の違うカレンダーを最大 20 個まで管理可能。さらに業種と住所を入れるだけで、この先 60 日の祝日・臨時休業・年末年始も含めた Google 向け営業時間データ（構造化データ）をページに書き込みます。</p>
+				<p class="note">検索結果に表示するかどうかは Google が決めます。Google ビジネスプロフィールの営業時間もあわせて更新してください。</p>
 			</div>
-			<figure style="max-width:560px"><div class="shot"><img src="img/clinic-google-settings.webp" width="900" height="1244" alt="Google 向けの営業時間データの設定画面。業種・店名・住所・電話番号を入れ、書き込まれるデータを確認できる" loading="lazy"></div><figcaption class="cap">設定画面（住所・電話番号は架空のものです）</figcaption></figure>
+			<figure>
+				<div class="shot"><img src="img/bakery-pro.webp" width="1200" height="1581" alt="サンプルベーカリーのページ。本店（月曜定休）と駅前店（水曜定休）のカレンダーが並び、日曜は短縮営業" loading="lazy"></div>
+				<figcaption class="cap">見本：サンプルベーカリー（本店は月曜、駅前店は水曜が定休日）</figcaption>
+			</figure>
 		</div>
-
-		<p style="margin-top:12px">このほか、<a href="#image">営業日のお知らせ画像（1か月・2か月・1週間）</a>、<a href="#year">営業日数つきの A4 年間カレンダーと PDF 保存</a>、<a href="#v100">店舗ロゴ・QR コード・A4 横向き対応</a>、<a href="#form">予約・お問い合わせフォームとの連携</a>があります。下で順にご紹介します。</p>
-	</div>
-</section>
-
-<section class="soft" id="image">
-	<div class="wrap">
-		<span class="tag tag-pro">Pro 0.3.0 の新機能</span>
-		<h2>毎月の営業日のお知らせ画像を、ワンクリックで</h2>
-		<p>Instagram や LINE に載せる「◯月の営業日」の画像を、設定画面で作れます。月を選ぶだけで、サイトのカレンダーと同じ休業日・祝日・年末年始の休み・「短縮」などの印が入った画像になります。毎月、画像アプリで日付を打ち直す手間がなくなります。</p>
-		<ul class="designs">
-			<li><div class="shot"><img src="img/calimg-simple.webp" width="480" height="480" alt="シンプルのデザイン。白地に紺の線で、サンプルベーカリーの12月の営業日" loading="lazy"></div><p class="cap">シンプル</p></li>
-			<li><div class="shot"><img src="img/calimg-soft.webp" width="480" height="480" alt="やわらかのデザイン。淡い地に角の丸いマス" loading="lazy"></div><p class="cap">やわらか</p></li>
-			<li><div class="shot"><img src="img/calimg-modern.webp" width="480" height="480" alt="モダンのデザイン。上部に色の帯と大きな見出し" loading="lazy"></div><p class="cap">モダン</p></li>
-			<li><div class="shot"><img src="img/calimg-natural.webp" width="480" height="480" alt="ナチュラルのデザイン。生成り色の地に落ち着いた緑" loading="lazy"></div><p class="cap">ナチュラル</p></li>
-		</ul>
-		<p class="cap">どれも実際にプラグインで作った画像です（見本：サンプルベーカリー、2026年12月。月曜定休、日曜は短縮営業、12月31日から年末年始休業）。アクセントの色は自由に変えられます。デザインは Pro 0.4.0 で10種類になりました（<a href="#designs">ほかの6種類</a>）。</p>
 
 		<div class="feature">
 			<div>
-				<h3>大きさは5種類。印刷用の A4 縦・横も</h3>
-				<ul>
-					<li>正方形 1080×1080（Instagram の投稿、LINE）</li>
-					<li>縦長 1080×1350（Instagram の投稿）</li>
-					<li>ストーリーズ 1080×1920（Instagram・LINE のストーリー）</li>
-					<li>A4 縦・A4 横（お店の入口や受付に貼る印刷・PDF 用。インク節約の白地とカラー印刷を切り替え可能）</li>
-				</ul>
-				<p>店名・見出し・ひとこと（「パンのご予約はお電話で承ります。」など）を入れられ、営業時間・凡例・祝日名を載せるかどうかも選べます。休業日には「休」の文字が入るので、色が見分けにくい方にも伝わります。</p>
+				<h3>5. 日本語の設定画面で、表を埋めて保存するだけ</h3>
+				<p>設定画面はすべて日本語です。コードを書く必要はなく、営業区分・長期休暇・Google 向けデータも表の欄を埋めて保存するだけで反映されます。</p>
 			</div>
-			<figure><div class="shot"><img src="img/calimg-sizes.webp" width="1200" height="399" alt="同じ月の画像を4つの大きさで並べたもの。左から正方形、縦長、ストーリーズ、A4" loading="lazy"></div><figcaption class="cap">左から正方形・縦長・ストーリーズ・A4（デザインはナチュラル）</figcaption></figure>
+			<figure>
+				<div class="compare">
+					<div class="shot"><img src="img/clinic-pro-settings.webp" width="1100" height="1796" alt="営業日カレンダー Pro の設定画面。営業区分の名前・印・色・日付と、曜日ごとの区分を設定する" loading="lazy"></div>
+					<div class="shot"><img src="img/clinic-google-settings.webp" width="900" height="1244" alt="Google 向けの営業時間データの設定画面。業種・店名・住所・電話番号を入れ、書き込まれるデータを確認できる" loading="lazy"></div>
+				</div>
+				<figcaption class="cap">左：営業区分と長期休暇の設定画面／右：Google 向け営業時間データの設定画面（住所・電話は架空）</figcaption>
+			</figure>
+		</div>
+	</div>
+</section>
+
+<!-- ===== PILLAR 2: CALENDAR IMAGES, LOGO, QR, 2-MONTH, A4 PDF ===== -->
+<section id="image">
+	<div class="wrap">
+		<span id="v100"></span>
+		<span id="year"></span>
+		<span class="eyebrow">Pro の柱 2 ／ SNS 画像・店舗ロゴ・QR コード・A4 縦横 PDF</span>
+		<h2>Instagram・LINE・店頭貼り紙・年間カレンダーまで、ワンクリックで完成</h2>
+		<p class="sec-lead">管理画面の「カレンダー画像」タブから、サイトのカレンダーと同じ祝日・休業日・営業区分のまま、<strong>1か月・2か月並び・1週間・1年間（営業日数つき）</strong>の画像と A4 縦横 PDF を書き出せます。ロゴ読み込みも QR コード生成も PDF 作成も、すべてブラウザー内で完結し外部へ送信しません。</p>
+
+		<div class="v100-trio">
+			<figure class="v100-card">
+				<div class="shot"><img src="img/v100-month-chalk-land.webp" width="1200" height="848" alt="黒板風の A4 横向き 12月の営業日カレンダー。上部に白地つきの店舗ロゴ、右下に予約ページの QR コードと「ご予約・最新情報」の添え書き" loading="lazy"></div>
+				<h3>お店のロゴ＋オフライン QR 自動配置</h3>
+				<p>メディアライブラリから選んだ店舗ロゴを配置（黒板風など濃い背景では自動で白地を敷きます）。予約ページや公式 LINE の URL から QR コードをブラウザ内生成して右下にすっきり収めます。</p>
+			</figure>
+			<figure class="v100-card">
+				<div class="shot"><img src="img/v100-two-months-wa.webp" width="1200" height="848" alt="和風の A4 横向き 12月・1月の2か月並び営業日カレンダー。左右に2026年12月と2027年1月が並び、店舗ロゴと QR コード入り" loading="lazy"></div>
+				<h3>今月と来月を 1 枚に「2か月並び」</h3>
+				<p>年末年始や連休をまたぐ時期に便利な 2 か月並び。A4 横や正方形では左右 2 列、A4 縦やストーリーズでは上下 2 段に自動レイアウトされ、SNS 投稿文も 2 か月分まとめて作られます。</p>
+			</figure>
+			<figure class="v100-card">
+				<div class="shot"><img src="img/v100-year-land.webp" width="1200" height="848" alt="2027年 営業日カレンダーの A4 横向き（4列×3段）。各月の営業日数・休業日数、年間の合計289日・76日、店舗ロゴと QR コード入り" loading="lazy"></div>
+				<h3>A4 縦・横の年間カレンダー（営業日数つき）</h3>
+				<p>1月始まり／4月始まり年度の両対応。A4 縦（3列×4段）と A4 横（4列×3段）を選べ、月ごと・年間の営業日数と休業日数、営業区分ごとの日数まで自動集計します。</p>
+			</figure>
 		</div>
 
-		<div class="feature stack">
+		<div class="feature stack" id="designs">
 			<div>
-				<h3>選ぶと、その場で見本が変わります</h3>
-				<p>設定画面の「カレンダー画像」タブで月・大きさ・デザインを選ぶと、見本がすぐに描き直されます。できあがったら「PNG で保存」を押すだけです。A4 は「PDF で保存 (A4)」と「印刷 (A4)」も使えます。選んだ内容はカレンダーごとに覚えているので、来月は月を変えるだけで済みます。</p>
-				<p>投稿にそのまま使える文章も一緒にでき、「文章をコピー」で写せます。</p>
-				<p class="textbox-label">投稿用の文章（上の見本と一緒に作られたもの）</p>
+				<h3>お店の雰囲気に合う 10 種類のデザイン（A4 カラー／インク節約切替）</h3>
+				<p>シンプル・やわらか・モダン・ナチュラル・和風・黒板風・季節の 4 種類（春・夏・秋・冬）を、1か月・2か月・1週間・1年のすべてで使えます。絵柄はプラグインがコードで描くため外部通信はゼロ。A4 印刷では「インクを節約する（白地）」のオン／オフで白地印刷とカラーそのまま印刷を切り替えられます。</p>
+			</div>
+			<div>
+				<ul class="designs">
+					<li><div class="shot"><img src="img/calimg-simple.webp" width="480" height="480" alt="シンプルのデザイン。白地に紺の線で、サンプルベーカリーの12月の営業日" loading="lazy"></div><p class="cap">シンプル</p></li>
+					<li><div class="shot"><img src="img/calimg-soft.webp" width="480" height="480" alt="やわらかのデザイン。淡い地に角の丸いマス" loading="lazy"></div><p class="cap">やわらか</p></li>
+					<li><div class="shot"><img src="img/calimg-modern.webp" width="480" height="480" alt="モダンのデザイン。上部に色の帯と大きな見出し" loading="lazy"></div><p class="cap">モダン</p></li>
+					<li><div class="shot"><img src="img/calimg-natural.webp" width="480" height="480" alt="ナチュラルのデザイン。生成り色の地に落ち着いた緑" loading="lazy"></div><p class="cap">ナチュラル</p></li>
+					<li><div class="shot"><img src="img/calimg-wa.webp" width="480" height="480" alt="和風のデザイン。生成り色の地に明朝体の見出しで、サンプル珈琲店の12月の営業日" loading="lazy"></div><p class="cap">和風</p></li>
+					<li><div class="shot"><img src="img/calimg-chalk.webp" width="480" height="480" alt="黒板風のデザイン。深い緑の黒板に木の枠と白い文字" loading="lazy"></div><p class="cap">黒板風</p></li>
+					<li><div class="shot"><img src="img/calimg-spring.webp" width="480" height="480" alt="春のデザイン。淡い桃色の地の隅に桜の花" loading="lazy"></div><p class="cap">春（桜）</p></li>
+					<li><div class="shot"><img src="img/calimg-summer.webp" width="480" height="480" alt="夏のデザイン。水色の地に太陽、下に波の模様" loading="lazy"></div><p class="cap">夏（波）</p></li>
+					<li><div class="shot"><img src="img/calimg-autumn.webp" width="480" height="480" alt="秋のデザイン。生成り色の地に紅葉の葉" loading="lazy"></div><p class="cap">秋（紅葉）</p></li>
+					<li><div class="shot"><img src="img/calimg-winter.webp" width="480" height="480" alt="冬のデザイン。淡い青の地に雪の結晶" loading="lazy"></div><p class="cap">冬（雪）</p></li>
+				</ul>
+				<p class="note">黒板風の手書きらしい書体は端末のフォントを使うため、Windows・Mac・スマートフォンで字の形が少し変わります。</p>
+			</div>
+		</div>
+
+		<div class="feature">
+			<div>
+				<h3>SNS 向け 5 サイズ・週間スケジュール・A4 縦年間・投稿文もまとめて</h3>
+				<ul>
+					<li>正方形（1080×1080）・縦長（1080×1350）・ストーリーズ（1080×1920）・A4 縦・A4 横</li>
+					<li>「今週の営業日」を 1 日 1 行で出す週間画像（4週前〜12週先）</li>
+					<li>選んだ設定はカレンダーごとに保存され、翌月は月を変えるだけ</li>
+					<li>投稿にそのまま貼れる案内文も同時生成（「文章をコピー」1クリック）</li>
+				</ul>
+				<p class="textbox-label">自動でできる投稿文の例</p>
 				<p class="textbox">サンプルベーカリー
 12月の営業日
 
@@ -287,164 +537,57 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(-
 
 パンのご予約はお電話で承ります。</p>
 			</div>
-			<figure><div class="shot"><img src="img/calimg-settings.webp" width="1100" height="1081" alt="設定画面のカレンダー画像タブ。左に月・サイズ・デザイン・店名などの選択欄、右に画像の見本" loading="lazy"></div><figcaption class="cap">設定画面の「カレンダー画像」タブ</figcaption></figure>
-		</div>
-
-		<div class="feature">
-			<div>
-				<h3>スマートフォンのストーリーズにも</h3>
-				<p>縦に長いストーリーズの大きさでは日付の数字を大きくして、スマートフォンの画面いっぱいで読みやすくしています。</p>
-				<div class="limits">
-					<p><strong>できること・できないこと</strong></p>
-					<ul>
-						<li>画像はお使いのブラウザーの中で作られ、どこにも送信されません。保存した画像は、端末のダウンロードに入ります。</li>
-						<li>Instagram や LINE への投稿は、保存した画像を使ってご自分で行ってください。自動では投稿しません。</li>
-						<li>文字はお使いの端末のフォントで描くため、端末によって字の形が少し変わります。</li>
-						<li>祝日名が入りきらないときは、祝日名を省きます（休業日の「休」の印はそのまま残ります）。正方形・縦長、とくに6週にわたる月で起きやすくなります。</li>
-						<li>お店のロゴは WordPress のメディアライブラリから入れられます（背景に写真を入れる機能はありません）。</li>
-					</ul>
-				</div>
-			</div>
-			<figure class="phone-sm"><div class="phone"><img src="img/calimg-story.webp" width="540" height="960" alt="ストーリーズの大きさの画像。やわらかのデザインで12月の営業日" loading="lazy"></div><figcaption class="cap">ストーリーズ（やわらか）</figcaption></figure>
-		</div>
-	</div>
-</section>
-
-<section id="year">
-	<div class="wrap">
-		<span class="tag tag-pro">Pro 0.4.0 の新機能</span>
-		<h2>1年分の営業日カレンダーと、今週の営業日の画像</h2>
-		<p>「カレンダー画像」タブで、1か月分のほかに、1年分と1週間分の画像も作れるようになりました。日付はサイトのカレンダーと同じで、定休日・祝日・長期休暇・臨時休業も、そのまま入ります。</p>
-
-		<div class="feature">
-			<div>
-				<h3>A4 1枚の年間カレンダー（営業日数つき）</h3>
-				<p>1月〜12月の1年分か、4月から始まる年度の12か月を、A4 1枚にまとめます。月ごとと1年の<strong>営業日数・休業日数</strong>が入ります。</p>
-				<ul>
-					<li>取引先や仕入れ先にお渡しする、年間の営業日カレンダーに</li>
-					<li>求人票の年間休日を数えるときの参考に（下の注意をご覧ください）</li>
-					<li>休業日は数字を丸で囲むので、白黒で印刷しても分かります</li>
-					<li>「午前のみ営業 50日」のように、営業区分ごとの日数も入ります</li>
-				</ul>
-				<p>日数は、祝日・長期休暇・日付を指定して変えた日（臨時休業・臨時営業など）も含めて、サイトのカレンダーの表示どおりに数えます。同じ日数は、設定画面にも月ごとの表で出ます。</p>
-				<p class="note">求人票の「年間休日」は、スタッフが休む日数です。お店の休業日にスタッフも休むなら、そのまま使えます。交代で休むお店では、ここの休業日数とは違うので、スタッフの休日を別に数えてください。</p>
-			</div>
-			<figure><div class="shot"><img src="img/year-simple.webp" width="1000" height="1415" alt="サンプル珈琲店の2027年 営業日カレンダー。12か月が A4 1枚に並び、休業日の数字は赤い丸で囲まれている。各月に「営業 22日・休業 9日」のような日数、下に営業日 289日・休業日 76日の合計" loading="lazy"></div><figcaption class="cap">見本：サンプル珈琲店（架空のお店です）の2027年。日曜・祝日が休み、土曜は午前のみ、年末年始と夏に休業。1月13日は臨時休業、1月4日は短縮営業。デザインはシンプル。</figcaption></figure>
-		</div>
-
-		<div class="feature stack">
-			<div>
-				<h3>今週の営業日を、1枚の画像に</h3>
-				<p>1週間の毎日を縦に並べ、その日の営業時間や休みを書いた画像です。見出しは「今週の営業日」「来週の営業日」、その先の週は日付入りの見出しが自動で入ります（自分で書き換えることもできます）。ストーリーズで「今週のお休み」を知らせるのに向いています。</p>
-				<ul>
-					<li>大きさは、ストーリーズ 1080×1920・正方形 1080×1080・縦長 1080×1350</li>
-					<li>4週間前から12週間先まで、どの週でも選べます</li>
-					<li>定休日に臨時で開ける日には「臨時営業」と入ります</li>
-					<li>「午前のみ」の日なら「9:00〜13:00」のように、その日の営業時間も入れられます</li>
-				</ul>
-			</div>
 			<figure>
-				<div class="pair">
+				<div class="shot"><img src="img/calimg-sizes.webp" width="1200" height="399" alt="同じ月の画像を4つの大きさで並べたもの。左から正方形、縦長、ストーリーズ、A4" loading="lazy"></div>
+				<div class="pair" style="margin-top:16px">
 					<div class="shot"><img src="img/week-simple-square.webp" width="600" height="600" alt="正方形の週の画像（シンプル）。12月27日から1月2日まで1日1行で、27日は臨時営業、28日は 9:00〜13:00 の午前のみ営業、29日から年末年始休業" loading="lazy"></div>
 					<div class="phone"><img src="img/week-chalk-story.webp" width="540" height="960" alt="ストーリーズの大きさの週の画像。黒板風のデザインで、12月27日から1月2日の営業日" loading="lazy"></div>
 				</div>
-				<figcaption class="cap">見本：サンプル珈琲店の12月27日〜1月2日（正方形はシンプル、ストーリーズは黒板風）。27日（日）は臨時営業、28日は午前のみ、29日から年末年始休業です。</figcaption>
+				<figcaption class="cap">上：サイズ比較／下：今週の営業日（正方形シンプル・ストーリーズ黒板風）</figcaption>
 			</figure>
 		</div>
 
-		<div class="feature stack" id="designs">
+		<div class="feature">
 			<div>
-				<h3>デザインは10種類に</h3>
-				<p>これまでの4種類（シンプル・やわらか・モダン・ナチュラル）に、和風・黒板風と、季節の4種類（春・夏・秋・冬）が加わりました。1か月・2か月・1週間・1年の、どの画像でも選べます。印刷用の A4（縦・横）では、「インクを節約する（白地）」のチェックを外すと、デザインの背景色や帯をそのままカラーで印刷・PDF 保存できます。</p>
-			</div>
-			<div>
-				<ul class="designs six">
-					<li><div class="shot"><img src="img/calimg-wa.webp" width="480" height="480" alt="和風のデザイン。生成り色の地に明朝体の見出しで、サンプル珈琲店の12月の営業日" loading="lazy"></div><p class="cap">和風</p></li>
-					<li><div class="shot"><img src="img/calimg-chalk.webp" width="480" height="480" alt="黒板風のデザイン。深い緑の黒板に木の枠と白い文字" loading="lazy"></div><p class="cap">黒板風</p></li>
-					<li><div class="shot"><img src="img/calimg-spring.webp" width="480" height="480" alt="春のデザイン。淡い桃色の地の隅に桜の花" loading="lazy"></div><p class="cap">春（桜）</p></li>
-					<li><div class="shot"><img src="img/calimg-summer.webp" width="480" height="480" alt="夏のデザイン。水色の地に太陽、下に波の模様" loading="lazy"></div><p class="cap">夏（波）</p></li>
-					<li><div class="shot"><img src="img/calimg-autumn.webp" width="480" height="480" alt="秋のデザイン。生成り色の地に紅葉の葉" loading="lazy"></div><p class="cap">秋（紅葉）</p></li>
-					<li><div class="shot"><img src="img/calimg-winter.webp" width="480" height="480" alt="冬のデザイン。淡い青の地に雪の結晶" loading="lazy"></div><p class="cap">冬（雪）</p></li>
-				</ul>
-				<p class="cap">見本：サンプル珈琲店、2026年12月（正方形）。桜や波などの絵柄はプラグインが描くので、外部から画像やフォントを読み込みません。</p>
-				<p class="note">黒板風の手書きらしい文字は、Windows に入っているフォントで描いています。Mac やスマートフォンでは端末にある別のフォントを使うため、見本とは字の形が変わります。</p>
-			</div>
-		</div>
-
-		<div class="feature stack">
-			<div>
-				<h3>A4 は PDF でも保存できます</h3>
-				<p>1か月分・2か月分・1年分は「PDF で保存 (A4)」を押すと、A4 縦または A4 横 1枚の PDF になります。メールで取引先に送るときや、お店の外で印刷するときに便利です。PDF もお使いのブラウザーの中で作られ、どこにも送信されません。</p>
+				<h3>管理画面のプレビュー＆年間 A4 縦</h3>
+				<p>設定画面の「カレンダー画像」タブでは、月・サイズ・デザイン・ロゴ・QR を変えるたびにリアルタイムで見本が描き直されます。取引先配布や求人票の参考（休業日数カウント）に使える A4 縦の年間カレンダーもそのまま PDF 保存・印刷できます。</p>
 				<div class="limits">
-					<p><strong>できること・できないこと</strong></p>
+					<p><strong>あらかじめ知っておいてほしいこと（できること・できないこと）</strong></p>
 					<ul>
-						<li>PDF の中身は、A4 の PNG と同じ絵です。文字も絵の一部なので、選んだり検索したりはできません。</li>
-						<li>PDF の保存と「印刷 (A4)」は、1か月分・2か月分・1年分で使えます。1週間分は PNG で保存してください。</li>
-						<li>1年分の大きさは A4 縦（3列×4段）と A4 横（4列×3段）から選べます。</li>
+						<li>画像・QR コード・PDF はすべてお使いのブラウザーの中で作られ、どこにも送信しません。</li>
+						<li>Instagram や LINE へ自動投稿はしません。保存した画像と投稿文をご自分で投稿してください。</li>
+						<li>PDF は A4 印刷向けの絵として書き出すため、PDF 内の文字の選択・検索はできません。</li>
+						<li>お店のロゴはメディアライブラリから入れられますが、背景に写真を入れる機能はありません。</li>
+						<li>求人票の「年間休日」に使う場合、交代休のお店ではスタッフ個別の休日数を別に数えてください。</li>
 					</ul>
 				</div>
 			</div>
-		</div>
-	</div>
-</section>
-
-<section class="soft" id="v100">
-	<div class="wrap">
-		<span class="tag tag-pro">Pro 1.0.0 の新機能</span>
-		<h2>お店のロゴ・QR コード・2か月並び・A4 横向きに対応</h2>
-		<p>店頭の貼り紙や取引先への配布、SNS の案内がそのまま仕上がるよう、カレンダー画像と A4 PDF を強化しました。ロゴの読み込みも QR コードの生成も、すべてお使いのブラウザーの中で完結し、外部へは送信しません。</p>
-
-		<div class="feature">
-			<div>
-				<h3>お店のロゴと QR コードを自動で配置</h3>
-				<p>WordPress のメディアライブラリからお店のロゴを選び、「ロゴと店名」「ロゴのみ」「隠す」を切り替えられます。黒板風などの濃い背景では、ロゴが見やすいように白地を自動で敷きます。</p>
-				<p>予約ページ・公式 LINE・店舗サイトなどの URL を入れると、QR コードをブラウザーの中で生成して右下にすっきり配置します。下の添え書き（「ご予約・最新情報」など）も入れられます。</p>
-			</div>
 			<figure>
-				<div class="shot"><img src="img/v100-month-chalk-land.webp" width="1200" height="848" alt="黒板風の A4 横向き 12月の営業日カレンダー。上部に白地つきの店舗ロゴ、右下に予約ページの QR コードと「ご予約・最新情報」の添え書き" loading="lazy"></div>
-				<figcaption class="cap">見本：A4 横・黒板風（カラーそのまま）、店舗ロゴと QR コード入り</figcaption>
-			</figure>
-		</div>
-
-		<div class="feature">
-			<div>
-				<h3>今月と来月を1枚に「2か月並び」</h3>
-				<p>「2か月分（今月と来月など）」を選ぶと、連続する2か月を1枚の画像や A4 PDF にまとめられます。A4 横や正方形では左右に2列、A4 縦やストーリーズでは上下に2段で並びます。投稿用の文章も2か月分まとめて作られます。</p>
-			</div>
-			<figure>
-				<div class="shot"><img src="img/v100-two-months-wa.webp" width="1200" height="848" alt="和風の A4 横向き 12月・1月の2か月並び営業日カレンダー。左右に2026年12月と2027年1月が並び、店舗ロゴと QR コード入り" loading="lazy"></div>
-				<figcaption class="cap">見本：2か月並び・A4 横・和風（カラーそのまま）</figcaption>
-			</figure>
-		</div>
-
-		<div class="feature">
-			<div>
-				<h3>A4 横向き（年間 4列×3段）とカラー印刷の切り替え</h3>
-				<p>1か月・2か月・1年間のすべてで A4 横向きに対応しました。年間カレンダーは A4 横で 4列×3段にゆったり並び、印刷も PDF 保存も横向きのまま出力できます。A4 の「インク節約（白地）」チェックを外せば、店頭カラー印刷にも対応します。</p>
-			</div>
-			<figure>
-				<div class="shot"><img src="img/v100-year-land.webp" width="1200" height="848" alt="2027年 営業日カレンダーの A4 横向き（4列×3段）。各月の営業日数・休業日数、年間の合計289日・76日、店舗ロゴと QR コード入り" loading="lazy"></div>
-				<figcaption class="cap">見本：年間カレンダー A4 横（4列×3段・インク節約の白地）</figcaption>
+				<div class="compare">
+					<div class="shot"><img src="img/calimg-settings.webp" width="1100" height="1081" alt="設定画面のカレンダー画像タブ。左に月・サイズ・デザイン・店名などの選択欄、右に画像の見本" loading="lazy"></div>
+					<div class="shot"><img src="img/year-simple.webp" width="1000" height="1415" alt="サンプル珈琲店の2027年 営業日カレンダー。12か月が A4 1枚に並び、休業日の数字は赤い丸で囲まれている。各月に「営業 22日・休業 9日」のような日数、下に営業日 289日・休業日 76日の合計" loading="lazy"></div>
+				</div>
+				<figcaption class="cap">左：管理画面のカレンダー画像タブ／右：年間カレンダー A4 縦（営業日数・休業日数つき）</figcaption>
 			</figure>
 		</div>
 	</div>
 </section>
 
-<section id="form">
+<!-- ===== PILLAR 3: CONTACT FORM 7 INTEGRATION ===== -->
+<section class="soft" id="form">
 	<div class="wrap">
-		<span class="tag tag-pro">Pro 0.3.0 の新機能</span>
-		<h2>予約・お問い合わせフォームで、休みの日を選べないように</h2>
-		<p>無料のフォームプラグイン「Contact Form 7」の日付欄に、お店のカレンダーを付けられます。お客様はカレンダーから日付を選び、<strong>休業日と過ぎた日は選べません</strong>。「予約のみ」「短縮営業」などの日は、印つきで選べます。</p>
-		<p class="note"><strong>Contact Form 7（無料・WordPress 公式ディレクトリで配布）が必要です。</strong>ほかのフォームプラグインには、いまは対応していません。</p>
+		<span class="eyebrow">Pro の柱 3 ／ Contact Form 7 予約・お問い合わせ連携</span>
+		<h2>予約フォームで休みの日を選べなくし、休み中の返信目安も自動案内</h2>
+		<p class="sec-lead">無料の「Contact Form 7」の日付欄に <code>eigyo</code> と 1 語足すだけで、お店のカレンダーと連動した日付選択になります。<strong>休業日と過ぎた日は選べず</strong>、直接入力して送信されてもサーバー側でブロックします。</p>
+		<p class="note" style="margin-top:-16px;margin-bottom:24px"><strong>Contact Form 7（無料）が必要です。</strong>ほかのフォームプラグインにはいま対応していません。</p>
 
 		<div class="feature stack">
 			<div>
-				<h3>日付欄に「eigyo」と足すだけ</h3>
-				<p>Contact Form 7 のフォームの日付欄に <code>eigyo</code> という語を足します。たとえば <code>[date* visit-date eigyo]</code> です。書き方は設定画面の「Contact Form 7」タブにあり、コピーボタンで写せます。</p>
+				<h3><code>[date* visit-date eigyo]</code> と足すだけ。休業中の案内・自動返信も</h3>
 				<ul>
-					<li><code>ahead:2</code> を足すと、2営業日先から選べるようにできます</li>
-					<li>店舗ごとのカレンダーを使うときは <code>calendar:</code> で指定します</li>
-					<li>送信されたときに、サーバーでもう一度日付を確かめます。休業日を直接入力されても受け付けません</li>
+					<li><code>ahead:2</code> で「2営業日先から受付」、<code>calendar:</code> で店舗ごとのカレンダーを指定可能</li>
+					<li>自動返信メールに <code>[_eigyo_reply_notice]</code> を入れると、休業日・営業時間外に届いた問い合わせにだけ「ご返信は◯月◯日以降となります」が自動挿入されます</li>
+					<li>休業中はフォーム上部に案内バナーを出すスイッチ付き（キャッシュされたページでもずれません）</li>
 				</ul>
 			</div>
 			<figure>
@@ -452,185 +595,229 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(-
 					<div class="shot desk"><img src="img/cf7-picker.webp" width="760" height="963" alt="サンプル美容室の予約フォーム。上に「本日は休業日です」のお知らせ。日付欄は月のカレンダーで、休業日と過ぎた日は選べず、12月9日が選ばれている" loading="lazy"></div>
 					<div class="phone"><img src="img/cf7-picker-phone.webp" width="600" height="1233" alt="同じフォームをスマートフォンの幅で表示したところ" loading="lazy"></div>
 				</div>
-				<figcaption class="cap">見本：サンプル美容室（月曜定休・第3火曜休み・火曜は予約のみ）。休業日の月曜10時に開いたところです。</figcaption>
+				<figcaption class="cap">見本：サンプル美容室（月曜定休・第3火曜休み・火曜は予約のみ）。休業日の月曜10時に開いた状態</figcaption>
 			</figure>
 		</div>
 
-		<div class="feature stack">
+		<div class="feature">
 			<div>
-				<h3>休みの日の問い合わせには「ご返信は◯日以降」</h3>
-				<p>お客様への自動返信メールに <code>[_eigyo_reply_notice]</code> を入れておくと、休業日（営業時間を入れている場合は営業時間外も）に届いた問い合わせにだけ、いつ返信するかの一文が入ります。営業中に届いたものには何も入りません。</p>
-				<p class="textbox-label">自動返信メールの例（休業日の月曜に届いた場合）</p>
+				<h3>書き方は設定画面からワンクリックでコピー</h3>
+				<p>タグの書き方は「Contact Form 7」タブにコピーボタンつきで用意されています。JavaScript が動かない環境でも、休業日を入力して送信されるとサーバー側で拒否して別の日を選んでもらいます。</p>
+				<p class="textbox-label">休業日に届いたときの自動返信メール例</p>
 				<p class="textbox">見本 花子 様
 
 サンプル美容室へのお問い合わせ、ありがとうございます。
 本日は休業日のため、ご返信は12月8日 (火)以降となります。
 
-ご来店希望日: 2026-12-09
-
-内容を確認のうえ、担当よりご連絡いたします。
-
---
-サンプル美容室</p>
-				<p class="note" style="margin-top:10px">次の営業日を入れる <code>[_eigyo_next_open]</code>、本日の営業状況を入れる <code>[_eigyo_today]</code> もあります。</p>
+ご来店希望日: 2026-12-09</p>
 			</div>
-			<figure><div class="shot"><img src="img/cf7-settings.webp" width="1100" height="956" alt="設定画面の Contact Form 7 タブ。日付欄とメールタグの書き方にコピーボタン、自動返信の例、休業中のお知らせのスイッチ" loading="lazy"></div><figcaption class="cap">設定画面の「Contact Form 7」タブ</figcaption></figure>
-		</div>
-
-		<div class="feature">
-			<div>
-				<h3>休みの間は、フォームの上でお知らせ</h3>
-				<p>スイッチを入れると、休みの間だけフォームの上に「本日は休業日です。フォームは送信いただけますが、ご返信は12月8日 (火)以降となります。」のようなお知らせが出ます（初期設定はオフ）。見ている人の端末の時計で判断するので、キャッシュされたページでもずれません。</p>
-				<h3 style="margin-top:22px">JavaScript が動かないときも、送信時にお断り</h3>
-				<p>JavaScript が動かない環境では、カレンダーの代わりにブラウザー標準の日付欄が出ます。そこに休業日を入力して送信されても、受け付けずに別の日を選んでもらいます。</p>
-			</div>
-			<figure><div class="shot"><img src="img/cf7-refused.webp" width="760" height="330" alt="日付欄の下に「申し訳ありません。12月14日 (月)は休業日です。別の日を選んでください。」と表示されたフォーム" loading="lazy"></div><figcaption class="cap">休業日の12月14日（月）を入力して送信したところ</figcaption></figure>
+			<figure>
+				<div class="shot"><img src="img/cf7-settings.webp" width="1100" height="956" alt="設定画面の Contact Form 7 タブ。日付欄とメールタグの書き方にコピーボタン、自動返信の例、休業中のお知らせのスイッチ" loading="lazy"></div>
+				<div class="shot" style="margin-top:14px"><img src="img/cf7-refused.webp" width="760" height="330" alt="日付欄の下に「申し訳ありません。12月14日 (月)は休業日です。別の日を選んでください。」と表示されたフォーム" loading="lazy"></div>
+			</figure>
 		</div>
 	</div>
 </section>
 
-<section class="soft">
-	<div class="wrap">
-		<h2>スマートフォンでも見やすく</h2>
-		<p>お客様の多くはスマートフォンで見ます。表は画面の幅に合わせて縮み、文字で「休」「午前」と書くので、色が見分けにくい方にも伝わります。</p>
-		<div class="phones">
-			<figure><div class="phone"><img src="img/salon-pro-phone.webp" width="600" height="1440" alt="スマートフォンで見たサンプル美容室" loading="lazy"></div><figcaption class="cap">美容室</figcaption></figure>
-			<figure><div class="phone"><img src="img/clinic-pro-phone.webp" width="600" height="1440" alt="スマートフォンで見たサンプル整骨院" loading="lazy"></div><figcaption class="cap">整骨院</figcaption></figure>
-			<figure><div class="phone"><img src="img/bakery-pro-phone.webp" width="600" height="1440" alt="スマートフォンで見たサンプルベーカリー" loading="lazy"></div><figcaption class="cap">パン屋</figcaption></figure>
-		</div>
-	</div>
-</section>
-
-<section>
+<!-- ===== FILTERABLE FREE VS PRO COMPARISON MATRIX ===== -->
+<section id="compare-matrix">
 	<div class="wrap narrow">
+		<span class="eyebrow">機能一覧の比較</span>
 		<h2>無料版と Pro のちがい</h2>
+		<p class="sec-lead">無料版だけでも定休日・日本の祝日自動計算・臨時休業・月送り・色設定までずっと無料で使えます。Pro は無料版に足して使う追加プラグインです。</p>
+
+		<div class="filter-bar js-only-box" role="group" aria-label="機能の分類で絞り込む">
+			<button type="button" class="chip is-active" data-cmp-cat="all">すべて（26項目）</button>
+			<button type="button" class="chip" data-cmp-cat="display">サイト表示</button>
+			<button type="button" class="chip" data-cmp-cat="hours">営業時間・Google</button>
+			<button type="button" class="chip" data-cmp-cat="image">画像・A4 PDF</button>
+			<button type="button" class="chip" data-cmp-cat="form">予約フォーム</button>
+		</div>
+
 		<div class="tablewrap">
-		<table>
-			<thead><tr><th></th><th class="c">無料版</th><th class="c">Pro</th></tr></thead>
+		<table class="cmp-table">
+			<thead><tr><th>機能</th><th class="c">無料版</th><th class="c hl">Pro</th></tr></thead>
 			<tbody>
-				<tr><td>定休日（毎週◯曜・第◯◯曜）</td><td class="c yes">○</td><td class="c yes">○</td></tr>
-				<tr><td>日本の祝日を自動で反映</td><td class="c yes">○</td><td class="c yes">○</td></tr>
-				<tr><td>臨時休業日・臨時営業日</td><td class="c yes">○</td><td class="c yes">○</td></tr>
-				<tr><td>「本日は営業日です」の表示</td><td class="c yes">○</td><td class="c yes">○</td></tr>
-				<tr><td>ブロック・ショートコード・ウィジェット</td><td class="c yes">○</td><td class="c yes">○</td></tr>
-				<tr><td>設定画面で日付をクリックして臨時休業・臨時営業</td><td class="c yes">○</td><td class="c yes">○</td></tr>
-				<tr><td>前の月・次の月のボタン</td><td class="c yes">○</td><td class="c yes">○</td></tr>
-				<tr><td>キャッシュされたページでも「今日」がずれない</td><td class="c yes">○</td><td class="c yes">○</td></tr>
-				<tr><td>カレンダーの色を設定画面で選ぶ</td><td class="c yes">○</td><td class="c yes">○</td></tr>
-				<tr><td>午前のみ・予約のみなどの営業区分</td><td class="c no">－</td><td class="c yes">○</td></tr>
-				<tr><td>休業のお知らせバー（再開日つき）</td><td class="c no">－</td><td class="c yes">○</td></tr>
-				<tr><td>長期休暇の期間登録・毎年くり返し</td><td class="c no">－</td><td class="c yes">○</td></tr>
-				<tr><td>店舗・部門ごとのカレンダー</td><td class="c no">－</td><td class="c yes">○</td></tr>
-				<tr><td>営業時間・昼休み・最終受付の表示</td><td class="c no">－</td><td class="c yes">○</td></tr>
-				<tr><td>「ただいま営業中」の表示</td><td class="c no">－</td><td class="c yes">○</td></tr>
-				<tr><td>Google 向けの営業時間データ</td><td class="c no">－</td><td class="c yes">○</td></tr>
-				<tr><td>設定画面の日付選びに、長期休暇・営業区分も表示</td><td class="c no">－</td><td class="c yes">○</td></tr>
-				<tr><td>1か月・2か月の営業日のお知らせ画像（5サイズ・A4 縦横印刷・投稿文）</td><td class="c no">－</td><td class="c yes">○</td></tr>
-				<tr><td>今週の営業日の画像（ストーリーズ・正方形・縦長）</td><td class="c no">－</td><td class="c yes">○</td></tr>
-				<tr><td>A4 1枚の年間カレンダー（縦・横、月ごと・1年の営業日数つき）</td><td class="c no">－</td><td class="c yes">○</td></tr>
-				<tr><td>画像のデザイン10種類（和風・黒板風・季節の4種類など、A4 カラー／白地切替）</td><td class="c no">－</td><td class="c yes">○</td></tr>
-				<tr><td>画像への店舗ロゴ埋め込み・QR コード自動挿入（オフライン生成）</td><td class="c no">－</td><td class="c yes">○</td></tr>
-				<tr><td>A4 の PDF 保存（1か月分・2か月分・1年分、縦・横対応）</td><td class="c no">－</td><td class="c yes">○</td></tr>
-				<tr><td>Contact Form 7 の日付欄で、休業日を選べなくする</td><td class="c no">－</td><td class="c yes">○</td></tr>
-				<tr><td>自動返信メールに「ご返信は◯日以降」の一文</td><td class="c no">－</td><td class="c yes">○</td></tr>
-				<tr><td>フォームの上に「本日は休業日です」のお知らせ</td><td class="c no">－</td><td class="c yes">○</td></tr>
+				<tr data-cat="display"><td><span class="cat-tag">サイト表示</span>定休日（毎週◯曜・第◯◯曜）</td><td class="c yes">○</td><td class="c hl yes">○</td></tr>
+				<tr data-cat="display"><td><span class="cat-tag">サイト表示</span>日本の祝日・振替休日・国民の休日を自動計算（2000〜2099年）</td><td class="c yes">○</td><td class="c hl yes">○</td></tr>
+				<tr data-cat="display"><td><span class="cat-tag">サイト表示</span>臨時休業日・臨時営業日（設定画面のカレンダーでクリック入力）</td><td class="c yes">○</td><td class="c hl yes">○</td></tr>
+				<tr data-cat="display"><td><span class="cat-tag">サイト表示</span>「本日は営業日です」の表示（キャッシュ対応）</td><td class="c yes">○</td><td class="c hl yes">○</td></tr>
+				<tr data-cat="display"><td><span class="cat-tag">サイト表示</span>前の月・次の月のボタン（前後24か月）</td><td class="c yes">○</td><td class="c hl yes">○</td></tr>
+				<tr data-cat="display"><td><span class="cat-tag">サイト表示</span>カレンダーの色を設定画面で選ぶ（見本・警告つき）</td><td class="c yes">○</td><td class="c hl yes">○</td></tr>
+				<tr data-cat="display"><td><span class="cat-tag">サイト表示</span>ブロック・ショートコード・クラシックウィジェット</td><td class="c yes">○</td><td class="c hl yes">○</td></tr>
+				<tr data-cat="display"><td><span class="cat-tag">サイト表示</span>XO Event Calendar・Biz Calendar からの移行取り込み</td><td class="c yes">○</td><td class="c hl yes">○</td></tr>
+				<tr data-cat="display"><td><span class="cat-tag">サイト表示</span>午前のみ・予約のみ・短縮営業などの営業区分（最大6種）</td><td class="c no">－</td><td class="c hl yes">○</td></tr>
+				<tr data-cat="display"><td><span class="cat-tag">サイト表示</span>休業のお知らせバー（定休日を踏まえた再開日つき）</td><td class="c no">－</td><td class="c hl yes">○</td></tr>
+				<tr data-cat="display"><td><span class="cat-tag">サイト表示</span>長期休暇の期間登録・毎年くり返し</td><td class="c no">－</td><td class="c hl yes">○</td></tr>
+				<tr data-cat="display"><td><span class="cat-tag">サイト表示</span>店舗・部門ごとの別カレンダー（最大20個）</td><td class="c no">－</td><td class="c hl yes">○</td></tr>
+				<tr data-cat="display"><td><span class="cat-tag">サイト表示</span>設定画面の日付選びに長期休暇・営業区分も表示</td><td class="c no">－</td><td class="c hl yes">○</td></tr>
+				<tr data-cat="hours"><td><span class="cat-tag">営業時間</span>曜日別・区分別・日付別の営業時間（昼休み・最終受付・日跨ぎ）</td><td class="c no">－</td><td class="c hl yes">○</td></tr>
+				<tr data-cat="hours"><td><span class="cat-tag">営業時間</span>「ただいま営業中」「休憩中」「終了」のライブ表示</td><td class="c no">－</td><td class="c hl yes">○</td></tr>
+				<tr data-cat="hours"><td><span class="cat-tag">Google</span>Google 向けの営業時間構造化データ（60日先の特別休業つき）</td><td class="c no">－</td><td class="c hl yes">○</td></tr>
+				<tr data-cat="image"><td><span class="cat-tag">画像・PDF</span>1か月・2か月並びのお知らせ画像（5サイズ・SNS 投稿文つき）</td><td class="c no">－</td><td class="c hl yes">○</td></tr>
+				<tr data-cat="image"><td><span class="cat-tag">画像・PDF</span>今週の営業日の画像（ストーリーズ・正方形・縦長）</td><td class="c no">－</td><td class="c hl yes">○</td></tr>
+				<tr data-cat="image"><td><span class="cat-tag">画像・PDF</span>A4 1枚の年間カレンダー（縦 3×4・横 4×3、営業日数・休業日数つき）</td><td class="c no">－</td><td class="c hl yes">○</td></tr>
+				<tr data-cat="image"><td><span class="cat-tag">画像・PDF</span>デザイン 10 種類（和風・黒板風・春夏秋冬・A4 カラー／白地切替）</td><td class="c no">－</td><td class="c hl yes">○</td></tr>
+				<tr data-cat="image"><td><span class="cat-tag">画像・PDF</span>店舗ロゴ埋め込み（暗色背景の白地自動付与）</td><td class="c no">－</td><td class="c hl yes">○</td></tr>
+				<tr data-cat="image"><td><span class="cat-tag">画像・PDF</span>オフライン QR コード自動配置（外部通信ゼロ）</td><td class="c no">－</td><td class="c hl yes">○</td></tr>
+				<tr data-cat="image"><td><span class="cat-tag">画像・PDF</span>A4 PDF 直接保存＆印刷（1か月・2か月・1年間、縦・横対応）</td><td class="c no">－</td><td class="c hl yes">○</td></tr>
+				<tr data-cat="form"><td><span class="cat-tag">フォーム</span>Contact Form 7 日付欄で休業日・過去日をブロック</td><td class="c no">－</td><td class="c hl yes">○</td></tr>
+				<tr data-cat="form"><td><span class="cat-tag">フォーム</span>自動返信メールに「ご返信は◯日以降」の一文を自動挿入</td><td class="c no">－</td><td class="c hl yes">○</td></tr>
+				<tr data-cat="form"><td><span class="cat-tag">フォーム</span>休業中だけフォーム上部に案内バナーを表示</td><td class="c no">－</td><td class="c hl yes">○</td></tr>
 			</tbody>
 		</table>
 		</div>
-		<p class="note" style="margin-top:12px">Pro は無料版に足して使う追加プラグインです。無料版（WordPress 公式ディレクトリで配布）も入れておいてください。日付のクリック入力・月送り・色の設定は、無料版 0.2.0 からの機能です。Contact Form 7 の機能を使うには、Contact Form 7（無料）も必要です。</p>
+		<p class="note" style="margin-top:12px">Pro は無料版（WordPress 公式ディレクトリで配布）に足して使う追加プラグインです。日付のクリック入力・月送り・色設定は無料版 0.2.0 以降（最新 1.0.0 推奨）。フォーム連携には Contact Form 7（無料）が必要です。</p>
 	</div>
 </section>
 
-<section class="soft" id="trial">
+<!-- ===== TRANSPARENT ROI & PLAN CALCULATOR ===== -->
+<section class="soft" id="roi">
+	<div class="wrap">
+		<span class="eyebrow">ご自身の数字で試算</span>
+		<h2>毎月どれくらい手間が減るか、スライダーで確かめる</h2>
+		<p class="sec-lead">ご自身がいま掛けている時間をそのまま入力して、年間の削減時間と料金の目安を比べられます（入力値の単純計算のみで、根拠のない数字は使っていません）。</p>
+
+		<div id="roi-calc" class="roi-box js-only-box">
+			<div class="roi-sliders">
+				<div class="roi-row">
+					<label for="roi-img-min">毎月の SNS・店頭用カレンダー画像の作成時間 <b id="roi-img-min-val">30分 / 月</b></label>
+					<input id="roi-img-min" type="range" min="0" max="120" step="5" value="30">
+				</div>
+				<div class="roi-row">
+					<label for="roi-reply-cnt">休業日予約の日程調整・問い合わせ対応（1件5分計算） <b id="roi-reply-cnt-val">3件 / 月</b></label>
+					<input id="roi-reply-cnt" type="range" min="0" max="20" step="1" value="3">
+				</div>
+				<div class="roi-row">
+					<label for="roi-sites">管理しているお店・サイトの数 <b id="roi-sites-val">1サイト</b></label>
+					<input id="roi-sites" type="range" min="1" max="6" step="1" value="1">
+				</div>
+			</div>
+			<div class="roi-result">
+				<span class="roi-k">入力条件での年間削減時間の目安</span>
+				<div class="roi-big" id="roi-hours-out">9.0 時間 / 年</div>
+				<div class="roi-sub" id="roi-perday-out">1日あたり 約12円</div>
+				<div class="roi-plan" id="roi-plan-out">おすすめ：1サイト（年額 $29・約4,400円 ／ 買い切り $59・約8,900円）</div>
+				<p class="roi-formula" id="roi-formula-out"></p>
+			</div>
+		</div>
+	</div>
+</section>
+
+<!-- ===== 14-DAY FREE TRIAL ===== -->
+<section id="trial">
 	<div class="wrap narrow">
 		<div class="trialbox">
-			<h2>まずは 14日間、無料で試してください</h2>
-			<p>カードの登録は要りません。メールアドレスだけで始められます。</p>
+			<span class="eyebrow">カードの登録なし・自動課金なし</span>
+			<h2>まずは 14日間、ご自分のサイトで無料で試してください</h2>
+			<p>メールアドレスとお名前だけで始められます。お使いのテーマや Contact Form 7 と合うか、14 日間じっくり確かめられます。</p>
 			<ol class="steps">
-				<li>下のボタンから申し込みます。画面は英語で、入れるのは Email address（メールアドレス）、First name（名）、Last name（姓）だけです。お知らせメールが要らなければ「Do NOT send me …」を選び、「Start Trial」を押します。</li>
-				<li>届いたメールから Pro のファイル（ZIP）をダウンロードし、「プラグイン → 新規追加 → プラグインのアップロード」で入れて有効化します。</li>
-				<li>「設定 → 営業日カレンダー Pro」で、メールにあるライセンスキーを入れれば使えます。</li>
+				<li>下のボタンから申し込みます。画面は英語で、入れるのは <strong>Email address</strong>（メールアドレス）、<strong>First name</strong>（名）、<strong>Last name</strong>（姓）だけです。お知らせメールが要らなければ「Do NOT send me …」を選び、「Start Trial」を押します。</li>
+				<li>届いたメールから Pro のファイル（ZIP）をダウンロードし、「プラグイン → 新規プラグインを追加 → プラグインのアップロード」で入れて有効化します。</li>
+				<li>「設定 → 営業日カレンダー Pro」で、メールにあるライセンスキーを入れればすぐ使えます。</li>
 			</ol>
-			<p><a class="btn btn-main" href="https://checkout.freemius.com/plugin/44582/plan/78517/?trial=free">14日間 無料で試す</a></p>
-			<p class="note">お試しが終わって購入しなかった場合、Pro の機能は止まり、無料版の表示に戻ります。入れた設定は消えないので、あとから購入すればそのまま使えます。自動で課金されることはありません。</p>
+			<div class="cta-row">
+				<a class="btn btn-amber" href="https://checkout.freemius.com/plugin/44582/plan/78517/?trial=free">14日間 無料で試す（カード不要）</a>
+				<a class="btn btn-sub" href="https://ja.wordpress.org/plugins/eigyo-calendar/">先に無料版を入れる（WordPress.org）</a>
+			</div>
+			<p class="note" style="margin-top:8px">お試しが終わって購入しなかった場合、Pro の機能は止まり無料版の表示に戻ります。入れた設定は消えないため、あとから購入すればそのまま再開できます。自動で課金されることはありません。</p>
 		</div>
 	</div>
 </section>
 
-<section id="price">
+<!-- ===== PRICING ===== -->
+<section class="soft" id="price">
 	<div class="wrap">
+		<span class="eyebrow">料金プラン</span>
 		<h2>価格</h2>
-		<p>年額と買い切りから選べます。円はおおよその金額（1ドル＝150円で計算）で、実際の請求額はカード会社のレートで決まります。</p>
+		<p class="sec-lead">年額と買い切りから選べます。円はおおよその金額（1ドル＝150円で計算）で、実際の請求額はカード会社のレートで決まります。</p>
+
 		<div class="plans">
 			<div class="plan pop">
+				<span class="plan-badge">お店・個人事業に人気</span>
 				<h3>1サイト</h3>
-				<div class="who">お店のサイトが1つの方</div>
-				<div class="price"><div>年額<span class="y">毎年更新</span></div><div><b>$29</b><span class="y">約4,400円</span></div></div>
-				<div class="price"><div>買い切り<span class="y">一度の支払い</span></div><div><b>$59</b><span class="y">約8,900円</span></div></div>
+				<div class="who">お店のサイトが 1 つの方</div>
+				<div class="price"><div>年額<span class="y">毎年更新（いつでも停止可）</span></div><div><b>$29</b><span class="y">約4,400円（1日約12円）</span></div></div>
+				<div class="price"><div>買い切り<span class="y">一度の支払い</span><span class="price-save">年額約2年分でずっと使える</span></div><div><b>$59</b><span class="y">約8,900円</span></div></div>
 				<div class="btns">
-					<a class="btn btn-main" href="https://checkout.freemius.com/plugin/44582/plan/78517/?licenses=1&amp;billing_cycle=annual">年額で購入</a>
-					<a class="btn btn-sub" href="https://checkout.freemius.com/plugin/44582/plan/78517/?licenses=1&amp;billing_cycle=lifetime">買い切りで購入</a>
+					<a class="btn btn-main" href="https://checkout.freemius.com/plugin/44582/plan/78517/?licenses=1&amp;billing_cycle=annual">年額（$29）で購入</a>
+					<a class="btn btn-sub" href="https://checkout.freemius.com/plugin/44582/plan/78517/?licenses=1&amp;billing_cycle=lifetime">買い切り（$59）で購入</a>
 				</div>
 			</div>
+
 			<div class="plan">
+				<span class="plan-badge">複数店舗・複数サイト向け</span>
 				<h3>5サイト</h3>
 				<div class="who">複数のお店・サイトをお持ちの方</div>
-				<div class="price"><div>年額</div><div><b>$59</b><span class="y">約8,900円</span></div></div>
-				<div class="price"><div>買い切り</div><div><b>$119</b><span class="y">約17,900円</span></div></div>
+				<div class="price"><div>年額<span class="y">毎年更新（いつでも停止可）</span></div><div><b>$59</b><span class="y">約8,900円</span></div></div>
+				<div class="price"><div>買い切り<span class="y">一度の支払い</span><span class="price-save">1サイトあたり約3,580円</span></div><div><b>$119</b><span class="y">約17,900円</span></div></div>
 				<div class="btns">
-					<a class="btn btn-main" href="https://checkout.freemius.com/plugin/44582/plan/78517/?licenses=5&amp;billing_cycle=annual">年額で購入</a>
-					<a class="btn btn-sub" href="https://checkout.freemius.com/plugin/44582/plan/78517/?licenses=5&amp;billing_cycle=lifetime">買い切りで購入</a>
+					<a class="btn btn-main" href="https://checkout.freemius.com/plugin/44582/plan/78517/?licenses=5&amp;billing_cycle=annual">年額（$59）で購入</a>
+					<a class="btn btn-sub" href="https://checkout.freemius.com/plugin/44582/plan/78517/?licenses=5&amp;billing_cycle=lifetime">買い切り（$119）で購入</a>
 				</div>
 			</div>
+
 			<div class="plan">
+				<span class="plan-badge">Web 制作会社・フリーランス向け</span>
 				<h3>サイト数無制限</h3>
-				<div class="who">お客様のサイトを制作する方</div>
-				<div class="price"><div>年額</div><div><b>$99</b><span class="y">約14,900円</span></div></div>
-				<div class="price"><div>買い切り</div><div><b>$199</b><span class="y">約29,900円</span></div></div>
+				<div class="who">お客様のサイトを制作・保守する方</div>
+				<div class="price"><div>年額<span class="y">毎年更新（いつでも停止可）</span></div><div><b>$99</b><span class="y">約14,900円</span></div></div>
+				<div class="price"><div>買い切り<span class="y">一度の支払い</span><span class="price-save">案件数が増えても追加費用なし</span></div><div><b>$199</b><span class="y">約29,900円</span></div></div>
 				<div class="btns">
-					<a class="btn btn-main" href="https://checkout.freemius.com/plugin/44582/plan/78517/?licenses=unlimited&amp;billing_cycle=annual">年額で購入</a>
-					<a class="btn btn-sub" href="https://checkout.freemius.com/plugin/44582/plan/78517/?licenses=unlimited&amp;billing_cycle=lifetime">買い切りで購入</a>
+					<a class="btn btn-main" href="https://checkout.freemius.com/plugin/44582/plan/78517/?licenses=unlimited&amp;billing_cycle=annual">年額（$99）で購入</a>
+					<a class="btn btn-sub" href="https://checkout.freemius.com/plugin/44582/plan/78517/?licenses=unlimited&amp;billing_cycle=lifetime">買い切り（$199）で購入</a>
 				</div>
 			</div>
 		</div>
-		<ul class="note" style="margin-top:18px">
-			<li>購入から14日以内なら、理由を問わず全額返金します。</li>
-			<li>年額を更新しなかった場合も、Pro の機能はそのまま使い続けられます。止まるのは更新（新しい版）とサポートだけです。</li>
-			<li>買い切りは、追加の支払いなしで新しい版も受け取れます。</li>
-		</ul>
+
+		<div class="guarantee-grid">
+			<div class="g-card"><strong>14日間の全額返金保証</strong>購入から14日以内なら、理由を問わず全額返金します。購入時に届くメールに「返金希望」と返信してください。</div>
+			<div class="g-card"><strong>更新しなくても機能は止まらない</strong>年額の更新を止めた場合も、Pro の機能はそのまま使い続けられます（止まるのは新しい版とサポートのみ）。自動更新は <a href="https://customers.freemius.com/">customers.freemius.com</a> からいつでも停止できます。</div>
+			<div class="g-card"><strong>買い切りはずっと更新を受け取れる</strong>一度のお支払いで追加費用なし。今後のアップデートも含めてそのまま受け取れます。お支払いはクレジットカード・デビットカード・PayPal 対応、領収書（英語 PDF）がメールで届きます。</div>
+		</div>
 	</div>
 </section>
 
-<section class="soft">
+<!-- ===== INTERACTIVE ENGLISH CHECKOUT GUIDE ===== -->
+<section id="checkout-guide">
 	<div class="wrap">
-		<h2>購入画面の進み方（画面は英語です）</h2>
-		<p>お支払いは、ソフトウェア販売の代行会社 Freemius（米国）の画面で行います。日本語にはまだ対応していないので、入れる欄を日本語で説明します。</p>
+		<span class="eyebrow">英語の購入画面も迷わない</span>
+		<h2>購入画面の進み方（番号を押して日本語で確認）</h2>
+		<p class="sec-lead">お支払いはソフトウェア販売代行の Freemius（米国）の画面で行います。画面は英語ですが、下の番号を押すとどの欄に何を入れるか日本語ですぐ確認できます。</p>
+
 		<div class="howto">
 			<div>
-				<dl class="words">
-					<dt>Single Site</dt><dd>サイト数（5-Sites・Unlimited Sites に変えられます）</dd>
-					<dt>Today's total</dt><dd>今日のお支払い額（ドル）</dd>
-					<dt>Email address</dt><dd>メールアドレス（ライセンスキーと領収書が届きます）</dd>
-					<dt>First name</dt><dd>名（例：Taro）</dd>
-					<dt>Last name</dt><dd>姓（例：Yamada）</dd>
-					<dt>Card / PayPal</dt><dd>カードか PayPal を選びます</dd>
-					<dt>Credit or debit card number</dt><dd>カード番号</dd>
-					<dt>Expiry</dt><dd>有効期限（月/年）</dd>
-					<dt>Security code</dt><dd>カード裏面の3桁の番号</dd>
-					<dt>Country</dt><dd>国（Japan のままで大丈夫です）</dd>
-					<dt>Postal code</dt><dd>郵便番号（例：1000001）</dd>
-					<dt>Unlimited</dt><dd>追加料金でサイト数無制限に変えるスイッチ。要らなければオフのまま</dd>
-					<dt>Review Order</dt><dd>注文内容の確認へ進みます。次の画面で支払いを確定します</dd>
-				</dl>
-				<p class="note" style="margin-top:14px">「Have a promotional code?」はクーポン入力欄、「Enter license key」は更新するときの入力欄、「No thanks」は注文を途中でやめたときのお知らせメールを断るリンクです。どれも使わなくてかまいません。</p>
+				<ul class="pin-list">
+					<li class="pin-item is-active" data-pin-item="1"><span class="pin-num">1</span><div><b>Single Site / Today's total</b><span>サイト数（5-Sites・Unlimited Sites に変更可）と、今日のお支払い額（米ドル）</span></div></li>
+					<li class="pin-item" data-pin-item="2"><span class="pin-num">2</span><div><b>Email address</b><span>メールアドレス（ここにライセンスキーと英語 PDF 領収書が届きます）</span></div></li>
+					<li class="pin-item" data-pin-item="3"><span class="pin-num">3</span><div><b>First name / Last name</b><span>名（例：Taro）と 姓（例：Yamada）</span></div></li>
+					<li class="pin-item" data-pin-item="4"><span class="pin-num">4</span><div><b>Card / PayPal</b><span>カードか PayPal を選択。カード番号・有効期限（月/年）・裏面の3桁（Security code）を入力</span></div></li>
+					<li class="pin-item" data-pin-item="5"><span class="pin-num">5</span><div><b>Country / Postal code</b><span>国（Japan のままで OK）と郵便番号（例：1000001）</span></div></li>
+					<li class="pin-item" data-pin-item="6"><span class="pin-num">6</span><div><b>Unlimited（スイッチ）</b><span>追加料金でサイト数無制限に変えるスイッチ。不要ならオフのままで大丈夫です</span></div></li>
+					<li class="pin-item" data-pin-item="7"><span class="pin-num">7</span><div><b>Review Order（画面最下部）</b><span>この下の緑のボタンを押すと注文内容の確認画面へ進みます。内容を見てから支払いを確定します</span></div></li>
+				</ul>
+				<p class="note" style="margin-top:14px">「Have a promotional code?」はクーポン欄、「Enter license key」は更新用、「No thanks」は途中離脱時のお知らせメールを断るリンクです。どれも使わなくてかまいません。</p>
 			</div>
-			<figure><div class="shot"><img src="img/checkout-annual.webp" width="760" height="950" alt="Freemius の購入画面（英語）" loading="lazy"></div><figcaption class="cap">実際の購入画面（1サイト・年額の場合）</figcaption></figure>
+			<figure>
+				<div class="shot shot-hotspots">
+					<img src="img/checkout-annual.webp" width="760" height="950" alt="Freemius の購入画面（英語）" loading="lazy">
+					<button type="button" class="hotspot-pin is-active js-only-box" data-pin="1" style="left:41%;top:16.5%" aria-label="1番：サイト数と金額">1</button>
+					<button type="button" class="hotspot-pin js-only-box" data-pin="2" style="left:8%;top:36%" aria-label="2番：メールアドレス">2</button>
+					<button type="button" class="hotspot-pin js-only-box" data-pin="3" style="left:65%;top:36%" aria-label="3番：お名前">3</button>
+					<button type="button" class="hotspot-pin js-only-box" data-pin="4" style="left:8%;top:72.5%" aria-label="4番：カード・PayPal">4</button>
+					<button type="button" class="hotspot-pin js-only-box" data-pin="5" style="left:8%;top:91.5%" aria-label="5番：国と郵便番号">5</button>
+					<button type="button" class="hotspot-pin js-only-box" data-pin="6" style="left:8%;top:97%" aria-label="6番：Unlimitedスイッチ">6</button>
+				</div>
+				<figcaption class="cap">実際の購入画面（1サイト・年額の場合）。番号をクリックすると左の日本語説明がハイライトされます。</figcaption>
+			</figure>
 		</div>
 	</div>
 </section>
 
-<section class="soft">
+<!-- ===== FAQ (Parsed automatically by build-seo.py) ===== -->
+<section class="soft" id="faq">
 	<div class="wrap narrow">
+		<span class="eyebrow">疑問を解消</span>
 		<h2>よくある質問</h2>
 		<details><summary>無料版だけでも使えますか？</summary><p>はい。定休日・祝日・臨時休業の表示、日付のクリック入力、前の月・次の月のボタン、色の設定は無料版でできます。営業区分・お知らせバー・営業時間・お知らせ画像・年間カレンダー・フォーム連携が要らなければ、無料版のままで十分です。</p></details>
 		<details><summary>Google の検索結果に営業時間が出ますか？</summary><p>Pro は、Google が読み取れる形で営業時間と休業日をページに書き込みます。ただ、検索結果や地図に表示するかどうかは Google が決めるため、表示されるとはお約束できません。Google ビジネスプロフィールの営業時間も、あわせて更新してください。</p></details>
@@ -652,18 +839,22 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(-
 	</div>
 </section>
 
-<section>
-	<div class="wrap narrow" style="text-align:center">
-		<h2>「午前のみ」「年末年始休業」を、もう文章で書かなくていい。</h2>
-		<p>まずはご自分のサイトで 14日間、無料で試してみてください。</p>
-		<p><a class="btn btn-main" href="https://checkout.freemius.com/plugin/44582/plan/78517/?trial=free">14日間 無料で試す</a></p>
-		<p class="note">無料版をまだ入れていない方は <a href="https://ja.wordpress.org/plugins/eigyo-calendar/">こちら（WordPress 公式ディレクトリ）</a></p>
+<!-- ===== CLOSING DARK CTA ===== -->
+<section class="closing dark">
+	<div class="wrap narrow">
+		<h2>お店の「休みの案内」を、今日から自動に。</h2>
+		<p>まずは無料版でサイトに置いてみるか、Pro を 14日間・カード登録なしで試してみてください。</p>
+		<div class="cta-row">
+			<a class="btn btn-amber" href="https://checkout.freemius.com/plugin/44582/plan/78517/?trial=free">Pro を14日間 無料で試す</a>
+			<a class="btn btn-light" href="https://ja.wordpress.org/plugins/eigyo-calendar/">無料版を入れる（WordPress.org）</a>
+			<a class="btn btn-ghost" href="https://ja.wordpress.org/plugins/eigyo-calendar/?preview=1">入れずにブラウザで試す</a>
+		</div>
 	</div>
 </section>
 
 </main>
 
-<div class="sticky"><div class="wrap"><a class="btn btn-main btn-small" href="#trial">14日間 無料で試す</a><a class="btn btn-sub btn-small" href="#price">価格</a></div></div>
+<div class="sticky"><div class="wrap"><a class="btn btn-amber btn-small" href="#trial">14日 無料で試す</a><a class="btn btn-sub btn-small" href="#price">価格を見る</a></div></div>
 
 <footer class="bottom">
 	<div class="wrap">
@@ -673,5 +864,6 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(-
 	</div>
 </footer>
 
+<script src="demo.js" defer></script>
 </body>
 </html>
